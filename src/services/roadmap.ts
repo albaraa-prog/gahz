@@ -47,6 +47,8 @@ export const ROADMAP_STEPS = {
   ai_skills_plugins: ['AI Skills, Tools & Plugins'],
   csharp: ['C#'],
   unity: ['Unity & C# Game Development'],
+  tech_art_shaders: ['Technical Art: Shaders & Rendering'],
+  tech_art_pipeline: ['Technical Art: VFX, Tools & Optimization'],
   backend_frameworks: ['Spring Boot', '.NET & ASP.NET Core', 'Laravel & Modern PHP'],
   networking_fundamentals: ['Networking Fundamentals'],
   job_aptitude: ['Job Test: Aptitude & Reasoning'],
@@ -82,7 +84,10 @@ export const ROADMAP_PATHS = [
   },
   { id: 'ai', steps: ['ai_fundamentals', 'llms', 'prompt_engineering', 'ai_skills_plugins'] },
   { id: 'ai_coding', steps: ['basics', 'ai_python', 'prompt_engineering', 'claude_code', 'vibe_coding', 'git_github'] },
-  { id: 'game', steps: ['basics', 'csharp', 'unity', 'dsa', 'logic'] },
+  {
+    id: 'game',
+    steps: ['basics', 'csharp', 'unity', 'tech_art_shaders', 'tech_art_pipeline', 'dsa', 'logic'],
+  },
   { id: 'devops', steps: ['git_github', 'cicd', 'docker', 'firebase', 'supabase', 'netlify'] },
   { id: 'networks', steps: ['networking_fundamentals', 'networking', 'rest', 'apis'] },
   {

@@ -147,6 +147,18 @@ export const PRESETS: readonly Preset[] = [
     card: {},
   },
   {
+    id: 'tech_art',
+    modeLabel: 'Unity & Technical Art',
+    count: 20,
+    minutes: 20,
+    pick: inCategories([
+      'Unity & C# Game Development',
+      'Technical Art: Shaders & Rendering',
+      'Technical Art: VFX, Tools & Optimization',
+    ]),
+    card: {},
+  },
+  {
     id: 'spring_boot',
     modeLabel: 'Java & Spring Boot',
     count: 20,

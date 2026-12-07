@@ -17,6 +17,7 @@ import { jsFunctionsArrays } from './js-functions-arrays';
 import { jsVariables } from './js-variables';
 import { pythonListsDicts } from './python-lists-dicts';
 import { pythonWithAiAssistant } from './python-with-ai-assistant';
+import { shaderMathBasics } from './shader-math-basics';
 import { sqlFirstQueries } from './sql-first-queries';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
@@ -34,4 +35,5 @@ export const LESSONS: readonly Lesson[] = [
   dockerFirstContainer,
   pythonWithAiAssistant,
   vibeCodingSafely,
+  shaderMathBasics,
 ];

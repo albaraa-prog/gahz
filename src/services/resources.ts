@@ -573,6 +573,45 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       'المسار الرسمي لبرمجة الألعاب بـ C#، من الإدخال إلى تجميع الكائنات.',
     ),
   ],
+  tech_art_shaders: [
+    certificate(
+      'Creative Core',
+      'Unity Learn',
+      'https://learn.unity.com/pathway/creative-core',
+      'The official pathway for the visual side of Unity: materials, Shader Graph, lighting, VFX, animation and post-processing. Finishing it earns a free Unity badge.',
+      'المسار الرسمي للجانب البصري في Unity: المواد و Shader Graph والإضاءة والمؤثرات والحركة والمعالجة اللاحقة. وإتمامه يمنح شارة مجانية من Unity.',
+    ),
+    course(
+      'Get Started with Shader Graph',
+      'Unity Learn',
+      'https://learn.unity.com/course/get-started-with-shader-graph',
+      'Builds eight shaders in Shader Graph, from x-ray and hologram to vertex displacement and liquids.',
+      'يبني ثمانية shaders في Shader Graph، من الأشعة السينية والهولوغرام إلى إزاحة الرؤوس والسوائل.',
+    ),
+    course(
+      'The Book of Shaders',
+      'Patricio Gonzalez Vivo & Jen Lowe',
+      'https://thebookofshaders.com/',
+      'A free online book on fragment shaders, from shaping functions and colour to noise and patterns, with live editable examples.',
+      'كتاب مجاني على الإنترنت عن الـfragment shaders، من دوال التشكيل والألوان إلى الضوضاء (noise) والأنماط، مع أمثلة حيّة قابلة للتعديل.',
+    ),
+  ],
+  tech_art_pipeline: [
+    course(
+      'Quickstart Introduction to the Python API',
+      'Blender',
+      'https://docs.blender.org/api/current/info_quickstart.html',
+      'The official start for scripting Blender in Python: the bpy module, data access, operators and running scripts.',
+      'البداية الرسمية لكتابة سكربتات Blender بلغة Python: وحدة bpy والوصول إلى البيانات والـoperators وتشغيل السكربتات.',
+    ),
+    course(
+      'Ultimate guide to profiling Unity games (Unity 6 edition)',
+      'Unity',
+      'https://unity.com/resources/ultimate-guide-to-profiling-unity-games-unity-6',
+      "Unity's free e-book on finding CPU, GPU and memory bottlenecks with the Profiler, Frame Debugger and Memory Profiler.",
+      'كتاب Unity المجاني لكشف اختناقات المعالج المركزي والمعالج الرسومي والذاكرة باستخدام الـProfiler و Frame Debugger و Memory Profiler.',
+    ),
+  ],
   backend_frameworks: [
     FCC_CSHARP,
     course(

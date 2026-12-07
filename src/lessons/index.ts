@@ -15,6 +15,7 @@ import { gitContributeToGahz } from './git-contribute-to-gahz';
 import { githubActionsCi } from './github-actions-ci';
 import { jsFunctionsArrays } from './js-functions-arrays';
 import { jsVariables } from './js-variables';
+import { pythonAssetChecker } from './python-asset-checker';
 import { pythonListsDicts } from './python-lists-dicts';
 import { pythonWithAiAssistant } from './python-with-ai-assistant';
 import { shaderMathBasics } from './shader-math-basics';
@@ -36,4 +37,5 @@ export const LESSONS: readonly Lesson[] = [
   pythonWithAiAssistant,
   vibeCodingSafely,
   shaderMathBasics,
+  pythonAssetChecker,
 ];

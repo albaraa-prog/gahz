@@ -595,6 +595,13 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       'A free online book on fragment shaders, from shaping functions and colour to noise and patterns, with live editable examples.',
       'كتاب مجاني على الإنترنت عن الـfragment shaders، من دوال التشكيل والألوان إلى الضوضاء (noise) والأنماط، مع أمثلة حيّة قابلة للتعديل.',
     ),
+    course(
+      'Introduction to URP for advanced creators (Unity 6 edition)',
+      'Unity',
+      'https://unity.com/resources/introduction-to-urp-advanced-creators-unity-6',
+      "Unity's free e-book on URP for technical artists: lighting and probe volumes, custom shaders and HLSL, post-processing and renderer features.",
+      'كتاب Unity المجاني عن URP للفنانين التقنيين: الإضاءة و probe volumes، والـshaders المخصّصة و HLSL، والمعالجة اللاحقة و renderer features.',
+    ),
   ],
   tech_art_pipeline: [
     course(
@@ -610,6 +617,13 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       'https://unity.com/resources/ultimate-guide-to-profiling-unity-games-unity-6',
       "Unity's free e-book on finding CPU, GPU and memory bottlenecks with the Profiler, Frame Debugger and Memory Profiler.",
       'كتاب Unity المجاني لكشف اختناقات المعالج المركزي والمعالج الرسومي والذاكرة باستخدام الـProfiler و Frame Debugger و Memory Profiler.',
+    ),
+    course(
+      'The definitive guide to creating advanced visual effects in Unity (Unity 6 edition)',
+      'Unity',
+      'https://unity.com/resources/creating-advanced-vfx-unity6',
+      "Unity's free e-book on the VFX Graph for artists: the learning samples, URP and HDRP, profiling effects and custom HLSL.",
+      'كتاب Unity المجاني عن VFX Graph للفنانين: أمثلة التعلّم، و URP و HDRP، وقياس أداء المؤثرات، و HLSL المخصّص.',
     ),
   ],
   backend_frameworks: [

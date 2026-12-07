@@ -111,7 +111,7 @@ const en = {
   'preset.game_dev.chip': 'Game development',
   'preset.tech_art.title': 'Unity & Technical Art',
   'preset.tech_art.desc':
-    'Unity plus the technical artist toolkit: shaders and Shader Graph, URP rendering, textures and normal maps, VFX Graph and particles, Python tools for Blender, rigging, and keeping art inside performance budgets.',
+    'Unity plus the technical artist toolkit: shaders and Shader Graph, URP rendering and lighting, PBR textures and normal maps, VFX Graph and particles, Python and editor tools, rigging and animation, and keeping art inside performance budgets.',
   'preset.tech_art.chip': 'New track',
   'preset.spring_boot.title': 'Java & Spring Boot',
   'preset.spring_boot.desc':
@@ -301,9 +301,9 @@ const en = {
   'step.unity.title': 'Unity game development',
   'step.unity.desc': 'The game loop, physics, coroutines, prefabs and performance.',
   'step.tech_art_shaders.title': 'Technical art: shaders and rendering',
-  'step.tech_art_shaders.desc': 'Shader stages, Shader Graph, URP, textures and normal maps, transparency and shader variants.',
+  'step.tech_art_shaders.desc': 'Shader stages, Shader Graph, PBR materials, URP lighting and post-processing, transparency and shader variants.',
   'step.tech_art_pipeline.title': 'Technical art: VFX, tools and optimization',
-  'step.tech_art_pipeline.desc': 'Particles and VFX Graph, Python and editor tools, rigging, the Blender to Unity pipeline and profiling.',
+  'step.tech_art_pipeline.desc': 'Particles and VFX Graph, Python and editor tools, rigging and animation, the Blender to Unity pipeline and profiling.',
   'step.backend_frameworks.title': 'A backend framework',
   'step.backend_frameworks.desc': 'Spring Boot, ASP.NET Core and Laravel: dependency injection, data access and request handling.',
   'step.networking_fundamentals.title': 'Networking fundamentals',
@@ -620,7 +620,7 @@ const ar: Record<TranslationKey, string> = {
   'preset.game_dev.chip': 'تطوير الألعاب',
   'preset.tech_art.title': 'Unity والفن التقني',
   'preset.tech_art.desc':
-    'Unity مع أدوات الفنان التقني: الـshaders و Shader Graph، والتصيير في URP، والـtextures والـnormal maps، و VFX Graph والجسيمات، وأدوات Python لـBlender، والربط بالهيكل العظمي (rigging)، وإبقاء الفن ضمن ميزانيات الأداء.',
+    'Unity مع أدوات الفنان التقني: الـshaders و Shader Graph، والتصيير والإضاءة في URP، و textures الـPBR والـnormal maps، و VFX Graph والجسيمات، وأدوات Python والمحرّر، والـrigging والحركة، وإبقاء الفن ضمن ميزانيات الأداء.',
   'preset.tech_art.chip': 'مسار جديد',
   'preset.spring_boot.title': 'Java و Spring Boot',
   'preset.spring_boot.desc':
@@ -808,9 +808,9 @@ const ar: Record<TranslationKey, string> = {
   'step.unity.title': 'تطوير الألعاب بـUnity',
   'step.unity.desc': 'حلقة اللعبة والفيزياء والـcoroutines والـprefabs والأداء.',
   'step.tech_art_shaders.title': 'الفن التقني: الـshaders والتصيير',
-  'step.tech_art_shaders.desc': 'مراحل الـshader، و Shader Graph، و URP، والـtextures والـnormal maps، والشفافية ونسخ الـshader.',
+  'step.tech_art_shaders.desc': 'مراحل الـshader، و Shader Graph، ومواد PBR، والإضاءة والمعالجة اللاحقة في URP، والشفافية ونسخ الـshader.',
   'step.tech_art_pipeline.title': 'الفن التقني: المؤثرات والأدوات والتحسين',
-  'step.tech_art_pipeline.desc': 'الجسيمات و VFX Graph، وأدوات Python والمحرّر، والـrigging، وخط الإنتاج من Blender إلى Unity، وقياس الأداء.',
+  'step.tech_art_pipeline.desc': 'الجسيمات و VFX Graph، وأدوات Python والمحرّر، والـrigging والحركة، وخط الإنتاج من Blender إلى Unity، وقياس الأداء.',
   'step.backend_frameworks.title': 'إطار عمل للواجهة الخلفية',
   'step.backend_frameworks.desc': 'Spring Boot و ASP.NET Core و Laravel: حقن الاعتماديات والوصول إلى البيانات ومعالجة الطلبات.',
   'step.networking_fundamentals.title': 'أساسيات الشبكات',

@@ -843,5 +843,75 @@
     ],
     "correctAnswer": 1,
     "explanation": "Budgets only work when someone splits them per asset type (characters, props, VFX), bakes them into import presets and checks, and profiles builds on real devices. That ownership is a core part of the technical artist role and a common interview topic."
+  },
+  {
+    "id": 1444,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "Interview: \"Our game runs at 20 FPS on a mid-range phone. Walk me through what you would do.\" What is the best first step?",
+    "options": [
+      "Lower every texture to 256x256 straight away.",
+      "Tell the team to buy faster phones for testing.",
+      "Remove all post-processing and lights.",
+      "Profile a development build on the actual phone to find whether it is CPU- or GPU-bound, and which system costs the most, before changing anything."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Interviewers want a method, not a list of guesses. Measure on the target device, find the bottleneck (CPU scripts, draw calls, GPU fill rate, memory), fix the biggest cost, and measure again. Mention the tools: Profiler, Frame Debugger, Memory Profiler and the platform's GPU tools."
+  },
+  {
+    "id": 1445,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "Interview: \"An art director wants real-time reflections on every window in a mobile city level. What do you say?\" Which answer shows the right mindset?",
+    "options": [
+      "\"Yes\", and implement it, whatever it costs.",
+      "\"No, it is impossible on mobile.\"",
+      "Explain the cost, offer cheaper ways to get the look (baked reflection probes, cubemaps, a fake interior shader), prototype the best one and show the numbers.",
+      "Ask a programmer to decide."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A technical artist protects both the art vision and the budget. Good answers translate a visual goal into options with known costs, then let measurements decide. Saying yes to everything or no to everything both fail."
+  },
+  {
+    "id": 1446,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "What do recruiters usually want to see in a junior technical artist portfolio?",
+    "options": [
+      "As many unfinished experiments as possible.",
+      "Only final renders, with no explanation.",
+      "A few polished pieces, each with a breakdown: the problem, the node graph or code, iterations, and performance numbers.",
+      "A list of every software you have opened once."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Technical artists are hired for how they solve problems. Four or five finished pieces with short breakdowns (video, graph screenshots, a GitHub link for tools, frame-time cost) say more than twenty pretty images. Show at least one tool and one optimization, not only shaders."
+  },
+  {
+    "id": 1447,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "In a practical test you are asked to \"make a shader that shows damage on a car\". What is the strongest approach?",
+    "options": [
+      "Confirm the target platform and render pipeline, build a simple working version first (a damage mask blending in scratches and dents through a parameter), then improve it and write down your choices and cost.",
+      "Spend the whole time on the most complex effect you can imagine.",
+      "Download a shader from the internet.",
+      "Only write a document describing the shader."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Practical tests check that you can deliver within limits. A working, parameter-driven first version, then polish, plus short notes on trade-offs (texture count, keywords, mobile cost), beats an ambitious effect that is not finished."
+  },
+  {
+    "id": 1448,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "An artist asks why their 8K textures were downsized by your import rules. What is the best way to explain it?",
+    "options": [
+      "Tell them the rules are the rules.",
+      "Quietly raise the limit for them only.",
+      "Show them, with numbers and a side-by-side at the real camera distance, how much memory 8K costs on the target device and that 2K looks the same in game.",
+      "Send them a link to the GPU's technical documentation."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Much of a technical artist's job is communication. Showing the visual difference at gameplay distance and the memory cost (an 8K RGBA texture is 16 times a 2K one) turns a rule into a shared decision, and artists keep following it."
   }
 ]

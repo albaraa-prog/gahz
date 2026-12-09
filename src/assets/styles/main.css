@@ -942,6 +942,12 @@ code {
     gap: 8px;
     z-index: 1100;
     max-width: min(400px, calc(100vw - 48px));
+    /*
+     * Toasts are text only. Let clicks pass through them, so a toast never
+     * blocks what sits under it, such as the footer's "Analytics choice" link
+     * right after the consent banner's "Saved" toast.
+     */
+    pointer-events: none;
 }
 .toast {
     background: var(--bg);

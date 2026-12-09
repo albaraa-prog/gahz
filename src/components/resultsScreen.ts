@@ -3,8 +3,16 @@
 import type { ReviewFilter, VerdictLevel } from '../types';
 import { categoryLabel, questionDirection, questionText } from '../services/questionText';
 import { mistakeQuestions } from '../services/mistakes';
-import { openRoadmap, returnToHome, startMistakesQuiz } from '../services/quizEngine';
-import { findPath, parseRoadmapMode, pathForStep } from '../services/roadmap';
+import { openRoadmap, returnToHome, startMistakesQuiz, startRoadmapStep } from '../services/quizEngine';
+import {
+  type RoadmapPath,
+  type StepId,
+  masteredQuestionIds,
+  nextStepInPath,
+  parseRoadmapMode,
+  pathWithStep,
+  stepProgress,
+} from '../services/roadmap';
 import { byId, closestFrom, svgById } from '../utils/dom';
 import { escapeHtml, formatLine, formatRichText } from '../utils/helpers';
 import { t, type TranslationKey } from '../utils/i18n';
@@ -26,6 +34,48 @@ const FILTER_LABEL: Record<ReviewFilter, TranslationKey> = {
   flagged: 'filter.flagged',
 };
 
+interface RoadmapContext {
+  step: StepId;
+  path: RoadmapPath;
+  next: StepId | null;
+}
+
+/** For a quiz started from a roadmap step: its path and the step after it. Null for any other quiz. */
+function roadmapContext(): RoadmapContext | null {
+  const step = parseRoadmapMode(state.activeMode);
+  if (step === null) return null;
+  // Stay on the path the step was started from; after a resumed quiz, fall back to a path that has the step.
+  const path = pathWithStep(step, state.roadmapPath);
+  if (!path) return null;
+  return { step, path, next: nextStepInPath(path, step, state.allQuestions) };
+}
+
+/**
+ * A step quiz leads on: "Next step" starts the next step of the same path, and
+ * "Back to <path>" opens the path. Other quizzes keep "Try another exam".
+ */
+function renderRoadmapActions(): void {
+  const context = roadmapContext();
+  const nextBtn = byId('nextStepBtn');
+  const pathBtn = byId('continueRoadmapBtn');
+  const homeBtn = byId('returnHomeBtn');
+  const retryBtn = byId('retryStepBtn');
+
+  nextBtn.hidden = context?.next == null;
+  if (context?.next) nextBtn.textContent = t('results.nextStep', { step: t(`step.${context.next}.title`) });
+
+  pathBtn.hidden = context === null;
+  if (context) pathBtn.textContent = t('results.backToPath', { path: t(`path.${context.path.id}.title`) });
+  // On the last step of a path, going back to the path is the main way on.
+  pathBtn.className = context !== null && context.next === null ? 'btn' : 'btn btn-outline';
+
+  // Inside a path, "another exam" is a quiet way out rather than the main button.
+  homeBtn.className = context === null ? 'btn' : 'link-btn';
+
+  const done = context ? stepProgress(context.step, state.allQuestions, masteredQuestionIds(state.history)).done : true;
+  retryBtn.hidden = done;
+}
+
 function renderSummary(animate: boolean): void {
   const report = state.lastReport;
   if (!report) return;
@@ -38,7 +88,7 @@ function renderSummary(animate: boolean): void {
   practice.hidden = mistakes === 0;
   practice.textContent = t('mistakes.again', { n: mistakes });
 
-  byId('continueRoadmapBtn').hidden = parseRoadmapMode(state.activeMode) === null;
+  renderRoadmapActions();
 
   const verdict = VERDICTS[report.verdict];
   const badge = byId('scoreVerdictBadge');
@@ -163,12 +213,15 @@ const FILTERS: readonly ReviewFilter[] = ['all', 'correct', 'incorrect', 'flagge
 
 export function initResultsScreen(): void {
   byId('returnHomeBtn').addEventListener('click', returnToHome);
-  byId('continueRoadmapBtn').addEventListener('click', () => {
-    // Stay on the path the step was started from; after a resumed quiz, fall back to a path that has the step.
-    const step = parseRoadmapMode(state.activeMode);
-    const current = findPath(state.roadmapPath);
-    const onCurrent = step !== null && current !== undefined && (current.steps as readonly string[]).includes(step);
-    openRoadmap(onCurrent || step === null ? state.roadmapPath : pathForStep(step)?.id);
+  byId('continueRoadmapBtn').addEventListener('click', () => openRoadmap(roadmapContext()?.path.id));
+  byId('nextStepBtn').addEventListener('click', () => {
+    const context = roadmapContext();
+    const next = context?.next;
+    if (context && next) startSafely(() => startRoadmapStep(next, context.path.id));
+  });
+  byId('retryStepBtn').addEventListener('click', () => {
+    const context = roadmapContext();
+    if (context) startSafely(() => startRoadmapStep(context.step, context.path.id));
   });
   byId('practiceMistakesBtn').addEventListener('click', () => startSafely(startMistakesQuiz));
 

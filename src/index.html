@@ -35,6 +35,9 @@
         <section id="homeScreen" class="screen active">
             <div id="homeNotices"></div>
 
+            <!-- Continue learning: where the learner left off. Hidden until there is something to resume. See components/continueCard.ts. -->
+            <section class="continue-card" id="continueCard" aria-labelledby="continueCardTitle" hidden></section>
+
             <div class="hero">
                 <div class="hero-copy">
                     <p class="eyebrow" data-i18n="home.eyebrow">Open-source interview practice</p>
@@ -216,9 +219,14 @@
                     </div>
                     <div class="score-badge-desc" id="scoreVerdictBadge"></div>
                     <p class="score-counts" id="scoreCountsText"></p>
-                    <button class="btn mt-15" type="button" id="returnHomeBtn" data-i18n="results.again">Try another exam</button>
-                    <button class="link-btn mt-15" type="button" id="continueRoadmapBtn" data-i18n="roadmap.resultsBack" hidden>Continue the roadmap</button>
-                    <button class="link-btn mt-15" type="button" id="practiceMistakesBtn" hidden></button>
+                    <!-- After a roadmap step quiz: go on to the next step of the same path, or back to the path. See resultsScreen.ts. -->
+                    <div class="results-actions">
+                        <button class="btn" type="button" id="nextStepBtn" hidden></button>
+                        <button class="btn btn-outline" type="button" id="continueRoadmapBtn" hidden></button>
+                        <button class="btn" type="button" id="returnHomeBtn" data-i18n="results.again">Try another exam</button>
+                        <button class="link-btn" type="button" id="retryStepBtn" data-i18n="results.retryStep" hidden>Practice this step again</button>
+                        <button class="link-btn" type="button" id="practiceMistakesBtn" hidden></button>
+                    </div>
                 </div>
 
                 <div class="results-details-card">

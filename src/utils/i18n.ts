@@ -181,7 +181,18 @@ const en = {
   'roadmap.rule':
     'A step is complete once you have answered {percent}% of its questions correctly, in any quiz. Progress is worked out from your history, so it follows your account.',
   'roadmap.mode': 'Roadmap: {step}',
-  'roadmap.resultsBack': 'Continue the roadmap',
+  'results.nextStep': 'Next step: {step}',
+  'results.backToPath': 'Back to {path}',
+  'results.retryStep': 'Practice this step again',
+  'continue.title': 'Continue learning',
+  'continue.quizTitle': 'Quiz in progress',
+  'continue.quizDesc': '{answered} of {total} questions answered',
+  'continue.resumeQuiz': 'Resume quiz',
+  'continue.lessonDesc': 'Lesson · step {n} of {total}',
+  'continue.resumeLesson': 'Resume lesson',
+  'continue.nextUp': 'Up next: step {n}, {step}',
+  'continue.stepQuiz': 'Take the step quiz',
+  'continue.viewPath': 'Open the path',
 
   // Interactive lessons
   'lesson.title': 'Learn by doing',
@@ -688,7 +699,18 @@ const ar: Record<TranslationKey, string> = {
   'roadmap.rule':
     'تكتمل الخطوة عندما تجيب إجابة صحيحة عن {percent}% من أسئلتها في أي اختبار. يُحسب التقدّم من سجلّك، لذلك ينتقل مع حسابك.',
   'roadmap.mode': 'خارطة التعلّم: {step}',
-  'roadmap.resultsBack': 'متابعة خارطة التعلّم',
+  'results.nextStep': 'الخطوة التالية: {step}',
+  'results.backToPath': 'العودة إلى {path}',
+  'results.retryStep': 'تدرّب على هذه الخطوة مجدداً',
+  'continue.title': 'تابع التعلّم',
+  'continue.quizTitle': 'اختبار لم يكتمل',
+  'continue.quizDesc': 'أجبت عن {answered} من {total} سؤالاً',
+  'continue.resumeQuiz': 'تابع الاختبار',
+  'continue.lessonDesc': 'درس · الخطوة {n} من {total}',
+  'continue.resumeLesson': 'تابع الدرس',
+  'continue.nextUp': 'التالي: الخطوة {n}، {step}',
+  'continue.stepQuiz': 'ابدأ اختبار الخطوة',
+  'continue.viewPath': 'افتح المسار',
 
   // Interactive lessons
   'lesson.title': 'تعلّم بالتطبيق',

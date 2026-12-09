@@ -10,6 +10,7 @@ import { initFooter } from './components/footer';
 import { initHistoryTable } from './components/historyTable';
 import { initHomeScreen } from './components/homeScreen';
 import { initLessonScreen } from './components/lessonScreen';
+import { initContinueCard, renderContinueCard } from './components/continueCard';
 import { initDialog, showDialog } from './components/modal';
 import { initNavbar } from './components/navbar';
 import { initQuestionCard } from './components/questionCard';
@@ -74,7 +75,10 @@ async function offerResume(): Promise<void> {
     cancelLabel: t('resume.discard'),
   });
   if (resume) resumeQuiz(session);
-  else discardSavedSession();
+  else {
+    discardSavedSession();
+    renderContinueCard();
+  }
 }
 
 function initConnectivity(): void {
@@ -106,6 +110,7 @@ function main(): void {
   initNavbar();
   initAuthModal();
   initHomeScreen(guarded(loadBank));
+  initContinueCard();
   initCustomConfig();
   initHistoryTable();
   initQuestionCard();

@@ -25,6 +25,14 @@ import { projectDissolveShader } from './project-dissolve-shader';
 import { projectFireEffect } from './project-fire-effect';
 import { projectProfileUnityScene } from './project-profile-unity-scene';
 import { vectorMathsTechArt } from './vector-maths-tech-art';
+import { apiRateLimitsCaching } from './api-rate-limits-caching';
+import { backendFrameworkBasics } from './backend-framework-basics';
+import { frontendHtmlCssReact } from './frontend-html-css-react';
+import { networkingTcpTls } from './networking-tcp-tls';
+import { plsqlFirstBlocks } from './plsql-first-blocks';
+import { restApiBasics } from './rest-api-basics';
+import { subnettingDhcpDns } from './subnetting-dhcp-dns';
+import { systemsConcurrencyPaths } from './systems-concurrency-paths';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -48,4 +56,12 @@ export const LESSONS: readonly Lesson[] = [
   projectFireEffect,
   projectBlenderExportTool,
   projectProfileUnityScene,
+  frontendHtmlCssReact,
+  restApiBasics,
+  apiRateLimitsCaching,
+  plsqlFirstBlocks,
+  backendFrameworkBasics,
+  systemsConcurrencyPaths,
+  networkingTcpTls,
+  subnettingDhcpDns,
 ];

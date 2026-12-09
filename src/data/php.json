@@ -7,11 +7,11 @@
     "codeSnippet": "trait TraitA { function test() { echo 'A'; } }\ntrait TraitB { function test() { echo 'B'; } }\nclass MyClass {\n    use TraitA, TraitB;\n}",
     "options": [
       "TraitB overrides TraitA automatically.",
-      "It causes a fatal error during compilation/parsing.",
+      "Both methods are merged, executing one after the other.",
       "PHP resolves it by checking the alphabetical order of traits.",
-      "Both methods are merged, executing one after the other."
+      "It causes a fatal error during compilation/parsing."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "If two traits insert a method with the same name, a fatal error is produced. To resolve this collision, the class developer must explicitly configure precedence using the `insteadof` operator or define an alias using `as`."
   },
   {
@@ -34,12 +34,12 @@
     "difficulty": "medium",
     "question": "What is the effect of using `declare(strict_types=1);` in a PHP script?",
     "options": [
-      "It forces PHP to encrypt all outputs sent to the client.",
-      "It strict-checks parameter and return types of functions, throwing a TypeError if arguments do not match expected types exactly.",
-      "It disables array coercion, preventing indexes from containing strings.",
-      "It converts all variables to read-only constants."
+      "It forces PHP to encrypt every output sent to the client, so responses cannot be read by anyone if they are intercepted.",
+      "It converts every variable in the file into a read-only constant once it has been assigned for the first time.",
+      "It disables array coercion, preventing array indexes from containing strings or floats anywhere in the script.",
+      "It strict-checks parameter and return types of functions, throwing a TypeError if arguments do not match expected types exactly."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "By declaring `strict_types=1`, PHP enforces strict type checking on function calls within that file. If there's a type mismatch (e.g. passing a string float to a float parameter), PHP throws a `TypeError` rather than coercing the value."
   },
   {
@@ -62,12 +62,12 @@
     "difficulty": "medium",
     "question": "How can you prevent Session Fixation vulnerabilities in PHP applications?",
     "options": [
-      "By storing session IDs in cookies rather than URLs.",
       "By calling session_regenerate_id(true) upon user login.",
+      "By storing session IDs in cookies rather than URLs.",
       "By setting session.gc_maxlifetime to 0.",
       "By encrypting the $_SESSION array manually before script ends."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Session Fixation occurs when an attacker forces a victim to use a known session ID. Regenerating the session ID upon authentication changes the session token and invalidates the old one, neutralizing the attack."
   },
   {
@@ -76,10 +76,10 @@
     "difficulty": "medium",
     "question": "What is the security advantage of using PDO Prepared Statements over raw query concatenation?",
     "options": [
-      "They execute queries faster by bypassing database compilation steps.",
+      "They run queries faster by skipping the database's parse and compile steps on every execution.",
       "They automatically bind parameters and separate SQL instruction logic from input data, preventing SQL Injection.",
-      "They allow developers to execute shell commands directly inside SQL.",
-      "They compress data structures before transport."
+      "They let developers run shell commands directly from inside SQL statements whenever the database driver allows it.",
+      "They compress the query and its data structures before they are sent over the network to the server."
     ],
     "correctAnswer": 1,
     "explanation": "Prepared statements send the query template to the database separately from the parameters. The database compiles the template first. Since parameters are bound afterward, user input is never parsed as executable SQL commands, removing SQL injection risks."
@@ -91,9 +91,9 @@
     "question": "Under PSR-4 autoloading standards, how are namespaces and directory structures mapped?",
     "options": [
       "Fully qualified class name namespaces map directly to subdirectories and class filenames on the disk.",
-      "All classes must be registered manually in a single database file.",
-      "PHP dynamically reads class contents at startup, regardless of namespace.",
-      "Classes must be loaded via require_once in alphabetical order."
+      "All classes must be registered by hand in a single database file that Composer reads at startup.",
+      "PHP reads the contents of every class file at startup and loads them all, regardless of namespace.",
+      "Classes must be loaded with require_once in alphabetical order, starting from the project root folder."
     ],
     "correctAnswer": 0,
     "explanation": "PSR-4 defines a structure where namespace prefixes map to base directories, and class names map directly to matching filenames (e.g. `App\\Models\\User` resolves to `src/Models/User.php`). This facilitates automated loaders."
@@ -106,11 +106,11 @@
     "codeSnippet": "$arr = [];\n$arr[1.5] = 'a';\n$arr['1'] = 'b';\nprint_r($arr);",
     "options": [
       "[1.5 => 'a', '1' => 'b']",
-      "[1 => 'b']",
+      "[1 => 'a', '1' => 'b']",
       "Raises a Fatal Type Error",
-      "[1 => 'a', '1' => 'b']"
+      "[1 => 'b']"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "PHP arrays coerce numerical strings and float keys to integers if they look like integers or fit. Here, `1.5` is cast to integer `1`, storing `'a'`. Next, the string key `'1'` is also coerced to integer `1`, overwriting the value with `'b'`. Thus, the array becomes `[1 => 'b']`."
   },
   {
@@ -134,10 +134,10 @@
     "difficulty": "medium",
     "question": "What PHP 8 feature allows declaring properties and constructor parameters in a single line?",
     "options": [
-      "Attributes",
-      "Match expressions",
+      "Attributes (#[...])",
+      "Match Expressions",
       "Constructor Property Promotion",
-      "Named Arguments"
+      "Named Arguments in Calls"
     ],
     "correctAnswer": 2,
     "explanation": "Constructor Property Promotion allows developers to combine property declaration, type-hinting, parameter matching, and assignment into a single constructor signature line (e.g. `public function __construct(private string $name) {}`)."
@@ -149,12 +149,12 @@
     "question": "What does this statement output in PHP 8?",
     "codeSnippet": "var_dump(0 == \"a\");",
     "options": [
-      "bool(true)",
       "bool(false)",
+      "bool(true)",
       "int(0)",
       "It throws a TypeError"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "PHP 8 changed how a number is compared with a non-numeric string: the number is converted to a string, so this compares \"0\" with \"a\" and gives false. In PHP 7 the string was converted to the number 0 and the result was true, which caused many bugs."
   },
   {
@@ -207,12 +207,12 @@
     "difficulty": "medium",
     "question": "How does the PHP 8 `match` expression differ from `switch`?",
     "options": [
-      "`match` compares loosely with `==` and falls through to the next case by default",
-      "`match` compares strictly with `===`, returns a value, has no fall-through and throws `UnhandledMatchError` when nothing matches",
-      "`match` can be used only with integers",
-      "`match` is only a shorter spelling of `switch` with identical behavior"
+      "`match` compares loosely with `==` and falls through to the next case unless each arm ends with `break`",
+      "`match` is only a shorter spelling of `switch` with identical behaviour, kept mainly for developers who are coming from Rust",
+      "`match` can be used only with integer subjects and integer arms, so strings and enums still need `switch`",
+      "`match` compares strictly with `===`, returns a value, has no fall-through and throws `UnhandledMatchError` when nothing matches"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`match` is an expression, so its result can be assigned directly. It uses strict comparison, each arm is a single expression with no `break` needed, and an unmatched value with no `default` arm throws instead of being silently skipped."
   }
 ]

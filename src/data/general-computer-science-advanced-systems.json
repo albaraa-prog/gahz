@@ -6,11 +6,11 @@
     "question": "Why does appending elements to a dynamic array (like Dart's `List` or C++ `std::vector`) have an Amortized Time Complexity of O(1), despite occasional O(N) reallocation copies?",
     "options": [
       "When capacity is exceeded, the array grows by exactly one slot and copies its elements with a single memmove, which the CPU performs in constant time whatever the length, so every append is genuinely O(1) rather than O(1) on average.",
-      "When capacity is exceeded, the array doubles its capacity (geometric growth); doubling means copying occurs exponentially less often, distributing the cost of N reallocations across N insertions so each append averages O(1) constant time.",
       "The array never copies its elements: on overflow it allocates a new block and links it to the previous one, so indexing walks the chain of blocks while appending only ever writes into the newest block in constant time.",
+      "When capacity is exceeded, the array doubles its capacity (geometric growth); doubling means copying occurs exponentially less often, distributing the cost of N reallocations across N insertions so each append averages O(1) constant time.",
       "When capacity is exceeded, the runtime reserves a fixed 10 extra slots; because reallocation then happens only once in every 10 appends, the copying cost is divided by a constant and each append averages O(1) time."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "By growing geometrically (doubling capacity $1 \to 2 \to 4 \to 8 \to dots \to N$), the total copy operations after inserting $N$ items is $1 + 2 + 4 + dots + N/2 < N$. Dividing total work $N$ by $N$ insertions yields an amortized cost of $\frac{O(N)}{N} = O(1)$ per append."
   },
   {
@@ -19,12 +19,12 @@
     "difficulty": "hard",
     "question": "In Hash Table design, what is the difference between 'Separate Chaining' and 'Open Addressing (Linear Probing)' for collision resolution?",
     "options": [
-      "Separate Chaining is only used in SQL databases; Open Addressing is for NoSQL.",
-      "Separate Chaining stores colliding elements in a linked list or red-black tree at each bucket index; Open Addressing stores all entries directly in the array table and searches for the next available open slot when collisions occur.",
-      "Open Addressing allows infinite key insertions without resizing.",
-      "Separate Chaining disables hash functions."
+      "Separate Chaining is only used by SQL database indexes, while Open Addressing is used by NoSQL key-value stores; both give the same lookup speed in memory.",
+      "Open Addressing allows an unlimited number of keys without ever resizing the table, because colliding keys are moved into a second hash table that grows on demand and is searched after the first one.",
+      "Separate Chaining keeps colliding entries in a list (or tree) at each bucket; Open Addressing stores every entry in the array itself and probes for the next free slot when a collision happens.",
+      "Separate Chaining disables the hash function and keeps one long sorted list per table, so lookups use binary search instead of computing a bucket index."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "In **Separate Chaining** (used by Java HashMap), each bucket index points to a linked list or tree holding colliding entries. In **Open Addressing** (Linear/Quadratic Probing, Robin Hood Hashing), all entries reside in the main table array itself; collisions probe subsequent empty slots, requiring a load factor $alpha < 0.7$ to prevent clustering."
   },
   {
@@ -34,11 +34,11 @@
     "question": "Why do enterprise databases (PostgreSQL, SQLite, MySQL) use multi-way B-Trees and B+Trees for disk indexes rather than binary search trees (AVL or Red-Black Trees)?",
     "options": [
       "B-Trees keep every key in sorted order while binary search trees do not, so only a B-Tree can answer range queries and ORDER BY; an AVL or Red-Black tree would need a full table scan for every such query.",
-      "B-Trees have high branching factors (hundreds of keys per node), keeping tree depth extremely shallow (3-4 levels) and matching node sizes to disk block/page sizes (4KB-16KB), minimizing expensive random disk I/O reads.",
+      "B-Trees give O(1) lookups because each node is a hash table of its keys, while balanced binary trees are limited to O(log N); that constant-time access is what makes them suitable for very large on-disk indexes.",
       "B-Trees never need rebalancing after an insert or delete, whereas AVL and Red-Black trees must rewrite the entire index file on each rotation, which makes writes to a binary tree index far too slow for production tables.",
-      "B-Trees give O(1) lookups because each node is a hash table of its keys, while balanced binary trees are limited to O(log N); that constant-time access is what makes them suitable for very large on-disk indexes."
+      "B-Trees have high branching factors (hundreds of keys per node), keeping tree depth extremely shallow (3-4 levels) and matching node sizes to disk block/page sizes (4KB-16KB), minimizing expensive random disk I/O reads."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Disk I/O is millions of times slower than RAM. A binary tree holding 10,000,000 items has a height of $approx 24$, requiring 24 sequential disk seeks. A B-Tree with a branching factor of 500 has a height of only 3, requiring at most 3 disk block reads to locate any record in millions of rows."
   },
   {
@@ -47,12 +47,12 @@
     "difficulty": "hard",
     "question": "When finding the shortest path in a graph, which algorithm should be selected for unweighted graphs versus non-negative weighted graphs?",
     "options": [
-      "Unweighted: Dijkstra; Weighted: Breadth-First Search (BFS)",
-      "Unweighted: Breadth-First Search (BFS) in O(V + E) time; Weighted: Dijkstra's Algorithm using a Min-Priority Queue in O((V + E) log V) time.",
-      "Unweighted: Depth-First Search (DFS); Weighted: Bubble Sort",
-      "All graph algorithms require O(V^3) time."
+      "Unweighted: Dijkstra's Algorithm with a priority queue; Weighted: Breadth-First Search (BFS), which explores the graph layer by layer from the source.",
+      "Both cases need Floyd-Warshall, because every shortest-path algorithm requires O(V^3) time on any graph.",
+      "Unweighted: Depth-First Search (DFS), which finds the shortest path first; Weighted: Bubble Sort on the edge weights.",
+      "Unweighted: Breadth-First Search (BFS) in O(V + E) time; Weighted: Dijkstra's Algorithm using a Min-Priority Queue in O((V + E) log V) time."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "For **unweighted graphs**, Breadth-First Search (BFS) explores vertices level by level, guaranteeing the shortest path in $O(V + E)$ time. For **weighted graphs with non-negative edge costs**, Dijkstra's algorithm greedily expands the lowest cumulative distance node using a binary heap / priority queue in $O((V + E)log V)$ time."
   },
   {
@@ -61,12 +61,12 @@
     "difficulty": "hard",
     "question": "Which two data structures are combined to implement an LRU (Least Recently Used) Cache with O(1) Get and O(1) Put operations?",
     "options": [
-      "A sorted Array (for binary-search lookup of keys) and a Binary Search Tree (for ordering nodes by last access time and evicting the leftmost one).",
       "HashMap (for O(1) key-to-node lookup) and a Doubly Linked List (for O(1) node removal, head insertion, and tail eviction of stale elements).",
+      "A sorted Array (for binary-search lookup of keys) and a Binary Search Tree (for ordering nodes by last access time and evicting the leftmost one).",
       "A Stack (to push the most recently used key on top) and a Queue (to evict the oldest key from the front when capacity is exceeded).",
       "A Min-Heap keyed by last-access timestamp (for evicting the smallest entry) and a Trie (for looking keys up by their characters)."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "A standard `HashMap` provides $O(1)$ key lookup but cannot track access recency in $O(1)$. A `Doubly Linked List` maintains recency order: accessed nodes are spliced out and moved to the head in $O(1)$, and when capacity is full, the tail node (least recently used) is evicted in $O(1)$."
   },
   {
@@ -76,7 +76,7 @@
     "question": "What is the core difference between Stack memory allocation and Heap memory allocation in compiled programming languages?",
     "options": [
       "Stack memory is shared by all threads of a process and is freed by the garbage collector; Heap memory is private to each thread, has a small fixed size set at compile time, and is released automatically when the function that used it returns.",
-      "Stack allocation is fast, automatic, follows strict LIFO order, managed directly by CPU pointer adjustments for local variables, but has a fixed size (risking Stack Overflow); Heap allocation is dynamic for runtime-sized objects, requires manual deallocation or garbage collection, and is subject to memory fragmentation.",
+      "Stack allocation is fast and automatic, follows LIFO order for local variables, and has a fixed size (risking stack overflow); Heap allocation suits runtime-sized objects but needs manual freeing or garbage collection and can fragment.",
       "Stack allocation is used for objects whose size is only known at run time and can grow without limit; Heap allocation is reserved for local variables and return addresses, and is always the faster of the two because it is a single pointer move.",
       "Both are managed in the same way by the operating system and differ only in location: the Stack is kept in the CPU cache for speed and the Heap in main memory, which is why stack data remains valid after its function returns."
     ],
@@ -89,7 +89,7 @@
     "difficulty": "hard",
     "question": "What is the semantic difference between a Mutex and a Counting Semaphore in concurrent programming?",
     "options": [
-      "A Mutex lets any number of reader threads into a critical section and blocks only writers; a Semaphore is a binary flag that any thread may set, used purely for signalling between processes rather than for protecting shared resources.",
+      "A Mutex lets any number of reader threads into a critical section and blocks only writers; a Semaphore is a binary flag that any thread may set or clear, used purely for signalling between processes rather than for protecting shared resources such as a connection pool.",
       "A Mutex (Mutual Exclusion) has ownership semantics and allows only 1 thread at a time into a critical section (only the locking thread can unlock it); a Semaphore maintains a counter of available permits and allows up to N threads concurrent access to a resource pool.",
       "A Mutex is a counter of available permits that any thread may release, allowing up to N threads in at once; a Semaphore is owned by the single thread that acquired it and can only be released by that same thread.",
       "A Mutex spins in a busy loop and never puts the waiting thread to sleep, so it suits long waits; a Semaphore always suspends the thread through the kernel, so it suits very short critical sections and cannot count above one."
@@ -104,11 +104,11 @@
     "question": "Which four Coffman conditions must simultaneously hold true for a Deadlock to occur in a concurrent system?",
     "options": [
       "Fast CPU, High RAM, Low Disk, Network Timeout",
-      "1) Mutual Exclusion, 2) Hold and Wait, 3) No Preemption, 4) Circular Wait.",
       "1) Encryption, 2) Serialization, 3) Compression, 4) Deserialization.",
+      "1) Mutual Exclusion, 2) Hold and Wait, 3) No Preemption, 4) Circular Wait.",
       "1) Read Lock, 2) Write Lock, 3) Shared Lock, 4) Schema Lock."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Deadlock requires all 4 **Coffman Conditions**: 1) **Mutual Exclusion** (resources cannot be shared), 2) **Hold and Wait** (threads holding resources request new ones), 3) **No Preemption** (resources cannot be forcibly taken), 4) **Circular Wait** (Thread A waits for B, B waits for A). Breaking *any single condition* (e.g. enforcing strict global lock ordering) prevents deadlocks."
   },
   {
@@ -118,7 +118,7 @@
     "question": "According to the CAP theorem and PACELC theorem, what fundamental tradeoff must a distributed banking database make during a network partition (P)?",
     "options": [
       "During a network Partition (P), the system must give up Partition tolerance: it keeps both Consistency (C) and Availability (A) by ignoring the unreachable nodes and merging their writes later, which is why financial ledger systems are classed as CA.",
-      "During a network Partition (P), the system must choose between Consistency (C - reject or delay writes to prevent stale reads) or Availability (A - accept writes on all nodes risking divergent/inconsistent account balances); financial ledger systems strictly choose CP (Consistency & Partition Tolerance).",
+      "During a Partition (P), the system must choose Consistency (C: reject or delay writes to avoid stale reads) or Availability (A: accept writes everywhere and risk diverging balances); financial ledgers choose CP.",
       "During a network Partition (P), the system must choose between Latency (L - answer quickly from memory and risk losing writes on a crash) or Durability (D - flush every write to disk first); financial ledger systems choose low latency.",
       "A network Partition (P) only affects reads, so the system keeps accepting writes on every node and reconciles conflicting account balances afterwards with last-write-wins timestamps; financial ledger systems choose AP because eventual consistency is enough for money."
     ],
@@ -131,12 +131,12 @@
     "difficulty": "hard",
     "question": "In systems engineering and queueing theory, what is Little's Law ($L = \\lambda W$) and how is it applied to mobile backend capacity?",
     "options": [
+      "L (average concurrent requests in the system) = lambda (arrival rate per second) x W (average latency per request); if latency doubles from 100ms to 200ms, the server must hold twice as many concurrent connections.",
       "L (Maximum requests per second a server can accept) = lambda (Number of CPU cores) x W (Requests each core completes per second); proving that doubling the cores doubles throughput regardless of how long each individual request takes.",
-      "L (Average number of concurrent requests in system) = lambda (Arrival rate of requests per second) x W (Average response time/latency per request); proving that if API latency doubles from 100ms to 200ms, the server must hold twice as many concurrent connections to handle the same traffic.",
       "L (Average latency per request) = lambda (Arrival rate of requests per second) x W (Number of requests waiting in the queue); proving that response time grows in proportion to queue length, so halving the queue always halves the latency.",
       "L (Number of packets lost) = lambda (Bandwidth of the network link) x W (Round-trip time between client and server); proving that a backend reached over a slower mobile network loses proportionally more requests and needs more retries."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "**Little's Law ($L = lambda W$)** states that the average number of concurrent requests $L$ equals the arrival throughput rate $lambda$ multiplied by the average response time $W$. For example, at 1,000 requests/sec with a 200ms latency ($0.2\text{s}$), the server holds $1000 \times 0.2 = 200$ concurrent connections. If latency spikes to 2 seconds, concurrency demands soar to 2,000, exhausting connection pools."
   }
 ]

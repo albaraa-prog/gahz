@@ -7,11 +7,11 @@
     "codeSnippet": "String s1 = \"hello\";\nString s2 = \"hello\";\nString s3 = new String(\"hello\");\n\nSystem.out.println((s1 == s2) + \" \" + (s1 == s3));",
     "options": [
       "true true",
-      "true false",
+      "false false",
       "false true",
-      "false false"
+      "true false"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "s1 and s2 are string literals stored in the String Constant Pool, so they refer to the same object (`s1 == s2` is true). s3 is created on the heap using `new String(...)`, creating a new instance, so `s1 == s3` is false."
   },
   {
@@ -107,12 +107,12 @@
     "difficulty": "medium",
     "question": "Which statement describes the behavior of Java Generics Type Erasure?",
     "options": [
-      "The JVM allocates specialized classes for each generic parameter type at runtime.",
       "Type parameters are replaced with their bounds or Object during compilation, meaning type details are lost at runtime.",
-      "Compiler converts generic classes to interface files, enforcing strict casting rules via serialization.",
+      "The JVM allocates specialized classes for each generic parameter type at runtime.",
+      "Compiler converts generic classes to interface files, enforcing strict casting rules at runtime via serialization.",
       "Generics are resolved via dynamic reflection on every method call."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Java generics are implemented via Type Erasure. The compiler enforces type safety at compile time and removes type parameters, replacing them with raw types or Object. Thus, generic type information is unavailable at runtime."
   },
   {
@@ -122,11 +122,11 @@
     "question": "Which feature was added to Interfaces in Java 8?",
     "options": [
       "Abstract methods",
-      "Private methods",
-      "Default and static methods with implementations",
-      "Instance field state definitions"
+      "Private constructors for subclasses",
+      "Instance fields that hold per-object state",
+      "Default and static methods with implementations"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "Java 8 introduced default methods (using the `default` keyword) and static methods inside interfaces. This allows adding new methods to interfaces without breaking existing implementations."
   },
   {
@@ -137,11 +137,11 @@
     "codeSnippet": "class Test {\n    static {\n        System.out.print(\"Static \");\n    }\n    {\n        System.out.print(\"Instance \");\n    }\n    Test() {\n        System.out.print(\"Constructor \");\n    }\n    public static void main(String[] args) {\n        new Test();\n    }\n}",
     "options": [
       "Instance Constructor Static",
-      "Static Instance Constructor",
+      "Static Constructor Instance",
       "Constructor Instance Static",
-      "Static Constructor Instance"
+      "Static Instance Constructor"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "First, static initializers run when the class is loaded. Then, instance initializers run when the object is instantiated, and finally, the constructor body executes."
   },
   {
@@ -152,11 +152,11 @@
     "codeSnippet": "Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
     "options": [
       "true true",
-      "true false",
+      "false true",
       "false false",
-      "false true"
+      "true false"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`==` on `Integer` objects compares references. Autoboxing reuses cached objects for values from -128 to 127, so `a` and `b` are the same object. 128 is outside the cache, so `c` and `d` are different objects. Compare wrapper values with `equals()`."
   },
   {

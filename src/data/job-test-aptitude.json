@@ -215,12 +215,12 @@
     "difficulty": "medium",
     "question": "A wall clock was set correctly at 8:00 in the morning, but it gains 15 minutes every hour. What time does it show when the real time is 2:00 in the afternoon the same day?",
     "options": [
-      "3:30 PM",
+      "3:45 PM",
       "3:00 PM",
       "2:15 PM",
-      "3:45 PM"
+      "3:30 PM"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 3,
     "explanation": "From 8:00 AM to 2:00 PM is 6 hours. The clock gains 6 × 15 = 90 minutes, so it shows 2:00 PM + 1 h 30 min = 3:30 PM."
   },
   {
@@ -229,12 +229,12 @@
     "difficulty": "medium",
     "question": "A class has 35 students. 20 take part in sports, 18 in the art club, and 8 in both. How many students take part in neither activity?",
     "options": [
-      "5",
+      "8",
       "13",
       "3",
-      "8"
+      "5"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 3,
     "explanation": "Students in at least one activity: 20 + 18 − 8 = 30 (the 8 are counted twice otherwise). Neither: 35 − 30 = 5."
   },
   {
@@ -313,12 +313,12 @@
     "difficulty": "medium",
     "question": "The average of five numbers is 12. After one number is removed, the average of the remaining four is 10. Which number was removed?",
     "options": [
-      "20",
       "2",
+      "20",
       "22",
       "12"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 1,
     "explanation": "Sum of five numbers: 5 × 12 = 60. Sum of the remaining four: 4 × 10 = 40. The removed number is 60 − 40 = 20."
   },
   {

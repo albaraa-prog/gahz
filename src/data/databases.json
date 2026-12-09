@@ -5,12 +5,12 @@
     "difficulty": "medium",
     "question": "Which database index structure is optimized for range queries in relational databases like MySQL and Oracle?",
     "options": [
-      "Hash Index",
-      "B-Tree (Balanced Tree) Index",
-      "Bitmap Index",
-      "Full-Text Index"
+      "Hash Index (Bucket Lookup)",
+      "Full-Text Index (Inverted List)",
+      "Bitmap Index (Per-Value Bits)",
+      "B-Tree (Balanced Tree) Index"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "B-Tree indexes maintain keys in a sorted, balanced tree structure, making them highly efficient for both exact match searches and range scanning (e.g. `WHERE age BETWEEN 20 AND 30`). Hash indexes only excel at point queries."
   },
   {
@@ -33,12 +33,12 @@
     "difficulty": "medium",
     "question": "In database transaction management, what does the 'I' in ACID stand for?",
     "options": [
-      "Consistency",
       "Isolation",
+      "Consistency",
       "Integrity",
       "Idempotency"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Isolation ensures that concurrently running transactions do not interfere with each other, presenting a clean view of data."
   },
   {
@@ -48,11 +48,11 @@
     "question": "Which transaction Isolation Level prevents Dirty Reads but allows Non-Repeatable Reads and Phantom Reads?",
     "options": [
       "Read Uncommitted",
-      "Read Committed",
+      "Serializable",
       "Repeatable Read",
-      "Serializable"
+      "Read Committed"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`Read Committed` isolation level ensures that transactions only read committed changes, avoiding dirty reads. However, values can change (non-repeatable reads) or new rows can appear (phantom reads) if queried again during the transaction."
   },
   {
@@ -62,11 +62,11 @@
     "question": "What is the logical order of execution for query clauses in SQL?",
     "options": [
       "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
-      "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+      "WHERE -> FROM -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
       "FROM -> SELECT -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
-      "WHERE -> FROM -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
+      "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Although SELECT is written first, the database executes: FROM (locate target tables), WHERE (filter rows), GROUP BY (aggregate), HAVING (filter aggregates), SELECT (fetch column projections), and finally ORDER BY (sort output)."
   },
   {
@@ -75,10 +75,10 @@
     "difficulty": "medium",
     "question": "What happens when using the `ON DELETE SET NULL` constraint action on a foreign key?",
     "options": [
-      "It raises an error preventing parent row deletions.",
+      "It raises an error and prevents the parent row from being deleted while any child rows still exist.",
       "If the parent row is deleted, the corresponding foreign key column values in the child rows are set to NULL.",
-      "It automatically deletes the matching child rows.",
-      "It blocks all database modifications until transactions end."
+      "It automatically deletes every matching child row together with the parent row.",
+      "It blocks all modifications on both tables until the deleting transaction has ended."
     ],
     "correctAnswer": 1,
     "explanation": "`ON DELETE SET NULL` ensures that deleting a primary key row updates matching child rows' foreign key fields to NULL (instead of blocking the delete or cascading deletes)."
@@ -103,10 +103,10 @@
     "difficulty": "medium",
     "question": "What is a Common Table Expression (CTE) in SQL?",
     "options": [
-      "A permanent table stored on the disk schema.",
+      "A permanent table stored in the disk schema and shared by all sessions connected to the server.",
       "A temporary named result set defined using the 'WITH' clause, which improves query readability.",
-      "A virtual mapping of remote API databases.",
-      "A custom aggregate function defined dynamically."
+      "A virtual mapping that exposes a remote API's data as database tables.",
+      "A custom aggregate function that is defined dynamically inside a query."
     ],
     "correctAnswer": 1,
     "explanation": "CTEs are defined using the `WITH query_name AS (SELECT ...)` clause. They act as transient view scopes, improving query structure and supporting recursive parent-child tree traversals."
@@ -118,9 +118,9 @@
     "question": "How does a Shared Lock (S) differ from an Exclusive Lock (X) in databases?",
     "options": [
       "Multiple transactions can hold a Shared lock on a row to read it; only one transaction can hold an Exclusive lock to modify it, blocking all other locks.",
-      "Shared locks are used for DDL statements; Exclusive locks are used for DML.",
-      "Shared locks are stored on disk; Exclusive locks reside in CPU cache.",
-      "They are identical mechanisms."
+      "Shared locks are taken only by DDL statements such as ALTER TABLE, while Exclusive locks are taken only by DML statements.",
+      "Shared locks are stored on disk so they survive a server restart, while Exclusive locks live only in the CPU cache of the database server and vanish on reboot.",
+      "They are identical mechanisms with different names; both let several transactions read and modify the row at the same time."
     ],
     "correctAnswer": 0,
     "explanation": "Shared locks allow concurrent reads. Multiple read operations can acquire shared locks on the same resource. Exclusive locks prevent any other transactions from reading or writing to the resource, enforcing data consistency during updates."
@@ -131,12 +131,12 @@
     "difficulty": "medium",
     "question": "What is the primary difference in how Oracle and MySQL generate auto-incrementing key fields?",
     "options": [
-      "Oracle uses AUTO_INCREMENT attributes; MySQL uses GUIDs.",
       "Oracle traditionally relies on Sequence objects (or IDENTITY columns in modern versions); MySQL uses the AUTO_INCREMENT column attribute.",
-      "MySQL uses trigger objects; Oracle uses pointer arrays.",
-      "Oracle automatically computes hash values for every row."
+      "Oracle uses the AUTO_INCREMENT column attribute, while MySQL generates a GUID for every new row by default.",
+      "MySQL relies on trigger objects to fill the key column, while Oracle keeps an in-memory array of pointers to free, unused IDs.",
+      "Oracle automatically computes a hash value of every row and uses it as the key, so no sequence or attribute is needed."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "MySQL supports `AUTO_INCREMENT` directly on column specifications. Oracle historically uses separate `SEQUENCE` generator objects accessed via `.NEXTVAL` (though Oracle 12c+ also added support for standard `GENERATED AS IDENTITY` columns)."
   }
 ]

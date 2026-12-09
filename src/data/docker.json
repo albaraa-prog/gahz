@@ -120,7 +120,7 @@
     "question": "What is the difference between `CMD` and `RUN` in a Dockerfile?",
     "options": [
       "`RUN` executes while the image is built; `CMD` is the default command when a container starts.",
-      "`RUN` executes when a container starts; `CMD` executes while the image is built.",
+      "`RUN` executes each time a container starts; `CMD` executes only while the image is being built.",
       "`RUN` is for shell scripts only; `CMD` is for compiled binaries only.",
       "`RUN` can appear once per file; `CMD` can appear many times and all of them run."
     ],
@@ -134,7 +134,7 @@
     "question": "What is the purpose of a `.dockerignore` file?",
     "options": [
       "It lists the containers that Docker must not restart after a crash.",
-      "It hides chosen images from the output of the `docker images` command.",
+      "It hides chosen images from the output of the `docker images` command on your machine.",
       "It blocks network access for the containers that are named in it.",
       "It keeps listed files, such as `node_modules` and `.env`, out of the build context."
     ],
@@ -161,7 +161,7 @@
     "difficulty": "medium",
     "question": "A container exits right after it starts. Which command helps you find out why?",
     "options": [
-      "`docker pull <image>` to download the image from the registry again.",
+      "`docker pull <image>` to download the image from the registry again before running it.",
       "`docker logs <container>` to read what the process printed before it stopped.",
       "`docker rmi <image>` to remove the image so that Docker repairs it.",
       "`docker port <container>` to list the ports that were published."
@@ -204,11 +204,11 @@
     "question": "What is a container registry such as Docker Hub or GitHub Container Registry?",
     "options": [
       "A service that runs containers and scales them when traffic grows.",
-      "A file on the host that lists every container and its current state.",
       "A service that stores images so they can be pushed once and pulled anywhere.",
+      "A file on the host that lists every container and its current state.",
       "A network that links the containers of one Compose project."
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 1,
     "explanation": "A typical pipeline builds the image in CI, pushes it to a registry (`docker push`) and servers pull it (`docker pull`). Running and scaling containers is the job of an orchestrator or platform, such as Kubernetes or Cloud Run."
   }
 ]

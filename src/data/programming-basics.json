@@ -6,11 +6,11 @@
     "question": "If `x = 5`, `y = x`, and then `x = 10`, what is the value of `y` in most procedural programming languages?",
     "options": [
       "10",
-      "5",
       "15",
+      "5",
       "undefined"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "In standard procedural languages, variables are assigned by value for primitive numbers. When `y = x` runs, `y` receives a copy of the current value of `x` (which is 5). Changing `x` to 10 later does not affect `y`."
   },
   {
@@ -48,11 +48,11 @@
     "question": "What does the expression `10 % 3` evaluate to in programming?",
     "options": [
       "3",
-      "1",
+      "0",
       "0.33",
-      "0"
+      "1"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The modulo operator (%) returns the remainder of the integer division. 10 divided by 3 is 3 with a remainder of 1. Hence, 10 % 3 = 1."
   },
   {
@@ -90,11 +90,11 @@
     "question": "In zero-based indexing array models, what is the index position of the first element in the array?",
     "options": [
       "1",
-      "0",
+      "It varies dynamically",
       "-1",
-      "It varies dynamically"
+      "0"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "In zero-based indexing (used by C, Java, Python, JavaScript, C#), array items are index-tracked starting at 0. So the first item is at index 0."
   },
   {
@@ -104,11 +104,11 @@
     "question": "How many times will the loop structure `for (int i = 0; i < 5; i++)` execute its body?",
     "options": [
       "4 times",
-      "5 times",
+      "Infinitely",
       "6 times",
-      "Infinitely"
+      "5 times"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The loop variable `i` starts at 0. It increments by 1 on each step. The loop body runs for values: 0, 1, 2, 3, 4. When `i` becomes 5, the condition `5 < 5` fails, and the loop exits. This yields exactly 5 runs."
   },
   {
@@ -132,11 +132,11 @@
     "question": "In integer arithmetic division, what is the result of `5 / 2` in languages like Java, C#, or C?",
     "options": [
       "2.5",
-      "2",
+      "Throws a DivisionByZero error",
       "3",
-      "Throws a DivisionByZero error"
+      "2"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Dividing two integers in strongly typed static languages (Java, C, C#) performs integer division, discarding the fractional remainder. Thus, 5 / 2 = 2. (To preserve decimals, float casting `5.0 / 2` is required)."
   },
   {
@@ -146,11 +146,11 @@
     "question": "What is the primary characteristic of a Constant variable?",
     "options": [
       "Its value changes automatically on every loop iteration.",
-      "Its value cannot be modified or reassigned after initialization.",
+      "It does not consume memory space.",
       "It is stored in temporary CPU registers only.",
-      "It does not consume memory space."
+      "Its value cannot be modified or reassigned after initialization."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Constants (e.g. `const` in JS, `final` in Java) are variables whose value is fixed upon initialization and cannot be altered or reassigned throughout the program's lifecycle."
   },
   {
@@ -174,9 +174,9 @@
     "question": "What condition leads to an Infinite Loop in programming?",
     "options": [
       "When the loop's continuation condition evaluates to true permanently.",
-      "When the computer has low memory capacity.",
-      "When loops are nested more than 10 levels deep.",
-      "When the compiler optimization flags are disabled."
+      "When the computer has low memory, so the loop counter cannot be stored.",
+      "When loops are nested more than 10 levels deep inside one function.",
+      "When the compiler's optimization flags are disabled during the build."
     ],
     "correctAnswer": 0,
     "explanation": "An infinite loop occurs when the logical test controlling loop termination never evaluates to false, causing execution to repeat indefinitely."
@@ -188,9 +188,9 @@
     "question": "Why do developers include comments (e.g. `//` or `#`) in their source code?",
     "options": [
       "To explain code design and functionality to human readers; they are ignored by compilers.",
-      "To speed up execution by caching functions.",
-      "To define global database security rules.",
-      "To check for type-safety errors at compile time."
+      "To speed up execution, because commented functions are cached by the runtime.",
+      "To define the global database security rules that the whole application must follow.",
+      "To check for type-safety errors at compile time before the program is built."
     ],
     "correctAnswer": 0,
     "explanation": "Comments are readable annotations intended for human programmers. Compilers and interpreters ignore them entirely during compilation or execution."
@@ -201,12 +201,12 @@
     "difficulty": "easy",
     "question": "In software engineering, what does the term 'Debugging' refer to?",
     "options": [
-      "Translating high-level source code to binary code.",
+      "Translating high-level source code into binary code that the CPU can run.",
+      "Installing and configuring operating systems on new web servers.",
       "The process of locating, analyzing, and resolving errors or defects in a program.",
-      "Installing operating systems on web servers.",
-      "Adding new style colors to user interfaces."
+      "Adding new colours and styles to the user interfaces of an application."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Debugging is the process of resolving issues, errors, or bugs in software code to restore intended execution behavior."
   },
   {
@@ -215,10 +215,10 @@
     "difficulty": "easy",
     "question": "What is the primary difference in numeric representations between an Integer type and a Float type?",
     "options": [
-      "Integers store decimals; Floats store whole numbers.",
+      "Integers store numbers with decimals; Floats can store only whole numbers without fractions.",
       "Integers store whole numbers; Floats can store fractional numbers containing decimals.",
-      "Integers are only positive; Floats are only negative.",
-      "They are identical representation types."
+      "Integers can only be positive numbers; Floats can only be negative.",
+      "They are identical representations that differ only in their names."
     ],
     "correctAnswer": 1,
     "explanation": "Integers (e.g. 5, -12, 100) store positive or negative whole numbers. Floats (e.g. 3.14, -0.005) represent fractional values containing decimal points."
@@ -244,9 +244,9 @@
     "question": "What is the difference between a function's Parameter and its Argument?",
     "options": [
       "A parameter is the placeholder variable in the function definition; an argument is the actual value passed to the function when called.",
-      "An argument is defined inside loops; a parameter is defined globally.",
-      "They are exact synonyms and have no logical difference.",
-      "Parameters are used in HTML; arguments are used in databases."
+      "An argument is a variable defined inside loops; a parameter is a variable that is defined globally and shared by the whole program.",
+      "They are exact synonyms with no logical difference; languages use one word or the other by convention.",
+      "Parameters are a feature of HTML forms; arguments are a feature of database queries and stored procedures."
     ],
     "correctAnswer": 0,
     "explanation": "The variables declared in the function definition are parameters. The actual values you pass into the function during execution are the arguments."
@@ -257,10 +257,10 @@
     "difficulty": "easy",
     "question": "What does the value `null` (or `None` in Python) typically represent in programming languages?",
     "options": [
-      "An infinite numerical loop.",
+      "An infinite numerical loop that the program has to break out of.",
       "The intentional absence of any value, object reference, or pointer.",
-      "A system variable that stores network configurations.",
-      "A string containing the characters 'null'."
+      "A system variable that stores the machine's network configuration.",
+      "A string that contains the four characters 'n', 'u', 'l' and 'l'."
     ],
     "correctAnswer": 1,
     "explanation": "`null` or `None` is a special value representing empty references or a variable that has been declared but holds no active object mapping."
@@ -271,10 +271,10 @@
     "difficulty": "easy",
     "question": "What is a key difference in choosing between a `for` loop and a `while` loop?",
     "options": [
-      "For loops can only run in backward directions.",
+      "A for loop can only count backwards, so a while loop is needed whenever the counter has to go up.",
       "A for loop is usually preferred when the number of iterations is known in advance; a while loop is preferred when iterating until a condition dynamically shifts.",
-      "While loops are faster because they bypass variable declarations.",
-      "For loops only support boolean evaluations."
+      "A while loop is always faster, because it skips variable declarations and bounds checks, so it should be used for any large data set.",
+      "A for loop only supports boolean conditions, while a while loop is the one that can iterate directly over lists, maps, sets and strings without an index."
     ],
     "correctAnswer": 1,
     "explanation": "Use `for` loops when you know the limits (e.g. iterating over a collection or range). Use `while` loops when looping is governed by a state condition (e.g. waiting for user input or connection changes)."

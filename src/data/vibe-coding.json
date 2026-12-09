@@ -6,11 +6,11 @@
     "question": "What does \"vibe coding\" mean?",
     "options": [
       "Writing code by hand while listening to music, so that you stay relaxed and focused for many hours.",
-      "Describing what you want in plain language and letting AI write the code, often without reading it closely.",
       "Programming with drag-and-drop blocks and no text at all.",
+      "Describing what you want in plain language and letting AI write the code, often without reading it closely.",
       "Pair programming where two developers share one keyboard."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "The term was coined by Andrej Karpathy in 2025 for building software by talking to an AI and accepting its changes by feel. It is fast for prototypes. The risk is in the name: you ship code that nobody has read."
   },
   {
@@ -61,9 +61,9 @@
     "difficulty": "medium",
     "question": "You are starting a new app in an AI app builder. Which first prompt works best?",
     "options": [
-      "\"Build me a great app.\"",
-      "\"Make something like a famous social network, but better.\"",
-      "\"Create an app with every feature a startup might need.\"",
+      "\"Build me a great app that people will love, with a nice modern design and all the features it needs.\"",
+      "\"Make something like a famous social network, but better, with more features and fewer bugs.\"",
+      "\"Create one app with every feature a startup might need: chat, payments, maps, AI and more.\"",
       "Who the users are, the two or three core features, the data to store and the pages, built one feature at a time."
     ],
     "correctAnswer": 3,
@@ -91,7 +91,7 @@
     "question": "An AI builder created your app on Supabase. The tables have no Row Level Security (RLS) policies. What does that allow?",
     "options": [
       "Anyone with the public key from your site can read or change every row.",
-      "Nothing, because the public key works only on your own domain.",
+      "Nothing, because the public key works only on your own domain name.",
       "The database becomes read-only until you add a policy.",
       "Queries get slower, but access stays private to each user."
     ],

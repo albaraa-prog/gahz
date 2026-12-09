@@ -20,11 +20,11 @@
     "question": "Which data structure is the natural choice for checking that brackets like `({[]})` are balanced?",
     "options": [
       "Queue",
-      "Stack",
+      "Min-heap",
       "Binary search tree",
-      "Min-heap"
+      "Stack"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Push every opening bracket onto a stack; on a closing bracket, pop and check that the types match. The most recently opened bracket must be closed first, which is exactly LIFO order."
   },
   {
@@ -104,10 +104,10 @@
     "difficulty": "medium",
     "question": "How can you detect a cycle in a singly linked list using only O(1) extra memory?",
     "options": [
-      "Store every visited node in a hash set",
+      "Store every visited node in a hash set and stop as soon as a node appears twice",
       "Move a slow pointer one step and a fast pointer two steps and check whether they meet",
-      "Sort the list and compare neighbours",
-      "Reverse the list twice and compare the lengths"
+      "Sort the nodes by value and compare each one with its neighbours",
+      "Reverse the list twice and check whether the length has changed"
     ],
     "correctAnswer": 1,
     "explanation": "This is Floyd's tortoise and hare algorithm. If there is a cycle, the fast pointer eventually laps the slow one and they meet; if there is none, the fast pointer reaches the end. A hash set also works but needs O(n) memory."
@@ -119,11 +119,11 @@
     "question": "Which traversal of a binary search tree visits the keys in ascending sorted order?",
     "options": [
       "Pre-order (node, left, right)",
-      "In-order (left, node, right)",
       "Post-order (left, right, node)",
+      "In-order (left, node, right)",
       "Level-order (breadth-first)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "In a BST every key in the left subtree is smaller than the node and every key in the right subtree is larger. Visiting left, then the node, then right therefore yields the keys in sorted order."
   },
   {
@@ -132,10 +132,10 @@
     "difficulty": "medium",
     "question": "Given an unsorted array, what is the standard way to find two numbers that add up to a target in O(n) time?",
     "options": [
-      "Check every pair with two nested loops",
-      "Sort the array, then binary search for each element's complement",
+      "Check every pair of elements with two nested loops and stop at the first match",
+      "Sort the array, then binary search for each element's complement in the rest",
       "Walk the array once, storing seen values in a hash map and looking up `target - x`",
-      "Build a min-heap and pop the two smallest values"
+      "Build a min-heap of all values and pop the two smallest until they add up"
     ],
     "correctAnswer": 2,
     "explanation": "For each value `x`, a hash map lookup tells you in O(1) whether `target - x` was already seen, so one pass is enough. Nested loops are O(n²) and sorting first is O(n log n)."
@@ -146,12 +146,12 @@
     "difficulty": "medium",
     "question": "Which two properties must a problem have for dynamic programming to apply?",
     "options": [
-      "Sorted input and random access",
-      "Overlapping subproblems and optimal substructure",
-      "A greedy choice and no recursion",
-      "A directed graph and no cycles"
+      "A sorted input and random access to it",
+      "A directed graph of states with no cycles",
+      "A greedy choice property and no recursion",
+      "Overlapping subproblems and optimal substructure"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Optimal substructure means the best answer is built from the best answers to smaller subproblems. Overlapping subproblems means the same subproblems come up again and again, so storing their results saves work."
   },
   {
@@ -175,11 +175,11 @@
     "question": "What is the extra space used by a recursive depth-first traversal of a binary tree with n nodes and height h?",
     "options": [
       "O(1)",
-      "O(h)",
+      "O(n²)",
       "O(n log n)",
-      "O(n²)"
+      "O(h)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The call stack holds one frame per node on the current root-to-node path, so it grows to the height of the tree. That is O(log n) for a balanced tree and O(n) for a completely skewed one."
   },
   {
@@ -190,11 +190,11 @@
     "codeSnippet": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
     "options": [
       "O(n) as written, O(log n) with memoization",
-      "Exponential, about O(2^n), as written; O(n) with memoization",
+      "Exponential as written; memoization does not change it",
       "O(n²) as written, O(n) with memoization",
-      "Exponential as written; memoization does not change it"
+      "Exponential, about O(2^n), as written; O(n) with memoization"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Each call makes two more calls, and the same values are recomputed many times, giving exponential growth. Caching each result means every value from 0 to n is computed once, so the time drops to O(n)."
   },
   {
@@ -218,11 +218,11 @@
     "question": "A topological ordering exists only for which kind of graph?",
     "options": [
       "Any connected undirected graph",
-      "A directed acyclic graph (DAG)",
       "A complete graph",
+      "A directed acyclic graph (DAG)",
       "A graph with weighted edges only"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "A topological order lists the nodes so that every edge points from an earlier node to a later one. A cycle makes that impossible, so the graph must be directed and acyclic. Typical uses are build systems and course prerequisites."
   },
   {
@@ -260,11 +260,11 @@
     "question": "What problem does Kadane's algorithm solve, and in what time?",
     "options": [
       "Shortest path in a weighted graph, in O(E log V)",
-      "Maximum sum of a contiguous subarray, in O(n)",
+      "Finding the median of an array, in O(n log n)",
       "Longest common subsequence of two strings, in O(n·m)",
-      "Finding the median of an array, in O(n log n)"
+      "Maximum sum of a contiguous subarray, in O(n)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Kadane's algorithm scans the array once, keeping the best sum of a subarray ending at the current position: either extend the previous subarray or start fresh at the current element. The answer is the largest value seen."
   },
   {
@@ -274,11 +274,11 @@
     "question": "What is the lower bound on the number of comparisons any comparison-based sorting algorithm needs in the worst case?",
     "options": [
       "Ω(n)",
-      "Ω(n log n)",
       "Ω(n²)",
+      "Ω(n log n)",
       "Ω(log n)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "A comparison sort must distinguish between n! possible orderings, and each comparison has two outcomes, so it needs at least log₂(n!) comparisons, which is Ω(n log n). Counting sort and radix sort beat this only because they do not compare elements."
   },
   {
@@ -301,10 +301,10 @@
     "difficulty": "hard",
     "question": "With both path compression and union by rank, what is the amortized cost of an operation on a Union-Find (disjoint set) structure?",
     "options": [
-      "O(n)",
-      "O(log n)",
+      "O(n), because find always walks the whole chain",
+      "O(log n), the height of a balanced tree",
       "Nearly constant: the inverse Ackermann function α(n)",
-      "O(n log n)"
+      "O(n log n), from sorting the ranks"
     ],
     "correctAnswer": 2,
     "explanation": "Union by rank keeps the trees shallow and path compression flattens them on every `find`. Together they give an amortized cost of α(n), the inverse Ackermann function, which is below 5 for any input size you will ever meet."
@@ -318,7 +318,7 @@
       "O(1) amortized, O(n) when the array has to grow",
       "O(n) every time",
       "O(log n) every time",
-      "O(1) every time, with no exceptions"
+      "O(1) every time, with no exceptions, even when resizing"
     ],
     "correctAnswer": 0,
     "explanation": "Most appends write into spare capacity in O(1). When the capacity runs out, the array allocates a larger block (usually about double) and copies all n elements. Because that happens rarely, the average cost per append stays O(1)."
@@ -330,11 +330,11 @@
     "question": "What is the time complexity of a breadth-first or depth-first traversal of a graph with V vertices and E edges stored as adjacency lists?",
     "options": [
       "O(V)",
-      "O(V + E)",
+      "O(V²) in every case",
       "O(V · E)",
-      "O(V²) in every case"
+      "O(V + E)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Each vertex is visited once and each adjacency list is scanned once, so every edge is examined a constant number of times. With an adjacency matrix the same traversal costs O(V²), because finding a vertex's neighbours means scanning a whole row."
   },
   {

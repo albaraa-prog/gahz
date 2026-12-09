@@ -61,12 +61,12 @@
     "difficulty": "easy",
     "question": "In Claude Code, what does the `/init` command do?",
     "options": [
-      "It studies the project and writes a starter `CLAUDE.md` for it.",
+      "It installs Python and Node.js on your computer.",
       "It deletes the conversation and signs you out of your account.",
       "It creates a new Git repository and pushes it to GitHub.",
-      "It installs Python and Node.js on your computer."
+      "It studies the project and writes a starter `CLAUDE.md` for it."
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 3,
     "explanation": "`/init` looks at the codebase (build files, tests, structure) and generates a first `CLAUDE.md`. Treat it as a draft: read it, remove what is obvious and add the rules that only your team knows."
   },
   {
@@ -117,10 +117,10 @@
     "difficulty": "medium",
     "question": "Which request to Claude Code is most likely to give a correct fix on the first try?",
     "options": [
-      "\"The login is broken. Fix it.\"",
-      "\"Make the app better and faster.\"",
+      "\"Login is broken after the last release. Please fix it as soon as you can, it is urgent.\"",
+      "\"Make the app better and faster, and fix whatever bugs you happen to find along the way.\"",
       "\"Login fails with 'invalid token' after a password reset. Look at `auth/session.py`, write a failing test, then fix it.\"",
-      "\"Rewrite the authentication however you like.\""
+      "\"Rewrite the whole authentication module however you like, and change any other files in the project you think need it.\""
     ],
     "correctAnswer": 2,
     "explanation": "A good request names the symptom, points to where to look and says how success is checked. The failing test gives Claude a target it can verify by itself. Vague requests make it guess what \"broken\" and \"better\" mean."

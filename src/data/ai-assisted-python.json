@@ -61,10 +61,10 @@
     "difficulty": "medium",
     "question": "You want the assistant to write a function for you. Which comment is most likely to produce a correct suggestion?",
     "options": [
-      "`# function`",
-      "`# do the thing with the list, make it good`",
+      "`# function that takes a list and gives back a number`",
+      "`# do the thing with the list, make it good and fast`",
       "`# Return the average of a list of numbers; return 0.0 for an empty list`",
-      "`# average???`"
+      "`# average??? not sure what to do about empty lists, figure it out`"
     ],
     "correctAnswer": 2,
     "explanation": "The model only knows what you tell it. A good prompt names the input, the output and the edge cases. Here the empty list is stated, so the suggestion is far less likely to divide by zero."
@@ -119,10 +119,10 @@
     "difficulty": "easy",
     "question": "Your script crashes with a traceback. Which message to the assistant will get the most useful help?",
     "options": [
-      "\"My code is broken, please fix it.\"",
-      "\"Python does not work on my computer.\"",
+      "\"My code is broken, please fix it as fast as you can.\"",
+      "\"Python does not work on my computer anymore, what should I do?\"",
       "The full traceback, the code around the failing line and what you expected to happen.",
-      "Only the last word of the error, to keep the message short."
+      "Only the last word of the error message, to keep the request short and clear."
     ],
     "correctAnswer": 2,
     "explanation": "The traceback names the file, the line and the error type, and the code shows why. With the expected behaviour the assistant can separate a crash from a wrong result. Ask it to explain the cause too, not only to patch it."
@@ -177,9 +177,9 @@
     "difficulty": "medium",
     "question": "Which function header gives an AI assistant the best chance of completing the body correctly?",
     "options": [
-      "`def f(a, b):`",
-      "`def process(data):`",
-      "`def do_it(x, y, z):`",
+      "`def f(a, b):  # dates, maybe`",
+      "`def process(data, *args, **kw):`",
+      "`def do_it(x, y, z=None, flag=False, *rest):`",
       "`def days_between(start: date, end: date) -> int:`"
     ],
     "correctAnswer": 3,
@@ -263,12 +263,12 @@
     "difficulty": "hard",
     "question": "You want the assistant to refactor a 600-line Python module. Which workflow is safest?",
     "options": [
-      "Ask for the whole module to be rewritten in one go, then replace the old file with the result.",
-      "Delete the tests first, because they will fail during the refactoring.",
       "Make sure tests pass, change one small part at a time, review each diff and commit.",
+      "Delete the tests first, because they will fail during the refactoring.",
+      "Ask for the whole module to be rewritten in one go, then replace the old file with the result.",
       "Refactor directly on the main branch so that the team sees it sooner."
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 0,
     "explanation": "Small steps keep each change reviewable, tests tell you at once when behaviour changed, and a commit after each step gives a point to return to. A single huge rewrite hides dropped features and changed behaviour inside a diff nobody can read."
   },
   {

@@ -19,7 +19,7 @@
     "difficulty": "medium",
     "question": "An interview opens with \"Tell me about yourself.\" Which answer works best?",
     "options": [
-      "A complete walk through your CV from school until today, with each job in date order",
+      "A complete walk through your CV from school until today, with each job described in date order",
       "Two minutes on what you do now, the experience behind it, and why this role is your next step",
       "Your personal story: where you grew up, your family, and what your hobbies are",
       "One sentence with your name and degree, then waiting for the next question"
@@ -34,7 +34,7 @@
     "question": "You are asked \"What is your greatest weakness?\" Which answer is strongest?",
     "options": [
       "A real weakness that is not central to the job, with the steps you are taking to improve it",
-      "\"I am a perfectionist and I work too hard\", presented with a confident smile",
+      "\"I am a perfectionist and I work too hard\", presented with a confident smile and no example",
       "\"I honestly cannot think of any weakness that affects my work\"",
       "A weakness in the main skill the job needs, described in full detail"
     ],
@@ -90,7 +90,7 @@
     "question": "A recruiter asks \"What are your salary expectations?\" early in the process. Which approach is the most effective?",
     "options": [
       "Give a range based on market research for the role and say you are open to discussing the full package",
-      "Name a very high figure, because the employer will always negotiate it down anyway",
+      "Name a very high figure first, because the employer will always negotiate it down anyway, whatever you say",
       "Say you will accept whatever the company usually pays for this position",
       "Refuse to discuss money at all until a written offer has been made"
     ],
@@ -103,7 +103,7 @@
     "difficulty": "easy",
     "question": "At the end of the interview you hear \"Do you have any questions for us?\" Which reply helps you most?",
     "options": [
-      "\"What exactly does your company do? I did not have time to check the website.\"",
+      "\"What exactly does your company do? Sorry, I did not have time to check your website before today.\"",
       "\"No, thank you. I think you have already covered everything I wanted to know.\"",
       "\"How many days of leave do I get, and how soon can I start to take them?\"",
       "\"What does success look like in this role after six months, and how does the team work day to day?\""
@@ -146,7 +146,7 @@
     "question": "\"Why do you want to work here?\" Which answer is the most convincing?",
     "options": [
       "Something specific about the company's product or team, linked to the skills you bring",
-      "The company is large and well known, so it would look impressive on your CV",
+      "The company is large and well known, so its name would look impressive on your CV",
       "You need a job soon, and this position was the first one that invited you",
       "The office is close to your home, and the working hours suit your routine"
     ],

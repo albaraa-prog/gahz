@@ -119,7 +119,7 @@
     "difficulty": "medium",
     "question": "What are Supabase Edge Functions for?",
     "options": [
-      "Running SQL queries in the browser without sending a network request.",
+      "Running SQL queries in the browser itself without sending any network request.",
       "Running server-side TypeScript, such as calling a payment API with a secret key.",
       "Caching images on the user's device so that they load when offline.",
       "Storing large files such as videos and serving them from a CDN."
@@ -147,7 +147,7 @@
     "difficulty": "easy",
     "question": "What does Supabase Realtime let an app do?",
     "options": [
-      "Run long reports in the background and email the results to the user.",
+      "Run long reports in the background and email the results to the user when done.",
       "Translate the app's text into the visitor's language automatically.",
       "Deploy the frontend again every time a table row changes.",
       "Receive database changes and broadcast messages over a WebSocket as they happen."
@@ -161,10 +161,10 @@
     "difficulty": "hard",
     "question": "A list screen loads 50 posts and then runs one extra query per post to fetch its author. What is the better approach in Supabase?",
     "options": [
-      "Run the 50 author queries in parallel with `Promise.all` to save time.",
-      "Copy the author's name into `localStorage` the first time it is seen.",
+      "Run the 50 author queries in parallel with `Promise.all` so they finish sooner.",
+      "Copy each author's name into `localStorage` the first time the post is loaded.",
       "Fetch the related rows in the same request: `select('title, author:profiles(name)')`.",
-      "Raise the request timeout so that the 51 queries can all finish."
+      "Raise the request timeout so that all 51 queries have enough time to finish."
     ],
     "correctAnswer": 2,
     "explanation": "This is the N+1 query problem. Because the tables are linked by a foreign key, the API can embed the related row in a single round trip, which the database answers with one join. Parallel requests are still 51 requests."

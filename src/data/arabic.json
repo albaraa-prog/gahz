@@ -47,12 +47,12 @@
     "difficulty": "easy",
     "question": "كم مرة ستتكرر الحلقة التالية لتنفيذ الكود بداخلها: `for (int i = 0; i < 3; i++)`؟",
     "options": [
-      "مرتين",
       "3 مرات",
+      "مرتين",
       "4 مرات",
       "لن تتكرر أبداً"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "تبدأ الحلقة من القيمة i = 0، ثم تزداد بمقدار 1 في كل دورة. القيم التي يتحقق معها الشرط (i < 3) هي: 0، 1، 2. عندما تصبح قيمة i تساوي 3، يفشل الشرط وتتوقف الحلقة، مما ينتج عنه 3 تكرارات."
   },
   {
@@ -62,11 +62,11 @@
     "question": "ما هو هيكل البيانات (Data Structure) الذي يتبع مبدأ 'الداخل أولاً يخرج أولاً' (FIFO)؟",
     "options": [
       "المكدس (Stack)",
-      "الطابور (Queue)",
+      "القائمة المترابطة (Linked List)",
       "الشجرة (Tree)",
-      "القائمة المترابطة (Linked List)"
+      "الطابور (Queue)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "الطابور (Queue) يعمل بمبدأ First-In, First-Out (FIFO) حيث أن أول عنصر يدخل فيه هو أول عنصر يتم إخراجه، تماماً مثل صف الانتظار البشري."
   },
   {
@@ -77,10 +77,10 @@
     "options": [
       "التغليف (Encapsulation)",
       "تعدد الأشكال (Polymorphism)",
-      "الوراثة (Inheritance)",
-      "التجريد (Abstraction)"
+      "التجريد (Abstraction)",
+      "الوراثة (Inheritance)"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "الوراثة (Inheritance) هي مفهوم أساسي في البرمجة كائنية التوجه (OOP) تتيح لفئة فرعية (Subclass) أن ترث خصائص وسلوكيات فئة رئيسية (Superclass)."
   },
   {
@@ -117,12 +117,12 @@
     "difficulty": "easy",
     "question": "ما هو المكون البرمجي الذي يمنع الدالة التكرارية (Recursive Function) من الاستمرار في استدعاء نفسها إلى ما لا نهاية؟",
     "options": [
-      "نوع الإرجاع (Return Type)",
       "الحالة الأساسية / شرط التوقف (Base Case)",
+      "نوع الإرجاع (Return Type)",
       "اسم الدالة (Function Name)",
-      "مؤشر الذاكرة (Memory Pointer)"
+      "مؤشر الذاكرة الديناميكي (Dynamic Memory Pointer)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "شرط التوقف أو الحالة الأساسية (Base Case) هو شرط يتم التحقق منه داخل الدالة التكرارية. عندما يصبح صحيحاً، تتوقف الدالة عن استدعاء نفسها وتبدأ في إرجاع القيم، مما يمنع حدوث Stack Overflow."
   },
   {

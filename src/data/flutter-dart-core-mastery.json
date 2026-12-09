@@ -7,11 +7,11 @@
     "codeSnippet": "sealed class PaymentState {}\nclass PaymentInitial extends PaymentState {}\nclass PaymentProcessing extends PaymentState { final double amount; PaymentProcessing(this.amount); }\nclass PaymentSuccess extends PaymentState { final String txId; PaymentSuccess(this.txId); }\nclass PaymentFailure extends PaymentState { final String error; PaymentFailure(this.error); }\n\nString getStatus(PaymentState state) => switch (state) {\n  PaymentInitial() => 'Ready',\n  PaymentProcessing(:final amount) => 'Processing OMR $amount...',\n  PaymentSuccess(:final txId) => 'Paid! Ref: $txId',\n  // Notice: PaymentFailure is omitted\n};",
     "options": [
       "It compiles cleanly with a warning and returns null at runtime if passed PaymentFailure.",
-      "It triggers a compile-time error because switch expressions over sealed class hierarchies must be exhaustive.",
       "It automatically returns an empty string as a default fallback.",
-      "Sealed classes in Dart 3 only support traditional statement switches, not switch expressions."
+      "It triggers a compile-time error because switch expressions over sealed class hierarchies must be exhaustive.",
+      "Sealed classes in Dart 3 only support traditional statement switches, not the newer switch expressions."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Dart 3 introduced sealed classes and exhaustive pattern matching. The compiler knows all direct subtypes within the defining library. If any subtype (such as PaymentFailure) is omitted from a switch expression without a wildcard default (`_`), the compiler raises a compile-time exhaustiveness error, preventing unhandled runtime states."
   },
   {
@@ -36,10 +36,10 @@
     "question": "When processing a large 50MB JSON bank transaction history, which statement best describes Dart Isolates and `Isolate.run()`?",
     "codeSnippet": "Future<List<Transaction>> parseLargeStatement(String rawJson) async {\n  return await Isolate.run(() {\n    final decoded = jsonDecode(rawJson) as List<dynamic>;\n    return decoded.map((e) => Transaction.fromJson(e)).toList();\n  });\n}",
     "options": [
-      "Isolates share a single unified heap memory using mutexes, allowing instantaneous pointer swaps without memory allocation.",
+      "Isolates share a single unified heap protected by mutexes, so the decoded list is handed back to the UI isolate instantly by swapping a pointer, with no copying or extra memory.",
       "Each Dart Isolate has its own independent memory heap and single-threaded event loop; objects are copied or transferred via message passing, preventing race conditions and UI jank.",
-      "Isolate.run() runs synchronously on the main UI thread but pauses screen rendering temporarily.",
-      "Isolates are only supported on Android native builds and are disabled on iOS."
+      "Isolate.run() runs the closure synchronously on the main UI thread but pauses screen rendering until it returns, so the parsing finishes without the user seeing dropped frames.",
+      "Isolates are only supported in Android native builds, so on iOS and the web Isolate.run() silently falls back to running the parsing on the main thread with the same API."
     ],
     "correctAnswer": 1,
     "explanation": "Unlike threads in Java/C++ that share memory and require locks, Dart uses an Actor-based concurrency model where each Isolate possesses its own memory heap and event loop. `Isolate.run()` spawns a worker, performs the heavy decoding off the main UI thread, transfers the result back, and terminates, preventing frame drops."
@@ -51,10 +51,10 @@
     "question": "What happens when multiple widgets attempt to listen to a standard single-subscription `StreamController`?",
     "codeSnippet": "final controller = StreamController<double>();\nfinal stream = controller.stream;\n\nstream.listen((balance) => print('Widget A: $balance'));\nstream.listen((balance) => print('Widget B: $balance'));\n\ncontroller.add(150.0);",
     "options": [
-      "Both Widget A and Widget B receive 150.0.",
+      "Both Widget A and Widget B receive 150.0, in the order they subscribed.",
       "Throws 'StateError: Bad state: Stream has already been listened to.' on the second listen() call.",
-      "The second listener silently replaces the first listener.",
-      "Widget B receives 150.0 while Widget A receives null."
+      "The second listener silently replaces the first one, so only Widget B ever prints the value 150.0.",
+      "Widget B receives 150.0, while Widget A receives null because it was replaced."
     ],
     "correctAnswer": 1,
     "explanation": "By default, `StreamController<T>()` produces a single-subscription stream intended for 1-to-1 data flow. Calling `.listen()` a second time throws a StateError. To allow multiple listeners across different widgets, you must use `StreamController<T>.broadcast()` or `stream.asBroadcastStream()`."
@@ -81,12 +81,12 @@
     "question": "What is the primary architectural purpose of declaring a mixin with the `on` clause?",
     "codeSnippet": "abstract class PaymentProcessor {\n  void logAudit(String event);\n}\n\nmixin FraudDetectionMixin on PaymentProcessor {\n  bool checkRisk(double amount) {\n    logAudit('Risk check for $amount');\n    return amount < 1000.0;\n  }\n}",
     "options": [
-      "It converts the mixin into an abstract class that must be inherited with 'extends'.",
+      "It converts the mixin into an abstract class that must be inherited with 'extends', so PaymentProcessor becomes its only allowed parent class in the hierarchy.",
+      "It runs checkRisk automatically whenever a PaymentProcessor is constructed, so every payment is screened for fraud before it can be used.",
       "It restricts the mixin so it can only be applied ('with') to classes that extend or implement PaymentProcessor, granting type-safe access to its members (like logAudit).",
-      "It executes checkRisk automatically whenever PaymentProcessor is constructed.",
-      "It prevents the class from using any other mixins."
+      "It prevents the class that uses it from applying any other mixins, so FraudDetectionMixin is guaranteed to be the only one in the chain."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "The `on` clause in a Dart mixin restricts its usage to subclasses of the specified class/interface. This allows the mixin to safely call methods and getters defined in `PaymentProcessor` (like `logAudit`) and call `super.method()`."
   },
   {
@@ -112,9 +112,9 @@
     "codeSnippet": "class WalletState {\n  String? activeIban;\n\n  void initiateTransfer() {\n    if (activeIban != null) {\n      sendToBank(activeIban); // Error: The argument type 'String?' cannot be assigned to 'String'\n    }\n  }\n  void sendToBank(String iban) {}\n}",
     "options": [
       "Dart flow analysis only supports local variables because instance fields could be overridden by getters in subclasses or mutated concurrently between check and usage.",
-      "Instance fields can only be promoted if marked with the 'dynamic' keyword.",
-      "Sound null safety was deprecated in Dart 3 in favor of optional typing.",
-      "The sendToBank method must be declared static."
+      "Instance fields can only be promoted when they are marked with the 'dynamic' keyword, which tells the analyzer that their type may change at runtime.",
+      "Sound null safety was deprecated in Dart 3 in favour of optional typing, so the analyzer no longer promotes any nullable field or variable after a check.",
+      "The sendToBank method must be declared static, because instance methods cannot receive promoted values from fields of the same class."
     ],
     "correctAnswer": 0,
     "explanation": "Dart cannot guarantee that an instance field won't be mutated by another method/getter between the null-check and the invocation. The standard Dart best practice is copying the field to a local variable: `final iban = activeIban; if (iban != null) sendToBank(iban);`."
@@ -125,10 +125,10 @@
     "difficulty": "hard",
     "question": "How do Flutter's Widget Tree, Element Tree, and RenderObject Tree cooperate during rendering?",
     "options": [
-      "Widgets are heavy GPU canvas textures, Elements handle network requests, and RenderObjects compile C++ shaders.",
+      "Widgets are heavy GPU canvas textures that hold the pixels themselves, Elements send the network requests for each screen, and RenderObjects compile the C++ shaders used to draw them.",
       "Widgets are lightweight, immutable configuration blueprints; Elements manage lifecycle, state persistence, and diffing; RenderObjects handle layout constraints, sizing, painting, and hit-testing.",
-      "The Element tree is completely destroyed and rebuilt on every setState() call.",
-      "RenderObjects translate Flutter widgets into native Android Views and iOS UIViews."
+      "The Element tree is completely destroyed and rebuilt from scratch on every setState() call, while Widgets and RenderObjects stay alive for the whole life of the app.",
+      "RenderObjects translate each Flutter widget into a native Android View or iOS UIView, which the platform then lays out, paints and hit-tests on Flutter's behalf."
     ],
     "correctAnswer": 1,
     "explanation": "1) **Widget Tree**: Cheap, immutable blueprints created frequently. 2) **Element Tree**: The persistent skeleton that manages lifecycle, holds State objects, and diffs new widgets against old ones (`Widget.canUpdate`). 3) **RenderObject Tree**: Heavyweight objects that implement the Box layout protocol, paint pixels onto the Skia/Impeller canvas, and handle hit testing."
@@ -140,12 +140,12 @@
     "question": "Why does calling `Provider.of<WalletNotifier>(context)` in this widget throw a `ProviderNotFoundException`?",
     "codeSnippet": "class WalletScreen extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return ChangeNotifierProvider(\n      create: (_) => WalletNotifier(),\n      child: Scaffold(\n        body: Text('Balance: ${Provider.of<WalletNotifier>(context).balance}'),\n      ),\n    );\n  }\n}",
     "options": [
-      "ChangeNotifierProvider cannot be used inside a StatelessWidget.",
-      "The 'context' passed into Provider.of() is the ancestor context of ChangeNotifierProvider, so traversal up the Element tree cannot find the newly created provider below it.",
-      "Provider.of requires listen: false in all build methods.",
-      "Scaffold blocks InheritedWidget propagation."
+      "ChangeNotifierProvider cannot be used inside a StatelessWidget, because providers need a State object of their own to keep the notifier alive between builds.",
+      "Scaffold blocks InheritedWidget propagation to its body, so any provider placed above it is invisible to widgets inside the Scaffold.",
+      "Provider.of must always be called with listen: false inside build methods, otherwise the lookup is skipped and the exception is thrown.",
+      "The 'context' passed into Provider.of() is the ancestor context of ChangeNotifierProvider, so traversal up the Element tree cannot find the newly created provider below it."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`Provider.of<T>(context)` walks *up* the Element tree from the given context. In this code, `context` is passed into `WalletScreen.build()`, which is an ancestor of `ChangeNotifierProvider`. To resolve it, wrap the child in a `Builder(builder: (childContext) => ...)`, use `Consumer<WalletNotifier>`, or extract the child widget."
   },
   {
@@ -155,12 +155,12 @@
     "question": "In a dynamic transaction list where items can be reordered or dismissed, why is assigning `ValueKey(transaction.id)` essential over using no keys or index-based keys?",
     "codeSnippet": "ListView.builder(\n  itemCount: transactions.length,\n  itemBuilder: (context, index) {\n    final tx = transactions[index];\n    return TransactionRowWidget(\n      key: ValueKey(tx.id),\n      transaction: tx,\n    );\n  },\n);",
     "options": [
-      "Keys force the garbage collector to keep deleted transaction items in RAM.",
-      "Keys enable Flutter's element reconciliation algorithm to match new widgets with their corresponding existing State objects by unique identity rather than index position, preventing visual state corruption.",
-      "Keys are required by Android KeyStore for encrypting ListView memory.",
-      "ValueKey automatically triggers API pagination requests."
+      "Keys force the garbage collector to keep deleted transaction items in RAM for the rest of the session, so a dismissed row can be restored instantly, with its state, when the user taps undo.",
+      "ValueKey automatically triggers the next API pagination request when the last keyed item scrolls into view, so the list loads more rows.",
+      "Keys are required by the Android KeyStore to encrypt the ListView's memory, so transaction rows cannot be read by other apps on the device.",
+      "Keys enable Flutter's element reconciliation algorithm to match new widgets with their corresponding existing State objects by unique identity rather than index position, preventing visual state corruption."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "When reconciling elements (`Widget.canUpdate`), Flutter compares widget `runtimeType` and `key`. Without unique keys (or using array indices), deleting an item causes existing StatefulElements to bind to the wrong data model, resulting in corrupted checkboxes, swipe animations, and text state."
   },
   {
@@ -170,11 +170,11 @@
     "question": "What is the foundational rule of Flutter's Box Layout protocol?",
     "options": [
       "Sizes go down, Constraints go up, Child sets position.",
-      "Constraints go down, Sizes go up, Parent sets position.",
+      "Layout constraints are resolved asynchronously by the GPU compositor.",
       "Parents choose width, Children choose height, Canvas centers all pixels.",
-      "Layout constraints are resolved asynchronously by the GPU compositor."
+      "Constraints go down, Sizes go up, Parent sets position."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Flutter layout follows: 1) **Constraints go down**: Parent passes `BoxConstraints` (min/max width & height) to its child. 2) **Sizes go up**: Child determines its size within those constraints and returns it to parent. 3) **Parent sets position**: Parent decides child's (x, y) offset in its local coordinate system."
   },
   {
@@ -184,12 +184,12 @@
     "question": "Why should an animated QR camera scanner laser line or payment loading indicator be wrapped in a `RepaintBoundary`?",
     "codeSnippet": "Stack(\n  children: [\n    CameraPreviewWidget(),\n    RepaintBoundary(\n      child: AnimatedScanningLaserLine(),\n    ),\n  ],\n)",
     "options": [
-      "It converts the vector animation into an MP4 video stream.",
-      "It creates a separate DisplayList layer on the raster cache, isolating high-frequency repaints so the underlying heavy CameraPreviewWidget is not forced to repaint on every 60/120fps tick.",
-      "It bypasses the Flutter layout phase and talks directly to native camera hardware.",
-      "It compresses image frames to reduce network bandwidth."
+      "It converts the vector animation into an MP4 video stream that is decoded by the hardware video decoder instead of being painted by Flutter.",
+      "It compresses the camera image frames before they are uploaded, reducing network bandwidth when the scanned QR data is sent to the payment server.",
+      "It bypasses the Flutter layout phase completely and talks directly to the native camera hardware, so the laser line is drawn by the camera driver itself on top of the preview.",
+      "It creates a separate DisplayList layer on the raster cache, isolating high-frequency repaints so the underlying heavy CameraPreviewWidget is not forced to repaint on every 60/120fps tick."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Without a `RepaintBoundary`, calling `markNeedsPaint()` on an animated child bubbles up and marks the ancestor RenderObject dirty, causing the entire subtree (including the heavy camera feed) to re-paint every frame. `RepaintBoundary` creates a separate paint layer, containing repaints to just the animated widget."
   },
   {
@@ -200,9 +200,9 @@
     "codeSnippet": "@override\nvoid didChangeAppLifecycleState(AppLifecycleState state) {\n  if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {\n    _securityProvider.showPrivacyBlurOverlay();\n  } else if (state == AppLifecycleState.resumed) {\n    _securityProvider.hidePrivacyBlurOverlay();\n  }\n}",
     "options": [
       "To prevent the mobile OS from capturing and caching unblurred screenshots of sensitive financial balances and card numbers in the OS App Switcher (multitasking tray).",
-      "To reduce battery consumption by disabling OLED pixels.",
-      "To terminate the Dart isolate and wipe local storage immediately.",
-      "To send an SMS OTP to the customer automatically."
+      "To reduce battery consumption by turning off OLED pixels while the banking app is in the background and no one is looking at it.",
+      "To terminate the Dart isolate and wipe all local storage immediately, so no account data survives once the user switches apps.",
+      "To send an SMS OTP to the customer automatically, so they can sign in again quickly and securely when they return to the banking app from the background."
     ],
     "correctAnswer": 0,
     "explanation": "When a user switches apps, receives a phone call, or goes to the home screen, iOS and Android take a visual snapshot of the screen for the multitasking tray. Displaying a privacy blur/overlay on `inactive` or `paused` guarantees sensitive banking data is never visible in app switcher snapshots."
@@ -214,12 +214,12 @@
     "question": "In custom financial spend chart rendering with `CustomPainter`, what should `shouldRepaint` return for optimal performance?",
     "codeSnippet": "class SpendingChartPainter extends CustomPainter {\n  final List<double> spendData;\n  SpendingChartPainter(this.spendData);\n\n  @override\n  void paint(Canvas canvas, Size size) { /* Paint logic */ }\n\n  @override\n  bool shouldRepaint(covariant SpendingChartPainter oldDelegate) {\n    // Optimal return expression:\n  }\n}",
     "options": [
-      "return true; (to guarantee every frame is fresh)",
+      "return true; (so every frame repaints and the chart is guaranteed to show fresh data at all times)",
+      "return spendData.isEmpty; (so the chart repaints only once, when the first batch of data arrives from the API)",
       "return !listEquals(spendData, oldDelegate.spendData); (to avoid expensive canvas repaints when data has not changed)",
-      "return spendData.isEmpty;",
-      "return false; (because Flutter detects canvas changes automatically)"
+      "return false; (because Flutter compares the canvas pixels itself and repaints only when they differ)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "`CustomPainter.shouldRepaint` is called whenever a new instance of the CustomPainter widget is created. Returning `!listEquals(spendData, oldDelegate.spendData)` ensures expensive canvas path recalculations and repaints only occur when the underlying data actually changes."
   }
 ]

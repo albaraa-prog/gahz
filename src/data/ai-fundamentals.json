@@ -5,10 +5,10 @@
     "difficulty": "easy",
     "question": "How do artificial intelligence (AI), machine learning (ML) and deep learning (DL) relate to each other?",
     "options": [
-      "They are three unrelated fields that only share a name",
+      "They are three unrelated fields that only share a name and some marketing",
       "Deep learning is a part of machine learning, and machine learning is a part of AI",
-      "AI is a part of deep learning, which is a part of machine learning",
-      "Machine learning and deep learning are two names for the same thing"
+      "AI is a part of deep learning, and deep learning is a part of machine learning",
+      "Machine learning and deep learning are two names for exactly the same thing"
     ],
     "correctAnswer": 1,
     "explanation": "AI is the broad goal of making machines do tasks that need intelligence. Machine learning is one way to reach it: learning patterns from data instead of following hand-written rules. Deep learning is the part of machine learning that uses neural networks with many layers."
@@ -19,10 +19,10 @@
     "difficulty": "easy",
     "question": "What makes a machine learning task \"supervised\"?",
     "options": [
-      "A human watches the model while it trains",
-      "The model is trained on a GPU",
+      "A human watches the model during training and stops it when it errs",
+      "The model is trained on a GPU under the supervision of a scheduler",
       "The training data includes the correct answer (label) for each example",
-      "The model is checked by a second model after training"
+      "The model is checked by a second model after training has finished"
     ],
     "correctAnswer": 2,
     "explanation": "In supervised learning every training example comes with its label, such as an email marked \"spam\" or \"not spam\", and the model learns to predict the label. In unsupervised learning there are no labels, and the model looks for structure such as groups of similar items."
@@ -47,9 +47,9 @@
     "difficulty": "easy",
     "question": "A model scores 99% on its training data but only 70% on new data it has never seen. What is the most likely problem?",
     "options": [
-      "Underfitting: the model is too simple to learn the pattern",
-      "The new data was labeled incorrectly",
-      "The learning rate was too low",
+      "Underfitting: the model is too simple to learn the real pattern in the training data at all",
+      "The new data was labeled incorrectly, so the 70% score cannot be trusted at all",
+      "The learning rate was too low, so training stopped before the model converged",
       "Overfitting: the model memorized the training data instead of learning the general pattern"
     ],
     "correctAnswer": 3,
@@ -75,10 +75,10 @@
     "difficulty": "medium",
     "question": "Why is a test set kept separate and used only once training and tuning are finished?",
     "options": [
-      "To make training faster by using less data",
-      "Because test data is always of lower quality",
+      "To make training faster, because the model then sees less data in each epoch",
+      "Because test data is always of lower quality than the training data",
       "To get an honest estimate of how the model performs on data it has never seen",
-      "Because models cannot be trained on more than 80% of a dataset"
+      "Because models cannot be trained on more than 80% of a dataset at once"
     ],
     "correctAnswer": 2,
     "explanation": "If you make decisions based on the test set, such as picking the best settings, the model indirectly \"sees\" it and the score becomes too optimistic. That is why tuning is done on a separate validation set, and the test set is touched only at the end."
@@ -132,9 +132,9 @@
     "question": "A model performs poorly on the training data and just as poorly on the test data. What is this called, and what usually helps?",
     "options": [
       "Underfitting: use a more capable model or better features",
-      "Overfitting: collect less data",
-      "Data leakage: remove the test set",
-      "Overfitting: add more regularization"
+      "Overfitting: collect less data so the model stops memorising",
+      "Data leakage: remove the test set and train on all the data",
+      "Overfitting: add more regularization and drop some features"
     ],
     "correctAnswer": 0,
     "explanation": "Poor results on both sets mean the model has not captured the pattern at all, which is underfitting (high bias). A more expressive model, more informative features or longer training help. Adding regularization would make underfitting worse."
@@ -145,10 +145,10 @@
     "difficulty": "hard",
     "question": "A model that predicts whether a patient has a disease scores almost perfectly in testing, then fails in the hospital. One training column was \"treatment prescribed\", filled in after diagnosis. What went wrong?",
     "options": [
-      "The model was underfitting",
-      "The learning rate was too high",
+      "The model was underfitting, because one column cannot describe a disease",
+      "The learning rate was too high, so the model jumped past the best weights",
       "Data leakage: the model used information that is not available at prediction time",
-      "The test set was too large"
+      "The test set was too large, so it contained the same patients as training"
     ],
     "correctAnswer": 2,
     "explanation": "A treatment is prescribed only after the diagnosis is known, so that column gives away the answer. In real use the column is empty when the prediction is needed. Leakage produces test scores that look too good to be true; every feature should be checked for whether it exists at the moment of prediction."
@@ -159,9 +159,9 @@
     "difficulty": "medium",
     "question": "Why do neural networks apply a non-linear activation function (such as ReLU) between layers?",
     "options": [
-      "To make the network use less memory",
-      "To convert the outputs into probabilities that add up to 1",
-      "To make sure all weights stay positive",
+      "To make the network use less memory by zeroing out half of the weights",
+      "To convert every layer's outputs into probabilities that add up to 1",
+      "To make sure all weights stay positive, which keeps training stable",
       "Without it, any number of layers would behave like a single linear layer"
     ],
     "correctAnswer": 3,
@@ -173,10 +173,10 @@
     "difficulty": "medium",
     "question": "What is an \"embedding\" in machine learning?",
     "options": [
-      "A compressed backup copy of the training data",
+      "A compressed backup copy of the training data that is stored inside the model's weights",
       "A list of numbers (a vector) that represents an item so that similar items end up close together",
-      "A model placed inside a mobile application",
-      "A rule written by hand to classify text"
+      "A small model placed inside a mobile application so that it can run without the internet",
+      "A rule written by hand that classifies a text by the keywords and phrases it contains"
     ],
     "correctAnswer": 1,
     "explanation": "An embedding turns text, an image or another item into a vector. Items with similar meaning get vectors that are close to each other, which is what makes semantic search and recommendations work: you compare vectors instead of exact words."
@@ -204,10 +204,10 @@
     "options": [
       "0.67",
       "0.57",
-      "0.80",
-      "0.90"
+      "0.90",
+      "0.80"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "Precision = TP / (TP + FP) = 40 / (40 + 10) = 0.80: of everything the model flagged as positive, 80% really was. Recall would be TP / (TP + FN) = 40 / 60 = 0.67, which is the trap answer."
   }
 ]

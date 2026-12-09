@@ -32,6 +32,14 @@ import { logicSequencesPuzzles } from './logic-sequences-puzzles';
 import { oopStrategyPattern } from './oop-strategy-pattern';
 import { systemDesignFirstSteps } from './system-design-first-steps';
 import { testingTddReview } from './testing-tdd-review';
+import { apiRateLimitsCaching } from './api-rate-limits-caching';
+import { backendFrameworkBasics } from './backend-framework-basics';
+import { frontendHtmlCssReact } from './frontend-html-css-react';
+import { networkingTcpTls } from './networking-tcp-tls';
+import { plsqlFirstBlocks } from './plsql-first-blocks';
+import { restApiBasics } from './rest-api-basics';
+import { subnettingDhcpDns } from './subnetting-dhcp-dns';
+import { systemsConcurrencyPaths } from './systems-concurrency-paths';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -62,4 +70,12 @@ export const LESSONS: readonly Lesson[] = [
   systemDesignFirstSteps,
   testingTddReview,
   behavioralStarAnswers,
+  frontendHtmlCssReact,
+  restApiBasics,
+  apiRateLimitsCaching,
+  plsqlFirstBlocks,
+  backendFrameworkBasics,
+  systemsConcurrencyPaths,
+  networkingTcpTls,
+  subnettingDhcpDns,
 ];

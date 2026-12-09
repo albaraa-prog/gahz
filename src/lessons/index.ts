@@ -40,6 +40,15 @@ import { plsqlFirstBlocks } from './plsql-first-blocks';
 import { restApiBasics } from './rest-api-basics';
 import { subnettingDhcpDns } from './subnetting-dhcp-dns';
 import { systemsConcurrencyPaths } from './systems-concurrency-paths';
+import { csharpLinqAsync } from './csharp-linq-async';
+import { dartStreamsPatterns } from './dart-streams-patterns';
+import { fintechPaymentsSecurity } from './fintech-payments-security';
+import { firebaseRulesAuth } from './firebase-rules-auth';
+import { flutterCleanArchitecture } from './flutter-clean-architecture';
+import { flutterFirstWidgets } from './flutter-first-widgets';
+import { flutterPerformanceStorage } from './flutter-performance-storage';
+import { netlifyDeploysRedirects } from './netlify-deploys-redirects';
+import { supabaseRls } from './supabase-rls';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -78,4 +87,13 @@ export const LESSONS: readonly Lesson[] = [
   systemsConcurrencyPaths,
   networkingTcpTls,
   subnettingDhcpDns,
+  flutterFirstWidgets,
+  dartStreamsPatterns,
+  flutterCleanArchitecture,
+  flutterPerformanceStorage,
+  fintechPaymentsSecurity,
+  csharpLinqAsync,
+  firebaseRulesAuth,
+  supabaseRls,
+  netlifyDeploysRedirects,
 ];

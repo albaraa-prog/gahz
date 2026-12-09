@@ -39,3 +39,13 @@ JavaScript) were not repeated.
 
 No text from these pages was copied. If you ever adapt material from an openly licensed source, check that the
 license allows it, keep the required attribution, and list the source and license here.
+
+## Unity Learn topics for the technical art bank (December 2026)
+
+Questions 1449-1488 in `technical-art.json` cover topics taught in the units of Unity Learn's free
+[Creative Core](https://learn.unity.com/pathway/creative-core) pathway: shaders and materials (URP/Lit surface
+options, transparency, alpha clipping, occlusion, detail and emission maps), lighting (light types, light modes,
+static objects, lightmapping, shadows, the Light Explorer), post-processing (volumes, profiles, common
+overrides), VFX (Particle System modules, VFX Graph contexts), animation (keyframes, curves, Animator, Timeline)
+and cameras (field of view, Cinemachine, clip planes, camera stacking). The questions and explanations were
+written for Gahz; no text from Unity Learn was copied.

@@ -913,5 +913,565 @@
     ],
     "correctAnswer": 2,
     "explanation": "Much of a technical artist's job is communication. Showing the visual difference at gameplay distance and the memory cost (an 8K RGBA texture is 16 times a 2K one) turns a rule into a shared decision, and artists keep following it."
+  },
+  {
+    "id": 1449,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "In Unity, what is the difference between a mesh, a material and a shader?",
+    "options": [
+      "They are three names for the same asset.",
+      "The shader is the shape, and the mesh and material are only used in 2D.",
+      "The material is the shape, the mesh holds the textures, and the shader is the light.",
+      "The mesh is the shape, the shader is the program that decides how a surface is drawn, and the material is one set of settings and textures for that shader."
+    ],
+    "correctAnswer": 3,
+    "explanation": "A MeshRenderer draws a mesh using one or more materials. Each material points to a shader (for example URP/Lit) and stores the values for its properties, such as colour, textures and smoothness. Many materials can share one shader."
+  },
+  {
+    "id": 1450,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Ten crates share one material in the editor. You change the material's Base Map colour to red. What happens?",
+    "options": [
+      "Only the selected crate turns red.",
+      "Nothing until you press Play.",
+      "All ten crates turn red, because they use the same material asset.",
+      "Unity makes ten copies of the material."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A material asset is shared by every renderer that uses it, so editing it changes all of them. That is useful for consistency and keeps batching efficient. To vary one object, give it its own material or a variant of the material."
+  },
+  {
+    "id": 1451,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "You make a glass jar with URP/Lit set to Transparent and lower the Base Map alpha, but the reflections stay unnaturally strong even when the glass is almost invisible. Which option controls this?",
+    "options": [
+      "Alpha Clipping",
+      "Receive Shadows",
+      "Preserve Specular",
+      "Cast Shadows"
+    ],
+    "correctAnswer": 2,
+    "explanation": "With Preserve Specular on, highlights keep full strength whatever the alpha. Turning it off lets reflections fade with transparency and roughness, which usually looks more natural for glass."
+  },
+  {
+    "id": 1452,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "The front half of a transparent jar disappears, and leaf cards are invisible from behind. Which material setting fixes both?",
+    "options": [
+      "Raise Smoothness.",
+      "Set Render Face to Both.",
+      "Turn on GPU Instancing.",
+      "Lower the texture size."
+    ],
+    "correctAnswer": 1,
+    "explanation": "By default only front faces are drawn (back-face culling). Rendering both faces shows the inside of the jar and the back of single-sided leaf planes, at the cost of drawing more pixels."
+  },
+  {
+    "id": 1453,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "Foliage uses Alpha Clipping. With the threshold too low you see a light fringe around the leaves, and too high cuts holes in them. What does the threshold do?",
+    "options": [
+      "It sets how transparent the whole leaf is.",
+      "It blurs the leaf edges.",
+      "It controls how many leaves are drawn.",
+      "Pixels whose alpha is below the threshold are discarded; the rest are drawn fully opaque."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Clipping is a yes/no test per pixel. A low threshold keeps the semi-transparent edge pixels, which show the background colour baked into the texture. A high threshold throws away pixels that belong to the leaf. Tune it per texture, often around 0.5."
+  },
+  {
+    "id": 1454,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "What does an Occlusion map add to a URP/Lit material?",
+    "options": [
+      "Darkening in creases and crevices where ambient light would be blocked.",
+      "A glow on bright areas.",
+      "Transparency.",
+      "Extra polygons."
+    ],
+    "correctAnswer": 0,
+    "explanation": "The occlusion map is a greyscale texture, usually baked in a 3D tool, that reduces indirect (ambient) light in hidden areas such as folds in clothing. It gives shapes depth without extra lights. A strength slider controls how much it applies."
+  },
+  {
+    "id": 1455,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "A character's skin looks too smooth up close. Which URP/Lit feature adds fine, tiled pores on top of the main textures?",
+    "options": [
+      "The Emission map.",
+      "A larger Base Map only.",
+      "Detail Inputs: a tiled detail normal map (and detail base map), limited by a mask.",
+      "Alpha Clipping."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Detail maps tile many times across the surface, adding micro detail that a single unique texture cannot hold at a reasonable size. A mask decides where they appear, for example skin but not eyes."
+  },
+  {
+    "id": 1456,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "A sign's emissive material glows on screen, but the wall next to it is not lit by it at runtime. Why?",
+    "options": [
+      "Emission is broken in URP.",
+      "The emission colour must be white.",
+      "Emissive surfaces do not cast real-time light. They only light other objects through baked global illumination, so mark the scene static and bake, or add a light.",
+      "The wall needs a higher Smoothness."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Emission makes the surface itself bright. To affect its surroundings it has to contribute to baked lighting (Global Illumination set to Baked on the material, static objects, then a bake). A real-time point or area light placed by the sign is the other option."
+  },
+  {
+    "id": 1457,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "For a Directional Light used as the sun, which property changes the lighting in the scene?",
+    "options": [
+      "Its position.",
+      "Its scale.",
+      "Its rotation.",
+      "Its parent object."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A directional light is treated as infinitely far away, so all its rays are parallel and only its direction (rotation) matters. Moving it does nothing. Rotating it changes the time-of-day look and the shadow direction."
+  },
+  {
+    "id": 1458,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Which light type lights a cone shape, like a flashlight or a stage light?",
+    "options": [
+      "Point Light",
+      "Area Light",
+      "Directional Light",
+      "Spot Light"
+    ],
+    "correctAnswer": 3,
+    "explanation": "A Spot Light shines from a point in one direction within a cone, set by its Range and Spot Angle. A Point Light shines in all directions, and a Directional Light lights everything from one direction."
+  },
+  {
+    "id": 1459,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "You add an Area Light to a URP scene for a soft window glow, but it has no effect in Play mode until you bake. Why?",
+    "options": [
+      "Area lights are only supported as baked lights in URP.",
+      "Area lights need a Rigidbody.",
+      "Area lights only affect transparent objects.",
+      "The light's intensity starts at zero."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Area lights emit from a rectangle, which is expensive to calculate, so in URP they are baked into lightmaps only. They are great for soft interior light from windows and panels, but they cannot move or change at runtime."
+  },
+  {
+    "id": 1460,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "With the Lighting Mode set to Baked Indirect, what does a light in Mixed mode do?",
+    "options": [
+      "Everything is baked, including shadows from moving characters.",
+      "It bakes the indirect bounce light, and keeps direct light and shadows real-time.",
+      "It switches between baked and real-time every frame.",
+      "It only lights objects that are not static."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Mixed lights give you baked bounce lighting for quality and real-time direct light, so moving characters still get lit and cast shadows. It costs more than fully baked lights but much less than fully real-time global illumination."
+  },
+  {
+    "id": 1461,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "You press Generate Lighting, but a building receives no baked light. What is the most likely reason?",
+    "options": [
+      "The camera is too far away.",
+      "The building's material is red.",
+      "The building is not marked Static (Contribute GI).",
+      "Post-processing is turned off."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Only objects marked static for global illumination are baked into lightmaps. Unity assumes they never move, so it can precalculate their lighting. Moving objects use light probes instead."
+  },
+  {
+    "id": 1462,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "After baking, you move a lamp that is set to Baked. What do you see?",
+    "options": [
+      "The lighting follows the lamp immediately.",
+      "The old lighting stays where it was until you generate the lighting again.",
+      "Unity re-bakes automatically every frame.",
+      "The lamp turns off."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Baked light is stored in lightmap textures, so changing a baked light, its colour or static geometry has no effect until you bake again. Plan lighting changes in batches, because bakes of big scenes can take a long time."
+  },
+  {
+    "id": 1463,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "What is the difference between the Progressive CPU and Progressive GPU lightmappers?",
+    "options": [
+      "CPU bakes only shadows; GPU bakes only colour.",
+      "They bake the same kind of result; GPU uses the graphics card and its memory and is often much faster, if the hardware supports it.",
+      "GPU lightmaps only work on consoles.",
+      "CPU is for 2D games only."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Both are path-tracing bakers that produce lightmaps. The GPU version uses VRAM, so very large scenes may not fit, but on a supported card it can cut bake times dramatically, which speeds up lighting iteration."
+  },
+  {
+    "id": 1464,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "Shadows near the camera look blurry and blocky in a large outdoor scene. Which URP asset change usually helps most without raising the shadow map size?",
+    "options": [
+      "Raise Max Distance to 1000.",
+      "Turn on Alpha Clipping.",
+      "Turn off all lights except one.",
+      "Lower the shadow Max Distance and use more shadow cascades."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The same shadow map is stretched over everything up to Max Distance, so a shorter distance gives each metre more texels. Cascades split the range so the area near the camera gets its own higher-detail slice. Both cost some memory but less than a bigger shadow map."
+  },
+  {
+    "id": 1465,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "Lit surfaces show striped, speckled self-shadowing called shadow acne. Which settings are meant to fix it?",
+    "options": [
+      "Depth Bias and Normal Bias.",
+      "Bloom intensity.",
+      "Spot Angle.",
+      "Render Face."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Acne happens when a surface wrongly shadows itself because of the shadow map's limited precision. Bias pushes the comparison slightly away from the surface. Too much bias causes the opposite problem, shadows that detach from objects (peter-panning)."
+  },
+  {
+    "id": 1466,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Where does a scene's ambient light and default sky reflection usually come from in Unity?",
+    "options": [
+      "From the Environment settings in the Lighting window, usually the skybox.",
+      "From the camera's background colour only.",
+      "From the brightest texture in the project.",
+      "From the UI canvas."
+    ],
+    "correctAnswer": 0,
+    "explanation": "The Lighting window's Environment section sets the skybox material and uses it as the source for ambient light and the default reflections. Changing the skybox changes the mood of the whole scene, not just the background."
+  },
+  {
+    "id": 1467,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "You need to switch 40 street lamps from Realtime to Baked. Which window lets you edit them all in one table?",
+    "options": [
+      "The Package Manager.",
+      "The Animator.",
+      "The Light Explorer (Window > Rendering > Light Explorer).",
+      "The Console."
+    ],
+    "correctAnswer": 2,
+    "explanation": "The Light Explorer lists every light, reflection probe and light probe group in the scene with their key settings, so you can review and change many at once instead of selecting them one by one."
+  },
+  {
+    "id": 1468,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "You want the image to turn blue and desaturated only while the player is underwater. What is the usual URP setup?",
+    "options": [
+      "A Local Volume with a box collider covering the water and its own profile, blending over the Global Volume.",
+      "A second Global Volume with priority 0.",
+      "A new material on every object.",
+      "A script that changes the skybox."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A Global Volume applies everywhere. A Local Volume applies when the camera is inside its collider, and its Blend Distance fades it in. Priority decides which profile wins where volumes overlap."
+  },
+  {
+    "id": 1469,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "What is a Volume Profile in URP post-processing?",
+    "options": [
+      "A save file for player settings.",
+      "The camera's resolution.",
+      "A list of lights in the scene.",
+      "An asset that stores which effects (overrides) a Volume applies and their settings."
+    ],
+    "correctAnswer": 3,
+    "explanation": "A Volume references a profile, and the profile holds the overrides such as Bloom, Tonemapping or Vignette. Several Volumes can share one profile, so a look can be reused across scenes."
+  },
+  {
+    "id": 1470,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Which post-processing effect blurs the background and foreground based on distance from a focus point, and can make a real scene look like a miniature model?",
+    "options": [
+      "Vignette",
+      "Depth of Field",
+      "Chromatic Aberration",
+      "Color Adjustments"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Depth of Field imitates a camera lens that is only sharp at one distance. A strong, shallow focus is what produces the tilt-shift miniature look. It is one of the more expensive effects, especially on mobile."
+  },
+  {
+    "id": 1471,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Which post-processing override would you use to darken the edges of the screen to draw the eye to the centre?",
+    "options": [
+      "Bloom",
+      "Vignette",
+      "Motion Blur",
+      "Lens Distortion"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Vignette darkens or tints the corners and edges of the frame. Used lightly it frames the action and adds mood; used heavily it can feel claustrophobic, which some horror games use on purpose."
+  },
+  {
+    "id": 1472,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "easy",
+    "question": "Which URP override changes saturation, contrast and overall colour tint of the final image?",
+    "options": [
+      "Color Adjustments",
+      "Depth of Field",
+      "Film Grain",
+      "Panini Projection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Color Adjustments controls post exposure, contrast, colour filter, hue shift and saturation. Together with White Balance and tonemapping it is the core of colour grading a scene's mood."
+  },
+  {
+    "id": 1473,
+    "category": "Technical Art: Shaders & Rendering",
+    "difficulty": "medium",
+    "question": "Post-processing is set up on a Global Volume, but nothing changes in the Game view. What should you check first?",
+    "options": [
+      "That the scene has more than one light.",
+      "That the camera has Post Processing enabled in its Rendering settings.",
+      "That every material uses Alpha Clipping.",
+      "That the project is in 2D mode."
+    ],
+    "correctAnswer": 1,
+    "explanation": "In URP each camera opts in to post-processing with the Post Processing checkbox on the Camera component. Without it, Volumes are ignored for that camera. The URP asset and renderer must also allow post-processing."
+  },
+  {
+    "id": 1474,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "When is the Particle System usually a better choice than the VFX Graph?",
+    "options": [
+      "When you need millions of particles.",
+      "Never; the VFX Graph replaces it completely.",
+      "When the effect should look more realistic.",
+      "When the effect must run on devices without compute shader support, or needs easy collisions with physics colliders and CPU access to particle data."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The VFX Graph runs on the GPU and needs compute shaders, so it shines on PC and consoles with huge particle counts. The Particle System runs on the CPU everywhere, collides with physics colliders and lets scripts read particles, which suits many mobile and gameplay effects."
+  },
+  {
+    "id": 1475,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "For an explosion that throws out 50 sparks at once, how should the Emission module be set?",
+    "options": [
+      "Rate over Time 50, Looping on.",
+      "Rate over Time 0 and a Burst of 50 at time 0, with Looping off.",
+      "Rate over Distance 50.",
+      "Max Particles 1."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Rate over Time emits a steady stream, which suits smoke or rain. A Burst emits many particles at one moment. With Looping off and Stop Action set to Destroy, the one-shot effect cleans itself up."
+  },
+  {
+    "id": 1476,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "Rain falls through the ground. You want small splashes where each drop lands. Which Particle System modules do this?",
+    "options": [
+      "Texture Sheet Animation only.",
+      "Color over Lifetime only.",
+      "Collision, plus Sub Emitters set to spawn a splash system on Collision.",
+      "Lights."
+    ],
+    "correctAnswer": 2,
+    "explanation": "The Collision module makes particles hit the world (planes or colliders). Sub Emitters can start another particle system at a particle's birth, death or collision, so each raindrop can trigger a small splash. World collisions cost CPU time, so keep counts modest."
+  },
+  {
+    "id": 1477,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "A VFX Graph is made of contexts that run in a fixed order. Which order is correct?",
+    "options": [
+      "Output → Update → Initialize → Spawn",
+      "Spawn → Initialize → Update → Output",
+      "Initialize → Output → Spawn → Update",
+      "Update → Spawn → Output → Initialize"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Spawn decides how many particles to create, Initialize sets their starting values (position, velocity, lifetime), Update changes them every frame (forces, collisions), and Output draws them (quads, meshes, colour over life)."
+  },
+  {
+    "id": 1478,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "In the Animation window, you set a keyframe at frame 0 and another at frame 30. What fills the frames in between?",
+    "options": [
+      "Nothing; the object jumps at frame 30.",
+      "A random value.",
+      "You must key every single frame.",
+      "Unity interpolates the values between the keys (tweening), following the animation curve."
+    ],
+    "correctAnswer": 3,
+    "explanation": "You only set key poses. Unity computes the in-between frames from the curve between keyframes. By default the curves ease in and out, which you can change in the Curves view."
+  },
+  {
+    "id": 1479,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "A bouncing ball animation looks like it floats instead of bouncing. What change in the Curves view fixes the contact with the ground?",
+    "options": [
+      "Make the key at the ground contact sharp (broken or linear tangents), so the ball changes direction instantly, while the top keeps a smooth ease.",
+      "Add more keys at the top.",
+      "Raise the sample rate to 120.",
+      "Make the clip longer."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Default smooth tangents slow the ball down near the ground, which reads as floating. A real bounce is fastest at the contact and slowest at the top, so the curve needs a sharp V at the bottom and a soft arc at the top."
+  },
+  {
+    "id": 1480,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "What happens while the red Record button is on in the Animation window?",
+    "options": [
+      "Gameplay is recorded to a video file.",
+      "Any change you make to the object's properties in the Scene view or Inspector is saved as a keyframe at the playhead.",
+      "Unity records audio from the microphone.",
+      "The scene is saved every second."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Record mode turns edits into keys at the current time. It is quick for posing, but remember to switch it off, or later tweaks will keep adding keyframes you did not intend."
+  },
+  {
+    "id": 1481,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "Your imported character animations are authored at 24 FPS, but new clips in the Animation window default to 60. What is good practice?",
+    "options": [
+      "Mix both rates freely.",
+      "Pick one sample rate for the project and set it on new clips (Set Sample Rate in the window's menu), so keys line up and timing stays consistent.",
+      "Always use 1 FPS to save memory.",
+      "Convert everything to 120 FPS."
+    ],
+    "correctAnswer": 1,
+    "explanation": "The sample rate only decides where keys can sit on the timeline; playback still runs at the game's frame rate. Using one rate keeps timing notes (\"contact on frame 12\") meaningful across artists and tools."
+  },
+  {
+    "id": 1482,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "In an Animator Controller, a transition from Attack back to Idle should wait until the attack clip finishes. Which setting does that?",
+    "options": [
+      "A higher layer weight.",
+      "Loop Time on the Idle clip.",
+      "Has Exit Time, with Exit Time near 1.",
+      "Root Motion."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Has Exit Time makes a transition wait until the current state reaches a normalized time (1 = the end of the clip). Transitions driven by parameters, like a jump button, usually turn it off so they react instantly."
+  },
+  {
+    "id": 1483,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "Which Unity tool is built for sequencing a cutscene: animating several objects, switching cameras, enabling objects and playing audio on one timeline?",
+    "options": [
+      "Timeline",
+      "The Profiler",
+      "The Light Explorer",
+      "The Package Manager"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Timeline arranges tracks (Animation, Activation, Audio, Cinemachine, signals) along one time axis in a Timeline asset played by a Playable Director. It is the standard tool for cinematics and scripted moments."
+  },
+  {
+    "id": 1484,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "easy",
+    "question": "What does lowering a perspective camera's Field of View do?",
+    "options": [
+      "Shows more of the scene with stronger distortion at the edges.",
+      "Zooms in: less of the scene is visible and perspective looks flatter, like a telephoto lens.",
+      "Makes the camera orthographic.",
+      "Changes the render resolution."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A narrow field of view acts like a long lens, compressing distance; a wide one acts like a wide-angle lens. Changing it is a strong storytelling tool, for example a slow zoom on a reveal."
+  },
+  {
+    "id": 1485,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "In Cinemachine, how does the game decide which virtual camera is live when several are active?",
+    "options": [
+      "The one created first.",
+      "A random one each frame.",
+      "The one nearest to the player.",
+      "The active virtual camera with the highest Priority; the Cinemachine Brain blends to it when that changes."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The Brain on the real camera follows the highest-priority active virtual camera. Raising one camera's priority or enabling it triggers a blend, whose style and length are set in the Brain's default or custom blends."
+  },
+  {
+    "id": 1486,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "hard",
+    "question": "Distant buildings flicker where two surfaces overlap (z-fighting). The camera's Near clip plane is 0.001 and Far is 5000. What helps most?",
+    "options": [
+      "Raise the Near clip plane (for example to 0.1 or 0.3).",
+      "Lower the Far plane to 4999.",
+      "Turn on Bloom.",
+      "Increase the Field of View."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Depth buffer precision is spread very unevenly and depends mostly on the near plane. A tiny near value wastes precision close to the camera, so far surfaces get the same depth and fight. Pushing the near plane out is the cheapest fix; also avoid coplanar faces."
+  },
+  {
+    "id": 1487,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "A second camera should draw only the player's weapon, on top of the world, so it never clips into walls. Which camera features are used for this in URP?",
+    "options": [
+      "Occlusion culling.",
+      "A higher Field of View on the main camera.",
+      "Culling Mask set to a Weapon layer, on an Overlay camera added to the main camera's Stack.",
+      "A Reflection Probe on the weapon."
+    ],
+    "correctAnswer": 2,
+    "explanation": "The Culling Mask limits a camera to chosen layers. In URP, an Overlay camera in the Base camera's stack renders after it, so the weapon draws over walls. The main camera excludes the Weapon layer so it is not drawn twice."
+  },
+  {
+    "id": 1488,
+    "category": "Technical Art: VFX, Tools & Optimization",
+    "difficulty": "medium",
+    "question": "Which statement about Unity Learn's Creative Core pathway is most useful for a junior technical artist's job search?",
+    "options": [
+      "It is a paid course with no proof of completion.",
+      "It is only for 2D games.",
+      "It only teaches C# programming.",
+      "It covers shaders and materials, lighting, VFX, animation, cameras and post-processing, and completing it earns a free Unity badge you can show."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Creative Core is Unity's free pathway for the visual side of real-time 3D. Finishing its missions and assessments earns a shareable badge, and its guided and independent projects can become first portfolio pieces."
   }
 ]

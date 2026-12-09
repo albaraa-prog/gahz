@@ -6,10 +6,12 @@
 import { openLesson } from '../services/lessonPlayer';
 import { lessonStatus, lessonsForStep, localized } from '../services/lessons';
 import { resourcesForStep } from '../services/resources';
+import { guideForStep, videoUrl } from '../services/stepGuides';
 import { openRoadmap, returnToHome, startRoadmapStep } from '../services/quizEngine';
 import {
   ROADMAP_PATHS,
   STEP_DONE_PERCENT,
+  STEP_QUIZ_QUESTIONS,
   findPath,
   isStepId,
   masteredQuestionIds,
@@ -82,7 +84,67 @@ function lessonLinks(stepId: StepId): string {
       t('lesson.roadmapLink', { title }),
     )}${done ? ' ✓' : ''}</button>`;
   });
-  return links.length > 0 ? `<div class="lesson-links">${links.join('')}</div>` : '';
+  return links.length > 0
+    ? `<p class="stage-intro">${escapeHtml(t('plan.practiceIntro'))}</p><div class="lesson-links">${links.join('')}</div>`
+    : '';
+}
+
+/** Videos in the reader's language first. */
+function videoList(stepId: StepId): string {
+  const videos = [...guideForStep(stepId).videos].sort(
+    (a, b) => Number(b.lang === state.locale) - Number(a.lang === state.locale),
+  );
+  const items = videos.map(
+    (video) => `
+      <li class="video">
+        <a class="video-link" href="${escapeHtml(videoUrl(video))}" target="_blank" rel="noopener noreferrer">
+          <span class="video-play" aria-hidden="true">▶</span>
+          <span class="video-text">
+            <span class="video-title">${escapeHtml(video.title)}</span>
+            <span class="video-meta">
+              <span class="video-lang">${escapeHtml(t(`plan.videoLang.${video.lang}`))}</span>
+              <span>${escapeHtml(video.channel)}</span>
+              <span dir="ltr">${escapeHtml(video.length)}</span>
+            </span>
+          </span>
+        </a>
+      </li>`,
+  );
+  return `
+    <p class="stage-sub">${escapeHtml(t('plan.watch'))}</p>
+    <ul class="video-list">${items.join('')}</ul>
+    <p class="resources-note">${escapeHtml(t('plan.videoNote'))}</p>`;
+}
+
+function stage(n: number, title: string, body: string): string {
+  return `
+    <section class="step-stage">
+      <h5 class="step-stage-title"><span class="step-stage-num" aria-hidden="true">${n}</span>${escapeHtml(title)}</h5>
+      ${body}
+    </section>`;
+}
+
+/**
+ * How to work through a step: learn from the guide and videos, practise with
+ * lessons and a task, then take the quiz. The next step starts open.
+ */
+function stepPlan(stepId: StepId, open: boolean): string {
+  const guide = guideForStep(stepId);
+  const learn = `
+    <p class="stage-intro">${escapeHtml(t('plan.learnIntro'))}</p>
+    <ol class="step-guide">${guide.learn.map((item) => `<li>${formatRichText(localized(item, state.locale))}</li>`).join('')}</ol>
+    ${videoList(stepId)}`;
+  const practice = `
+    ${lessonLinks(stepId)}
+    <p class="step-task"><strong>${escapeHtml(t('plan.task'))}</strong> ${formatRichText(localized(guide.practice, state.locale))}</p>`;
+  const quiz = `<p class="stage-intro">${escapeHtml(t('plan.quizText', { n: STEP_QUIZ_QUESTIONS, percent: STEP_DONE_PERCENT }))}</p>`;
+  return `
+    <details class="step-plan"${open ? ' open' : ''}>
+      <summary>${escapeHtml(t('plan.summary'))}</summary>
+      ${stage(1, t('plan.learn'), learn)}
+      ${stage(2, t('plan.practice'), practice)}
+      ${stage(3, t('plan.quiz'), quiz)}
+    </details>`;
 }
 
 /** Free courses and certificates on other websites for this step. Closed until the learner opens it. */
@@ -131,7 +193,7 @@ function renderRoadmap(): void {
             </p>
             <h4 class="roadmap-step-title">${escapeHtml(t(`step.${step.id}.title`))}</h4>
             <p class="mode-description">${formatRichText(t(`step.${step.id}.desc`))}</p>
-            ${lessonLinks(step.id)}
+            ${stepPlan(step.id, isNext)}
             ${resourceLinks(step.id)}
             <div class="roadmap-step-progress">
               ${bar(step.percent)}

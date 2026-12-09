@@ -1,6 +1,7 @@
 /** Performance history table on the home screen. */
 
 import { clearLocalHistory } from '../services/history';
+import { clearRecentActivity } from '../services/recentActivity';
 import { displayMode } from '../services/presets';
 import { PASS_PERCENT, computeStats } from '../services/scoring';
 import { clearRemoteAttempts } from '../services/sync';
@@ -54,6 +55,7 @@ async function clearHistory(): Promise<void> {
   });
   if (!confirmed) return;
 
+  clearRecentActivity();
   clearLocalHistory();
   if (signedIn) await clearRemoteAttempts();
   toast(t('history.cleared'), 'success');

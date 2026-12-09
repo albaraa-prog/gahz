@@ -12,7 +12,8 @@ import { addAttempt } from './history';
 import { MISTAKES_MAX_QUESTIONS, MISTAKES_MODE, mistakeQuestions } from './mistakes';
 import { customModeLabel, findPreset } from './presets';
 import { parseQuestion } from './questionLoader';
-import { type PathId, type StepId, masteredQuestionIds, pickStepQuestions, roadmapMode } from './roadmap';
+import { recordStepActivity } from './recentActivity';
+import { type PathId, type StepId, masteredQuestionIds, pathWithStep, pickStepQuestions, roadmapMode } from './roadmap';
 import { buildAttemptAnswers, gradeQuiz, shuffleOptions } from './scoring';
 import { STORAGE_KEYS, readJson, remove, writeJson } from './storage';
 
@@ -201,9 +202,13 @@ export function startMistakesQuiz(): void {
 }
 
 /** A short quiz on one roadmap step. Questions not answered correctly yet are picked first. */
-export function startRoadmapStep(stepId: StepId): void {
+export function startRoadmapStep(stepId: StepId, pathId: PathId = state.roadmapPath): void {
   const picked = pickStepQuestions(stepId, requireBank(), masteredQuestionIds(state.history));
   if (picked.length === 0) throw new QuizStartError(t('start.presetEmpty'));
+  // Remember the path too, so results and "Continue learning" stay on it when a step is shared by several paths.
+  const path = pathWithStep(stepId, pathId)?.id;
+  if (path) state.roadmapPath = path;
+  recordStepActivity(stepId, path);
   begin(randomSample(picked, picked.length), Math.max(5, picked.length), roadmapMode(stepId));
 }
 

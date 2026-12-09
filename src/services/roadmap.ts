@@ -213,3 +213,21 @@ export function pickStepQuestions(
   const picked = [...randomSample(fresh, fresh.length, random), ...randomSample(known, known.length, random)];
   return picked.slice(0, STEP_QUIZ_QUESTIONS);
 }
+
+/** The path to show a step in: the preferred one when it has the step, otherwise the first path that does. */
+export function pathWithStep(stepId: StepId, preferred?: unknown): RoadmapPath | undefined {
+  const path = findPath(preferred);
+  if (path && (path.steps as readonly StepId[]).includes(stepId)) return path;
+  return pathForStep(stepId);
+}
+
+/**
+ * The step after `stepId` on a path, skipping steps with no questions in the
+ * loaded bank (they are hidden on the roadmap). Null when it is the last one.
+ */
+export function nextStepInPath(path: RoadmapPath, stepId: StepId, all: readonly Question[]): StepId | null {
+  const steps = path.steps as readonly StepId[];
+  const index = steps.indexOf(stepId);
+  if (index === -1) return null;
+  return steps.slice(index + 1).find((id) => stepQuestions(id, all).length > 0) ?? null;
+}

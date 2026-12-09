@@ -20,6 +20,7 @@ export const STORAGE_KEYS = {
   preferences: 'devquiz-prefs',
   historyOwner: 'devquiz-history-owner',
   lessons: 'gahz-lessons',
+  recent: 'gahz-recent',
   analyticsConsent: 'gahz-analytics-consent',
 } as const;
 

@@ -767,6 +767,23 @@ code {
 .legend-answered { background-color: var(--iris-tint); border-color: var(--iris); }
 .legend-flagged { border-color: var(--amber); }
 
+/* Continue learning: the one framed block on the home screen, so it reads as "yours". */
+.continue-card {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: var(--s-24) var(--s-30);
+    margin: var(--s-12) 0 var(--s-36);
+    background-color: var(--iris-tint);
+    animation: rise 0.35s ease both;
+}
+.continue-eyebrow { color: var(--amber); font-size: 13px; margin-bottom: var(--s-12); }
+.continue-body { display: flex; align-items: center; justify-content: space-between; gap: var(--s-24) var(--s-36); flex-wrap: wrap; }
+.continue-copy { flex: 1 1 320px; min-width: 0; }
+.continue-kicker { color: var(--muted); font-size: 14px; margin-bottom: var(--s-6); }
+.continue-title { font-size: 24px; font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: var(--s-6); }
+.continue-copy .roadmap-track { max-width: 520px; }
+.continue-actions { display: flex; align-items: center; gap: var(--s-18); flex-wrap: wrap; }
+
 /* ----------------------------------------------------------------- results */
 
 .results-summary {
@@ -778,6 +795,7 @@ code {
 }
 
 .score-radial-card { display: flex; flex-direction: column; align-items: flex-start; }
+.results-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-18); margin-top: var(--s-24); }
 .score-circle-container { position: relative; width: 160px; height: 160px; margin-bottom: var(--s-30); }
 .score-circle-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
 .score-circle-bg { fill: none; stroke: var(--line); stroke-width: 3; }

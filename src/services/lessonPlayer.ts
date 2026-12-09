@@ -2,6 +2,8 @@
 
 import type { Lesson } from '../lessons/types';
 import { state, store } from '../utils/state';
+import { recordLessonActivity } from './recentActivity';
+import { findPath } from './roadmap';
 import { advanceProgress, findLesson, lessonStatus, loadLessonProgress, saveLessonProgress } from './lessons';
 
 export function initLessons(): void {
@@ -17,6 +19,7 @@ export function openLesson(id: string, returnTo: 'home' | 'roadmap' = 'home'): v
   const lesson = findLesson(id);
   if (!lesson) return;
   const status = lessonStatus(lesson, state.lessonProgress);
+  recordLessonActivity(lesson.id, returnTo === 'roadmap' ? findPath(state.roadmapPath)?.id : undefined);
   store.set({
     lessonId: lesson.id,
     lessonStep: status.completed ? 0 : status.reached,

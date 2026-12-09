@@ -34,9 +34,9 @@
     "question": "What does a DHCP server do on a network?",
     "options": [
       "It automatically gives devices an IP address, subnet mask, default gateway and DNS servers.",
-      "It translates domain names into IP addresses.",
-      "It encrypts traffic between two offices.",
-      "It blocks websites that contain malware."
+      "It translates domain names such as example.com into IP addresses for every device.",
+      "It encrypts all traffic between two offices over a secure tunnel on the internet.",
+      "It blocks websites that contain malware before devices on the network can open them."
     ],
     "correctAnswer": 0,
     "explanation": "Without DHCP every device would need manual configuration. A joining device broadcasts a request and the exchange follows four steps known as DORA: Discover, Offer, Request, Acknowledge. The address is leased for a limited time and renewed while the device stays connected."
@@ -47,9 +47,9 @@
     "difficulty": "easy",
     "question": "What is the main difference between a switch and a router?",
     "options": [
-      "A switch works only with Wi-Fi and a router works only with cables.",
-      "A switch assigns IP addresses and a router assigns MAC addresses.",
-      "There is no difference; the two names mean the same device.",
+      "A switch works only with Wi-Fi devices and a router works only with cables, so most offices need one of each.",
+      "A switch assigns IP addresses to devices, while a router assigns MAC addresses to each of its network ports.",
+      "There is no real difference; the two names mean the same device, and vendors just use them for different price ranges.",
       "A switch forwards frames inside one network using MAC addresses; a router forwards packets between networks using IP addresses."
     ],
     "correctAnswer": 3,
@@ -61,10 +61,10 @@
     "difficulty": "medium",
     "question": "Why would a network administrator put the finance department and the guest Wi-Fi in different VLANs on the same switches?",
     "options": [
-      "To double the internet speed of both groups.",
+      "To double the internet speed of both groups, since each VLAN gets its own full share of the uplink bandwidth to the internet.",
       "To separate them into different broadcast domains, so guests cannot reach finance devices directly and traffic between them must pass a router or firewall.",
-      "To let both groups share the same IP addresses.",
-      "To remove the need for cables."
+      "To let both groups share the same IP addresses, so the network needs fewer addresses and no DHCP server for the guest devices.",
+      "To remove the need for separate cables and access points, because VLANs carry the guests' traffic over the finance department's existing wiring and switches."
     ],
     "correctAnswer": 1,
     "explanation": "A VLAN divides one physical switch network into isolated logical networks. Devices in different VLANs do not see each other's broadcasts and cannot talk at layer 2. Any communication goes through a layer 3 device, where access rules can be enforced. Links that carry several VLANs between switches are trunks and tag frames with 802.1Q."
@@ -103,9 +103,9 @@
     "difficulty": "easy",
     "question": "Which protocol does the `ping` command use to test whether a host is reachable?",
     "options": [
-      "TCP on port 80",
-      "UDP on port 53",
-      "ARP",
+      "TCP on port 80 (a SYN and ACK exchange)",
+      "UDP on port 53 (a query and a reply)",
+      "ARP (a who-has request and a reply)",
       "ICMP (echo request and echo reply)"
     ],
     "correctAnswer": 3,
@@ -131,10 +131,10 @@
     "difficulty": "medium",
     "question": "How long is an IPv6 address, and what was the main reason for introducing IPv6?",
     "options": [
-      "64 bits; to make websites load faster.",
-      "48 bits; to replace MAC addresses.",
+      "64 bits; to make websites load faster by shortening the routing tables.",
+      "48 bits; to replace MAC addresses so each device has one address only.",
       "128 bits; IPv4's 32-bit address space (about 4.3 billion addresses) was running out.",
-      "256 bits; to encrypt all traffic by default."
+      "256 bits; to encrypt all internet traffic by default inside the address itself."
     ],
     "correctAnswer": 2,
     "explanation": "IPv4 has 2^32 addresses, far fewer than the number of connected devices, which is why NAT became so common. IPv6 uses 128 bits written as eight groups of hexadecimal digits, for example `2001:db8::1`, where `::` stands for a run of zero groups."
@@ -146,9 +146,9 @@
     "question": "A packet travels from your laptop through three routers to a web server. What happens to its addresses along the way (ignoring NAT)?",
     "options": [
       "The source and destination IP addresses stay the same; the source and destination MAC addresses are rewritten at every hop.",
-      "The IP addresses are rewritten at every hop; the MAC addresses stay the same.",
-      "Both the IP and the MAC addresses stay the same from end to end.",
-      "Both the IP and the MAC addresses are rewritten at every hop."
+      "The source and destination IP addresses are rewritten at every hop; the MAC addresses stay the same all the way.",
+      "Both the IP and the MAC addresses stay exactly the same from end to end, because routers only read them.",
+      "Both the IP and the MAC addresses are rewritten at every hop, so each router sees a brand-new packet."
     ],
     "correctAnswer": 0,
     "explanation": "IP addresses identify the two end points and are used for routing across networks. MAC addresses only have meaning on one local link, so each router strips the incoming frame and builds a new one with its own MAC as source and the next hop's MAC as destination."
@@ -159,9 +159,9 @@
     "difficulty": "medium",
     "question": "A browser opens two tabs to the same website, and both use the server's port 443. How does the server tell the two TCP connections apart?",
     "options": [
-      "By the MAC address of the browser.",
-      "By the order in which the packets arrive.",
-      "It cannot; the second tab reuses the first connection's data.",
+      "By the MAC address of the browser, which is different for each tab that the browser opens to the same server.",
+      "By the order in which the packets arrive: odd packets belong to the first tab and even packets to the second.",
+      "It cannot tell them apart; the second tab reuses the first connection's data, so both tabs always show exactly the same page at the same time.",
       "Each connection is identified by source IP, source port, destination IP and destination port, and the browser uses a different source port for each."
     ],
     "correctAnswer": 3,
@@ -173,10 +173,10 @@
     "difficulty": "hard",
     "question": "A developer starts an API with `--host 127.0.0.1 --port 8000`. It works in the browser on the same machine, but a phone on the same Wi-Fi cannot open it. Why?",
     "options": [
-      "Port 8000 is reserved for local use by the operating system.",
+      "Port 8000 is reserved for local use by the operating system, so other devices are always refused on that port; any port above 9000 would work.",
       "`127.0.0.1` is the loopback address, so the server accepts connections only from the same machine; binding to `0.0.0.0` listens on all interfaces.",
-      "Phones cannot use HTTP on port numbers above 1024.",
-      "The Wi-Fi router blocks all traffic between devices by design."
+      "Phones cannot use plain HTTP on port numbers above 1024, so the API must be moved to port 80 or 443 before a phone can open it.",
+      "The Wi-Fi router blocks all traffic between devices on the same network by design, so phones can only reach servers on the internet."
     ],
     "correctAnswer": 1,
     "explanation": "The loopback interface never leaves the machine. A server bound to `127.0.0.1` is unreachable from the network, which is a safe default during development. Binding to `0.0.0.0` (or to the machine's LAN address) accepts connections on the network, after which the phone can use `http://<laptop-ip>:8000` if the firewall allows it."
@@ -187,12 +187,12 @@
     "difficulty": "medium",
     "question": "What is the advantage of a stateful firewall over a stateless packet filter?",
     "options": [
-      "It needs no rules at all.",
-      "It works without looking at IP addresses or ports.",
-      "It tracks active connections, so replies to connections started from inside are allowed automatically while unsolicited incoming packets are dropped.",
-      "It makes every connection use UDP."
+      "It needs no rules at all, because it learns which traffic is safe by watching the network for a few days after it is installed.",
+      "It works without looking at IP addresses or ports at all, so it can filter encrypted traffic that a simple stateless packet filter cannot read.",
+      "It makes every connection use UDP instead of TCP, so there is no connection state that an attacker could hijack or replay.",
+      "It tracks active connections, so replies to connections started from inside are allowed automatically while unsolicited incoming packets are dropped."
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "A stateless filter judges each packet alone, so return traffic needs its own broad rules. A stateful firewall keeps a connection table: once an outgoing connection is permitted, only packets that belong to it are let back in. Cloud security groups, for example in AWS, behave this way."
   },
   {
@@ -202,9 +202,9 @@
     "question": "A Windows PC that is set to obtain its address automatically shows the IP address `169.254.37.12` and has no internet. What does this address indicate?",
     "options": [
       "The PC could not reach a DHCP server and assigned itself a link-local (APIPA) address.",
-      "The PC received a public address from the internet provider.",
-      "The PC is infected with malware that changed its address.",
-      "The DNS server is down, but DHCP is working."
+      "The PC received a public address from the internet provider, but the provider has not activated it yet.",
+      "The PC is infected with malware that changed its address to hide from the network's firewall.",
+      "The DNS server is down, but DHCP is working and has given the PC a temporary address."
     ],
     "correctAnswer": 0,
     "explanation": "`169.254.0.0/16` is the link-local range. A device picks an address from it when DHCP gets no answer. Such a device can only talk to others on the same link that did the same, and it has no gateway. The checks to make are the cable or Wi-Fi association, the VLAN of the port, and whether the DHCP server is up and has free addresses."

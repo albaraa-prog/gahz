@@ -6,12 +6,12 @@
     "question": "What is the output of the following Javascript code demonstrating closure behavior in loops?",
     "codeSnippet": "for (var i = 0; i < 3; i++) {\n    setTimeout(function() {\n        console.log(i);\n    }, 100);\n}",
     "options": [
-      "0 1 2",
       "3 3 3",
+      "0 1 2",
       "2 2 2",
       "Undefined Undefined Undefined"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Because `var` is function-scoped rather than block-scoped, the loop variable `i` is shared across all iterations. By the time the asynchronous `setTimeout` callbacks execute (after 100ms), the loop has fully terminated, and the value of `i` is 3."
   },
   {
@@ -35,12 +35,12 @@
     "difficulty": "medium",
     "question": "What is the difference between `__proto__` and `prototype` in JavaScript?",
     "options": [
-      "They are identical and can be used interchangeably on any object.",
       "`prototype` is a property of constructor functions used to build `__proto__` on instances; `__proto__` is the actual active prototype link of an object.",
-      "`__proto__` is only supported on servers; `prototype` is only supported in browsers.",
-      "`prototype` defines private class fields, whereas `__proto__` defines public static variables."
+      "They are identical and can be used interchangeably on any object, function or class instance in JavaScript.",
+      "`__proto__` is only supported in server-side runtimes such as Node.js, while `prototype` is only supported in web browsers and Deno, so code must pick one per platform.",
+      "`prototype` defines the private fields of a class, whereas `__proto__` defines its public static variables and methods."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Constructor functions (like `Array`, `Function`, or custom functions) have a `prototype` property. When you instantiate objects from them, the object's internal prototype pointer `__proto__` (standardized as `Object.getPrototypeOf()`) is linked to that constructor's `prototype` object."
   },
   {
@@ -50,12 +50,12 @@
     "question": "What does the `this` keyword refer to inside an ES6 Arrow Function?",
     "codeSnippet": "const obj = {\n    val: 42,\n    getVal: () => this.val\n};",
     "options": [
-      "The object `obj` on which the method was defined.",
-      "The global scope or enclosing execution context where the object was created.",
-      "The function `getVal` itself.",
-      "It will throw a SyntaxError."
+      "The object `obj` on which the arrow method was defined, so it returns 42.",
+      "Nothing: arrow functions cannot be object methods, so it throws a SyntaxError.",
+      "The function `getVal` itself, so `this.val` reads a property of the function.",
+      "The global scope or enclosing execution context where the object was created."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Arrow functions do not have their own `this` binding. Instead, they capture the lexical `this` of the enclosing execution context at the time they are defined. Here, that refers to the outer scope (e.g. `window` or global object), where `val` is undefined."
   },
   {
@@ -79,10 +79,10 @@
     "difficulty": "medium",
     "question": "What is the Temporal Dead Zone (TDZ) in JavaScript?",
     "options": [
-      "The latency period during AJAX network calls.",
-      "The window of time during which asynchronous code executes in the event loop.",
+      "The latency period during an AJAX network call, when the variables used by its callback are not yet available.",
+      "The window of time during which asynchronous callbacks wait in the event loop queue before they are finally allowed to run.",
       "The region from the start of a block until a `let` or `const` variable is declared, during which accessing it raises a ReferenceError.",
-      "The period during which the garbage collector freezes execution."
+      "The period during which the garbage collector freezes execution and no variable in the program can be read."
     ],
     "correctAnswer": 2,
     "explanation": "Variables declared with `let` and `const` are hoisted but not initialized. The Temporal Dead Zone is the period from the entry into the block scope until the declaration statement is executed, where accessing the variable is illegal."
@@ -93,12 +93,12 @@
     "difficulty": "medium",
     "question": "What happens when using `Promise.all()` if one of the promises is rejected?",
     "options": [
-      "It waits for all other promises to resolve and ignores the failed one.",
-      "It rejects immediately with the error of the failed promise, discarding any other successful results.",
-      "It returns an array containing both errors and successful values.",
-      "It retries the rejected promise three times automatically."
+      "It waits for all the other promises to resolve first and then quietly ignores the failed one.",
+      "It retries the rejected promise three times automatically before giving up on it.",
+      "It resolves with an array that contains both the errors and the successful values.",
+      "It rejects immediately with the error of the failed promise, discarding any other successful results."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`Promise.all` follows an 'all-or-nothing' approach. If any input promise rejects, the returned promise immediately rejects with that reason, failing fast. (Contrast this with `Promise.allSettled` which gathers all outcomes)."
   },
   {
@@ -107,12 +107,12 @@
     "difficulty": "medium",
     "question": "What is the primary difference between debounce and throttle patterns?",
     "options": [
-      "Debounce executes a function periodically, whereas throttle delays it until a button click.",
       "Debounce groups multiple calls into one execution after a period of inactivity, whereas throttle limits execution to once per specified time interval.",
-      "Debounce works on client side; throttle works on server side.",
-      "They are synonyms for the same scheduling function."
+      "Debounce runs a function periodically on a fixed timer, whereas throttle delays it until the user clicks a button or presses a key on the page.",
+      "Debounce only works on the client side in the browser, while throttle only works on the server side for incoming API requests.",
+      "They are two names for the same scheduling function; libraries such as Lodash simply export it under both names for convenience."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Debounce delays execution until a certain amount of time has elapsed since the last call (ideal for typing search suggestions). Throttle limits calls to a maximum rate of once per period (ideal for scroll listeners)."
   },
   {
@@ -137,11 +137,11 @@
     "codeSnippet": "const original = { a: 1, b: { c: 2 } };\nconst copy = { ...original };\ncopy.b.c = 99;\nconsole.log(original.b.c);",
     "options": [
       "2",
-      "99",
+      "Throws a TypeError",
       "undefined",
-      "Throws a TypeError"
+      "99"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The spread operator (`...`) creates a shallow copy. While the root property `a` is cloned, the nested object `b` is copied by reference. Therefore, modifying `copy.b.c` also alters the shared reference, affecting `original.b.c`."
   },
   {
@@ -181,11 +181,11 @@
     "codeSnippet": "console.log(a);\nvar a = 5;",
     "options": [
       "5",
-      "undefined",
+      "It throws a ReferenceError",
       "null",
-      "It throws a ReferenceError"
+      "undefined"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "A `var` declaration is hoisted to the top of its scope and initialized with `undefined`, but the assignment stays where it was written. With `let` or `const` the same code would throw a ReferenceError."
   },
   {

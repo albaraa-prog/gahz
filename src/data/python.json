@@ -7,11 +7,11 @@
     "codeSnippet": "def add_item(item, list_=[]):\n    list_.append(item)\n    return list_\n\nprint(add_item(1))\nprint(add_item(2))",
     "options": [
       "[1] and [2]",
-      "[1] and [1, 2]",
+      "Throws a NameError at runtime",
       "[1, 2] and [1, 2]",
-      "Throws a NameError at runtime"
+      "[1] and [1, 2]"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "In Python, default arguments are evaluated once at function definition time, not at function execution time. Therefore, the empty list `[]` is created once and reused as the default argument. Subsequent calls modify this same list instance."
   },
   {
@@ -21,10 +21,10 @@
     "question": "What is the primary function of the `@functools.wraps` decorator when writing custom decorators?",
     "codeSnippet": "import functools\n\ndef my_decorator(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper",
     "options": [
-      "It executes the wrapped function in a separate thread",
-      "It caches the return value to optimize performance",
+      "It runs the wrapped function in a separate thread, so the decorator never blocks the caller",
+      "It caches the return value of each call, so repeated calls with the same arguments are faster",
       "It copies docstrings, names, parameter lists, and other metadata from the original function to the wrapper function",
-      "It ensures class instances are instantiated dynamically"
+      "It makes sure class instances are created dynamically whenever the decorator is applied to a method inside a class"
     ],
     "correctAnswer": 2,
     "explanation": "Without `@functools.wraps`, the decorated function inherits the metadata of the `wrapper` function (such as `__name__` = 'wrapper'). Applying wraps ensures metadata reflects the original decorated function, preserving debugging transparency."
@@ -50,12 +50,12 @@
     "difficulty": "medium",
     "question": "Which statement best describes the behavior of CPython's Global Interpreter Lock (GIL)?",
     "options": [
-      "It prevents multithreading completely in all Python programs, raising runtime errors.",
       "It restricts execution of Python code to a single CPU core by preventing multiple threads from executing Python bytecode simultaneously.",
-      "It enforces a strict lock on network sockets to prevent race conditions during I/O operations.",
-      "It automatically partitions CPU-bound execution tasks across all available virtual threads."
+      "It prevents multithreading completely in every Python program, raising a runtime error as soon as a second thread starts.",
+      "It enforces a strict lock on network sockets to prevent race conditions during I/O, so only one request can be sent at a time.",
+      "It automatically partitions CPU-bound tasks across all available cores, so threaded Python code scales with the number of cores."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "The GIL is a mutex that protects access to Python objects, preventing multiple threads from executing Python bytecodes at once. This design keeps CPython thread-safe but limits CPU-bound programs in multithreading to a single core. (I/O-bound threads can release the GIL during blocking operations)."
   },
   {
@@ -96,11 +96,11 @@
     "codeSnippet": "dict_a = {'x': 1, 'y': 2}\ndict_b = {'y': 3, 'z': 4}\nmerged = {**dict_a, **dict_b}\nprint(merged)",
     "options": [
       "{'x': 1, 'y': 2, 'z': 4}",
-      "{'x': 1, 'y': 3, 'z': 4}",
+      "Raises a KeyError exception",
       "{'x': 1, 'y': [2, 3], 'z': 4}",
-      "Raises a KeyError exception"
+      "{'x': 1, 'y': 3, 'z': 4}"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "During dict unpacking, mappings are added from left to right. Keys from later dictionaries overwrite keys of earlier ones. Hence, `'y': 3` from `dict_b` replaces `'y': 2` from `dict_a`."
   },
   {
@@ -125,11 +125,11 @@
     "codeSnippet": "try:\n    do_something()\nexcept Exception as e:\n    handle_error(e)\nelse:\n    do_success_action()\nfinally:\n    cleanup()",
     "options": [
       "It runs only if an exception is caught and successfully handled.",
-      "It runs only if no exception is raised in the try block.",
+      "It only runs if the try block triggers an exit condition.",
       "It runs every time immediately before the cleanup phase.",
-      "It only runs if the try block triggers an exit condition."
+      "It runs only if no exception is raised in the try block."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The `else` block in a exception handler executes if and only if the code inside the `try` block completes successfully without raising any exceptions."
   },
   {
@@ -153,12 +153,12 @@
     "question": "What does the following Python 3 statement print?",
     "codeSnippet": "print(type(5 / 2), 5 // 2)",
     "options": [
-      "<class 'int'> 2",
       "<class 'float'> 2",
+      "<class 'int'> 2",
       "<class 'float'> 2.5",
       "<class 'int'> 2.5"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "In Python 3 the `/` operator always does true division and returns a float, even for two integers. The `//` operator does floor division, so `5 // 2` is the integer 2."
   },
   {
@@ -168,12 +168,12 @@
     "question": "What does this code print, given how the nested list is created?",
     "codeSnippet": "grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)",
     "options": [
-      "[[1, 0], [0, 0]]",
       "[[1, 0], [1, 0]]",
+      "[[1, 0], [0, 0]]",
       "[[1, 1], [1, 1]]",
       "[[1, 1], [0, 0]]"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "`[[0] * 2] * 2` puts the same inner list in the outer list twice; it does not copy it. Changing it through `grid[0]` is visible through `grid[1]` too. Use `[[0] * 2 for _ in range(2)]` to get independent rows."
   },
   {
@@ -182,12 +182,12 @@
     "difficulty": "easy",
     "question": "Inside a function defined as `def f(*args, **kwargs)`, what are `args` and `kwargs`?",
     "options": [
-      "`args` is a list and `kwargs` is a list of pairs",
       "`args` is a tuple of the extra positional arguments and `kwargs` is a dict of the extra keyword arguments",
-      "`args` is a dict and `kwargs` is a tuple",
-      "Both are generators that can be read only once"
+      "`args` is a list of the positional arguments and `kwargs` is a list of (name, value) pairs for the rest",
+      "`args` is a dict of the keyword arguments and `kwargs` is a tuple of the positional ones",
+      "Both are generators over the passed arguments, so each of them can be read only once"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "`*args` collects any extra positional arguments into a tuple, and `**kwargs` collects any extra keyword arguments into a dictionary keyed by parameter name."
   },
   {
@@ -198,11 +198,11 @@
     "codeSnippet": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
     "options": [
       "[0, 1, 2]",
-      "[2, 2, 2]",
+      "It raises a NameError",
       "[0, 0, 0]",
-      "It raises a NameError"
+      "[2, 2, 2]"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Each lambda captures the variable `i` itself, not its value at the time the lambda was created. By the time the lambdas are called the loop has finished and `i` is 2. Writing `lambda i=i: i` freezes the value for each one."
   },
   {
@@ -211,10 +211,10 @@
     "difficulty": "easy",
     "question": "Why can a tuple be used as a dictionary key in Python while a list cannot?",
     "options": [
-      "Tuples are stored on the stack and lists on the heap",
+      "Tuples are stored on the stack and lists on the heap, and dictionary keys must live on the stack",
       "Tuples are immutable and therefore hashable (when their elements are), while lists are mutable and unhashable",
-      "Lists can hold only numbers",
-      "Tuples are always sorted"
+      "Lists can hold only numbers, while dictionary keys are usually strings, so a list can never match them",
+      "Tuples are always kept sorted, which lets the dictionary binary-search them when looking up a key"
     ],
     "correctAnswer": 1,
     "explanation": "Dictionary keys must be hashable, and the hash must never change while the key is in the dictionary. A list can be modified in place, so Python does not let it be hashed. A tuple cannot be modified, so it is hashable as long as everything inside it is."

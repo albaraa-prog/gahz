@@ -5,12 +5,12 @@
     "difficulty": "hard",
     "question": "In a high-security fintech app like Thawani, why is Public Key Pinning (SPKI) preferred over Leaf Certificate Pinning?",
     "options": [
-      "Public Key Pinning disables TLS encryption to speed up API calls.",
-      "Leaf certificates expire frequently (e.g. every 90 days), which would break deployed mobile apps upon renewal; pinning the Public Key (SPKI) allows certificate renewals using the same key pair without forcing app updates.",
-      "Public Key Pinning does not require HTTPS.",
-      "Leaf Certificate Pinning is forbidden by Apple App Store guidelines."
+      "Leaf certificates expire often (e.g. every 90 days) and renewal would break deployed apps; pinning the public key (SPKI) lets certificates renew with the same key pair without forcing app updates.",
+      "Public Key Pinning turns off the TLS handshake for pinned hosts, so API calls skip encryption and return faster, while the pin itself is enough to stop Man-In-The-Middle attacks on the connection.",
+      "Public Key Pinning does not require HTTPS at all: the app checks the server's key over plain HTTP, which removes certificate costs and still blocks impersonation of the payment API.",
+      "Leaf Certificate Pinning is forbidden by the Apple App Store and Google Play review guidelines, so banking apps that pin leaf certificates are rejected during review before they can be published."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Leaf certificates have short lifespans. If an app pins the full leaf certificate and the server renews it, all deployed mobile apps fail TLS validation and crash until users download an app update. Pinning the Subject Public Key Info (SPKI) allows certificate renewals using the same private key without breaking deployed apps."
   },
   {
@@ -20,12 +20,12 @@
     "question": "What critical security vulnerability is introduced if `badCertificateCallback: (cert, host, port) => true;` is shipped to production?",
     "codeSnippet": "final dio = Dio();\n(dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {\n  final client = HttpClient();\n  client.badCertificateCallback = (cert, host, port) => true; // Dev proxy bypass\n  return client;\n};",
     "options": [
-      "The app crashes with an OutOfMemoryError.",
+      "The app crashes with an OutOfMemoryError, because accepting every certificate makes Dio cache each one in memory for the whole session.",
+      "It prevents Android devices from using 5G networks, because carriers reject apps that skip certificate checks and fall back to 4G for them.",
       "It completely disables TLS certificate validation, exposing all user credentials, OTPs, and payment data to Man-In-The-Middle (MITM) interception on public or compromised Wi-Fi networks.",
-      "It prevents Android devices from using 5G networks.",
-      "It forces all network requests to be logged in Google Play Console."
+      "It forces all network requests to be logged in the Google Play Console, exposing request bodies, headers and tokens to anyone who has access to the developer account or its exports."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Returning `true` in `badCertificateCallback` instructs the HTTP client to trust any certificate, including self-signed or fraudulent certificates. An attacker on the same local network or Wi-Fi can intercept, read, and tamper with all encrypted financial traffic."
   },
   {
@@ -34,10 +34,10 @@
     "difficulty": "hard",
     "question": "How does `flutter_secure_storage` safeguard sensitive tokens (like JWT refresh tokens) on Android and iOS under the hood?",
     "options": [
-      "It writes plaintext JSON strings to SharedPreferences and NSUserDefaults.",
+      "It writes plaintext JSON strings to SharedPreferences on Android and NSUserDefaults on iOS, relying on the app sandbox to stop other apps from reading the token files.",
       "On Android, it uses hardware-backed Android KeyStore master keys with EncryptedSharedPreferences (AES-256 GCM); on iOS, it stores data in the iOS Keychain secured with kSecAttrAccessible.",
-      "It uploads credentials to a private Firebase Firestore collection.",
-      "It saves encrypted files to the external SD card."
+      "It uploads the credentials to a private Firebase Firestore collection tied to the device ID, and downloads them again over HTTPS whenever the app needs the refresh token.",
+      "It saves the tokens as encrypted files on the external SD card, so they survive app reinstalls, with the encryption key stored next to them in the same app folder."
     ],
     "correctAnswer": 1,
     "explanation": "`flutter_secure_storage` delegates storage to platform-native secure hardware enclaves: on Android, it uses Android KeyStore-backed AES keys with `EncryptedSharedPreferences`; on iOS, it leverages the Keychain Services API with hardware-backed encryption accessible only when the device is unlocked."
@@ -62,10 +62,10 @@
     "difficulty": "hard",
     "question": "Why should banking apps configure biometric keys with `setInvalidatedByBiometricEnrollment(true)` on Android KeyStore and `kSecAccessControlBiometryAny` on iOS?",
     "options": [
-      "To allow users to share their wallet with multiple family members.",
+      "To allow users to share their wallet with multiple family members, each enrolling their own fingerprint on the same phone without signing in again.",
       "To permanently invalidate the cryptographic key if an unauthorized person who knows the phone passcode enrolls a new fingerprint/face in device system settings.",
-      "To avoid paying licensing fees to biometric sensor manufacturers.",
-      "To speed up fingerprint recognition by 200%."
+      "To avoid paying licensing fees to biometric sensor manufacturers, because invalidated keys are not counted as active biometric uses by the vendor.",
+      "To speed up fingerprint recognition by around 200%, since the OS can skip re-checking older enrolled fingers once the key is bound to them."
     ],
     "correctAnswer": 1,
     "explanation": "If an unauthorized person gains access to an unlocked phone or passcode, they could add their own fingerprint in system settings. Setting keys to invalidate upon new biometric enrollment guarantees that adding a fingerprint deletes the encryption key, requiring the user to re-authenticate with their primary password/PIN."
@@ -78,11 +78,11 @@
     "codeSnippet": "class AuthInterceptor extends QueuedInterceptor {\n  final Dio dio;\n  final SecureStorageService storage;\n  AuthInterceptor(this.dio, this.storage);\n\n  @override\n  Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {\n    if (err.response?.statusCode == 401) {\n      // Token refresh logic with request queue locking\n    }\n    return handler.next(err);\n  }\n}",
     "options": [
       "It cancels every in-flight request the moment the first 401 arrives and sends the user to the login screen, because a refresh token cannot be used while other requests are pending; the user signs in again to continue.",
-      "It queues incoming requests and pauses execution while a single refresh token request executes; once the new token is acquired, it replays all queued requests with the fresh token, avoiding race conditions with single-use refresh token rotation.",
+      "It retries each 401 request on a timer with exponential backoff until the server accepts the old access token again, which avoids calling the refresh endpoint at all during short token expiry windows.",
       "It lets each failed request call the refresh endpoint independently and in parallel, then keeps whichever access token comes back last; this is the fastest approach and is safe because a refresh token can be reused any number of times.",
-      "It retries each 401 request on a timer with exponential backoff until the server accepts the old access token again, which avoids calling the refresh endpoint at all during short token expiry windows."
+      "It queues incoming requests and pauses execution while a single refresh token request executes; once the new token is acquired, it replays all queued requests with the fresh token, avoiding race conditions with single-use refresh token rotation."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Modern OAuth implementations use Refresh Token Rotation (each refresh token can only be used once). If 5 simultaneous requests fail with 401 and all 5 attempt to refresh concurrently, the first succeeds and the others fail with an invalidated refresh token, logging the user out. `QueuedInterceptor` locks the queue, runs 1 refresh, updates storage, and replays the waiting requests."
   },
   {
@@ -93,11 +93,11 @@
     "codeSnippet": "Future<PaymentResponse> transferMoney(TransferRequest request) async {\n  final idempotencyKey = Uuid().v4(); // Unique UUID per user intent\n  return await api.post(\n    '/api/v1/transfers',\n    data: request.toJson(),\n    options: Options(headers: {'X-Idempotency-Key': idempotencyKey}),\n  );\n}",
     "options": [
       "The server uses the key to encrypt the request body, so a retried request that was intercepted on the network cannot be read or replayed by an attacker; without the matching key the payload is rejected.",
-      "If the connection drops before receiving the response and the app retries the transfer, the server recognizes the idempotency key, skips executing a second debit, and returns the cached result of the original transaction.",
+      "The key tells the server to wrap the debit in a database transaction that rolls back automatically if the client disconnects, so a dropped connection always leaves the balance untouched and a retry starts from a clean state.",
       "The app stores the key locally and refuses to send a second request until the first response arrives, so retries are blocked on the device and the server never has to remember which transfers it has already processed.",
-      "The key tells the server to wrap the debit in a database transaction that rolls back automatically if the client disconnects, so a dropped connection always leaves the balance untouched and a retry starts from a clean state."
+      "If the connection drops before receiving the response and the app retries the transfer, the server recognizes the idempotency key, skips executing a second debit, and returns the cached result of the original transaction."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "If an HTTP POST transfer succeeds on the server but the mobile connection drops before the HTTP 200 response reaches the client, the client may retry. With an `X-Idempotency-Key`, the backend recognizes the duplicate request and returns the existing transaction result without charging the user a second time."
   },
   {
@@ -108,11 +108,11 @@
     "codeSnippet": "void checkBalance() {\n  double total = 0.1 + 0.2;\n  print(total == 0.3); // Prints: false! (0.30000000000000004)\n}",
     "options": [
       "A double holds only about 7 significant decimal digits, so any balance above roughly ten million overflows and wraps around to a negative number; developers must use 64-bit integers to store larger amounts.",
-      "Binary floating point representation cannot precisely represent many base-10 decimal fractions, resulting in accumulated rounding errors that corrupt financial balances; developers must use integer minor units (e.g. Baisa/cents) or exact Decimal packages.",
       "Arithmetic on double is not deterministic: the same calculation on the same device can return a different result on each run, so two ledgers computed from identical transactions can never be reconciled.",
-      "JSON has no floating-point type, so every double is converted to a string in transit and loses its fractional part when the server parses it; integers survive serialization, which is why minor units are used."
+      "Binary floating point representation cannot precisely represent many base-10 decimal fractions, resulting in accumulated rounding errors that corrupt financial balances; developers must use integer minor units (e.g. Baisa/cents) or exact Decimal packages.",
+      "JSON has no floating-point type, so every double is converted to a string in transit and loses its fractional part when the server parses it; integers survive serialization unchanged, which is the real reason banks and wallets store minor units."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "In IEEE 754 floating point arithmetic, decimal fractions like `0.1` and `0.2` cannot be represented exactly in binary, leading to `0.30000000000000004`. In banking (where 1 OMR = 1000 Baisa), monetary values should always be stored and manipulated as integers representing the lowest denomination (e.g. `int balanceInBaisa = 300;`) or using exact decimal types."
   },
   {
@@ -123,11 +123,11 @@
     "codeSnippet": "// Sample EMVCo Payload: 00020101021226580010A00000072701200006OM.THAWANI540510.5053035125802OM...",
     "options": [
       "A minified JSON object encoded as Base64, where each key is a 2-character field ID and each value is a string.",
-      "Tag-Length-Value (TLV), where each data object starts with a 2-character ID (Tag), a 2-character Length, followed by the Value.",
+      "URL query-string pairs (id=value) joined by ampersands, with the CRC checksum appended as the final parameter.",
       "Fixed-width positional fields, where each value sits at a known character offset and is zero-padded to its full length.",
-      "URL query-string pairs (id=value) joined by ampersands, with the CRC checksum appended as the final parameter."
+      "Tag-Length-Value (TLV), where each data object starts with a 2-character ID (Tag), a 2-character Length, followed by the Value."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "EMVCo QR specifications (used by Thawani, OmanNet, and global payment networks) structure data using Tag-Length-Value (TLV). For example, `540510.50` represents Tag `54` (Transaction Amount), Length `05`, and Value `10.50`."
   },
   {
@@ -136,10 +136,10 @@
     "difficulty": "hard",
     "question": "What is the primary difference between a Static QR code and a Dynamic QR code at a payment checkout?",
     "options": [
-      "Static QR codes change colors on every scan; Dynamic QR codes are black and white.",
-      "Static QR codes encode only the merchant's identifier (requiring the payer to manually enter the amount); Dynamic QR codes encode a specific invoice reference, exact amount, expiry timestamp, and signature.",
-      "Static QR codes can only be scanned with NFC.",
-      "Dynamic QR codes do not require internet access on the customer's phone."
+      "Static QR codes change their colours and pattern on every scan to stop screenshots being reused, while Dynamic QR codes stay black and white so any banking app can read them.",
+      "Static QR codes encode only the merchant's identifier (the payer types the amount); Dynamic QR codes encode a specific invoice reference, exact amount, expiry time and a signature.",
+      "Static QR codes can only be read through the phone's NFC chip at a terminal, while Dynamic QR codes are read by the camera, which is why they carry more data and need no hardware.",
+      "Dynamic QR codes do not require internet access on the customer's phone, because the full payment is stored inside the code, while Static QR codes always need a live connection to the bank."
     ],
     "correctAnswer": 1,
     "explanation": "A Static QR code (e.g. printed sticker on a counter) contains merchant info; the customer scans and manually types the payment amount. A Dynamic QR code is generated in real-time by a POS/checkout for a specific order with the exact amount, invoice ID, and expiry timestamp embedded."
@@ -151,12 +151,12 @@
     "question": "In contactless NFC mobile payments (ISO/IEC 7816-4), what does APDU stand for and what is its structure?",
     "codeSnippet": "// APDU command to SELECT Payment Application (AID)\nfinal selectAidApdu = [0x00, 0xA4, 0x04, 0x00, 0x07, 0xA0, 0x00, 0x00, 0x00, 0x04, 0x10, 0x10, 0x00];",
     "options": [
-      "Asynchronous Payment Data Unit; consists of Header and Footer.",
       "Application Protocol Data Unit; consists of Command APDU (CLA, INS, P1, P2, Lc, Data, Le) and Response APDU (Data, SW1, SW2 status bytes).",
-      "Android Payment Distribution Utility; consists of Public Key and Private Key.",
-      "Apple Protocol Data URL; consists of Domain and Token."
+      "Asynchronous Payment Data Unit; consists of a Header (terminal ID, amount, currency) and a Footer (CRC checksum and the card's response code).",
+      "Android Payment Distribution Utility; consists of a Public Key that identifies the wallet app and a Private Key that signs each tap on the terminal.",
+      "Apple Protocol Data URL; consists of a Domain that identifies the card issuer and a Token that the terminal exchanges for the real card number."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "In smart cards and NFC communication, messages are formatted as APDUs (Application Protocol Data Units). The mobile terminal sends a **Command APDU** (Class, Instruction, Parameters, Length, Data) and the secure element answers with a **Response APDU** containing payload and two status word bytes (`SW1 SW2`, such as `0x90 0x00` for Success)."
   },
   {
@@ -166,12 +166,12 @@
     "question": "What does enabling `WindowManager.LayoutParams.FLAG_SECURE` accomplish on Android in a fintech app?",
     "codeSnippet": "// In MainActivity.kt:\nwindow.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)",
     "options": [
-      "It encrypts all network requests with HTTPS.",
       "It blocks screenshots, screen recordings, HDMI casting, and hides screen content from the OS recent apps switcher preview.",
-      "It requires the user to enter their biometric fingerprint before every button tap.",
-      "It enables Vulkan GPU acceleration."
+      "It encrypts all network requests made by the activity with HTTPS and pins the server certificate automatically.",
+      "It requires the user to confirm their biometric fingerprint before every button tap inside the protected activity.",
+      "It enables Vulkan GPU acceleration for the activity, so sensitive screens render faster and use less battery."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "`FLAG_SECURE` treats the window content as secure, preventing screenshots, video recordings, screen mirrors, or the OS recent tasks thumbnail from capturing sensitive balance or PIN information."
   },
   {
@@ -181,11 +181,11 @@
     "question": "Why is Google's SMS Retriever API preferred for OTP auto-verification over requesting `READ_SMS` permission?",
     "options": [
       "The SMS Retriever API reads the whole inbox just as READ_SMS does, but on Google's servers instead of the device, so the permission dialog is shown once by Google Play Services and then shared by every app the user installs.",
-      "The SMS Retriever API allows the app to automatically read only its own verification SMS matching an 11-character hash without requesting dangerous READ_SMS permissions, complying with Google Play Store privacy policies.",
+      "READ_SMS has been removed from Android entirely, so the SMS Retriever API is the only way to read any message; it lists every incoming SMS and asks the user to tap the one they want to share with the app.",
       "The SMS Retriever API delivers the OTP through a push notification instead of an SMS, so no message is ever stored on the phone and the flow works without a SIM card, which is why no permission is needed.",
-      "READ_SMS has been removed from Android entirely, so the SMS Retriever API is the only way to read any message; it lists every incoming SMS and asks the user to tap the one they want to share with the app."
+      "The SMS Retriever API allows the app to automatically read only its own verification SMS matching an 11-character hash without requesting dangerous READ_SMS permissions, complying with Google Play Store privacy policies."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Google Play strictly restricts access to `READ_SMS` permissions and rejects apps that request them unless they are the default SMS app. The **SMS Retriever API** uses an 11-character app hash embedded at the end of the SMS, allowing the app to read only its own verification message with zero user permission prompts."
   },
   {
@@ -194,12 +194,12 @@
     "difficulty": "hard",
     "question": "Which combination of heuristics is standard for detecting rooted Android devices or jailbroken iPhones in mobile security SDKs?",
     "options": [
-      "Checking if battery is above 90% and Wi-Fi is active.",
       "Checking for su/daemonsu binaries, Cydia/Magisk/Frida packages, checking if /system is writable, and checking Build.TAGS for 'test-keys'.",
-      "Checking if WhatsApp or Spotify is installed.",
-      "Checking if device screen brightness is at maximum."
+      "Checking whether the battery is above 90%, Wi-Fi is active, Bluetooth is on and the device has been charging for more than an hour.",
+      "Checking whether WhatsApp, Spotify or other popular apps are installed, since rooted phones rarely have them.",
+      "Checking whether the screen brightness is at maximum and developer options show the 'stay awake' setting."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Root and jailbreak detection inspects known root binaries (`/system/bin/su`), superuser apps (Magisk, SuperSU, Cydia, Sileo), test-keys OS builds, writable system directories, and Frida/Xposed hooking frameworks to prevent running financial transactions on compromised devices."
   },
   {
@@ -208,12 +208,12 @@
     "difficulty": "hard",
     "question": "Under PCI-DSS standards, what is the maximum unmasked card number display permissible when logging or rendering a customer's payment card?",
     "options": [
-      "Show all 16 digits as long as CVV is hidden.",
+      "Show all 16 digits, as long as the CVV and expiry date are hidden from the screen, the logs and any screenshots.",
+      "Show only the middle 6 digits (e.g. XXXX 2233 44XX XXXX), masking the BIN and the last digits.",
       "Show at most the first 6 digits (BIN/IIN) and last 4 digits (e.g. 4111 22XX XXXX 1234), masking all middle digits.",
-      "Show only the middle 6 digits.",
-      "Show all digits in base64 encoding."
+      "Show all digits in Base64 encoding, which counts as masking because the number is not readable."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "PCI-DSS Requirement 3.3 mandates that Primary Account Numbers (PAN) must be masked when displayed, with at most the first six digits (identifying the issuing bank) and last four digits visible. Full PAN, CVV/CVC, and PINs must never be logged in analytics or crash reports."
   },
   {
@@ -224,11 +224,11 @@
     "codeSnippet": "NavigationDecision handle3dsNavigation(NavigationRequest request) {\n  if (request.url.startsWith('https://checkout.thawani.om/pay/callback')) {\n    final uri = Uri.parse(request.url);\n    final status = uri.queryParameters['status'];\n    final txId = uri.queryParameters['transaction_id'];\n    _completePayment(status: status, txId: txId);\n    return NavigationDecision.prevent;\n  }\n  return NavigationDecision.navigate;\n}",
     "options": [
       "To block the bank's page from opening external links and pop-ups during the OTP step, keeping the user inside the webview until the bank's script has written the session cookie to secure storage.",
-      "To intercept the bank's final redirect URL, extract the payment status parameters, close the webview, and transition directly to the native Flutter receipt screen without loading the web landing page.",
       "To stop the webview from loading the callback over plain HTTP, forcing the bank to send it again over HTTPS; the webview then loads the secured page and shows the bank's own receipt to the user.",
+      "To intercept the bank's final redirect URL, extract the payment status parameters, close the webview, and transition directly to the native Flutter receipt screen without loading the web landing page.",
       "To cancel the payment when the user presses the back button during the OTP step, sending a reversal request to the bank so that the card is not charged for a transaction the user abandoned."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "When 3DS authentication completes, the bank redirects to the merchant callback URL. Intercepting this URL via `NavigationDelegate` prevents the webview from rendering unnecessary web pages and allows native Flutter code to extract transaction tokens and transition immediately to the native receipt screen."
   },
   {
@@ -237,10 +237,10 @@
     "difficulty": "hard",
     "question": "Which two configuration files and locations are required to enable verified Universal Links (iOS) and Android App Links (Android) without browser picker dialogs?",
     "options": [
-      "iOS: apple-app-site-association at https://domain/.well-known/apple-app-site-association; Android: assetlinks.json at https://domain/.well-known/assetlinks.json.",
-      "iOS: manifest.json; Android: google-services.json at root directory.",
-      "iOS: Info.plist; Android: AndroidManifest.xml hosted on GitHub.",
-      "iOS: universal_links.json; Android: app_links.json hosted on AWS S3 with HTTP."
+      "iOS: apple-app-site-association at https://domain/.well-known/; Android: assetlinks.json at https://domain/.well-known/assetlinks.json.",
+      "iOS: manifest.json in the app bundle; Android: google-services.json in the project's root directory, uploaded to the Firebase console.",
+      "iOS: Info.plist with the associated domains key; Android: AndroidManifest.xml hosted publicly in a GitHub repository.",
+      "iOS: universal_links.json; Android: app_links.json, both hosted in an AWS S3 bucket and served over plain HTTP."
     ],
     "correctAnswer": 0,
     "explanation": "iOS requires the `apple-app-site-association` file served over HTTPS at `/.well-known/apple-app-site-association`. Android requires `assetlinks.json` containing the app's package name and SHA-256 fingerprint hosted at `/.well-known/assetlinks.json`. Both files verify domain ownership so links open directly in the app."
@@ -267,12 +267,12 @@
     "question": "What widget should wrap an `InactivityWatcher` to detect all user interactions (taps, drags, pinches) without blocking child widget gestures?",
     "codeSnippet": "class InactivityWatcher extends StatefulWidget {\n  final Widget child;\n  final VoidCallback onTimeout;\n  // ...\n}",
     "options": [
-      "GestureDetector(onTap: resetTimer)",
+      "GestureDetector(onTap: resetTimer, onPanDown: (_) => resetTimer(), child: child)",
+      "AbsorbPointer(absorbing: true, child: GestureDetector(onTap: resetTimer, child: child))",
       "Listener(behavior: HitTestBehavior.translucent, onPointerDown: (_) => resetTimer(), child: child)",
-      "AbsorbPointer(child: child)",
-      "InkWell(onTap: resetTimer, child: child)"
+      "InkWell(onTap: resetTimer, onLongPress: resetTimer, onDoubleTap: resetTimer, child: child)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "`GestureDetector` participates in gesture arena competitions and can consume or compete with child button taps/scrolls. `Listener` operates at the lower `PointerEvent` level and with `HitTestBehavior.translucent` passively observes all raw pointer down events across the entire screen without interfering with child widget gestures."
   },
   {
@@ -282,12 +282,12 @@
     "question": "Why is combining `FlutterSecureStorage` with `HiveAesCipher` the recommended practice for local transaction caching in fintech?",
     "codeSnippet": "Future<Box<TransactionRecord>> openEncryptedBox() async {\n  final secureStorage = FlutterSecureStorage();\n  String? keyString = await secureStorage.read(key: 'hive_key');\n  if (keyString == null) {\n    final key = Hive.generateSecureKey();\n    await secureStorage.write(key: 'hive_key', value: base64UrlEncode(key));\n    keyString = base64UrlEncode(key);\n  }\n  return await Hive.openBox<TransactionRecord>(\n    'transactions',\n    encryptionCipher: HiveAesCipher(base64Url.decode(keyString)),\n  );\n}",
     "options": [
-      "Because Hive cannot open boxes on Android without encryption.",
-      "Hive provides fast NoSQL read/writes while HiveAesCipher encrypts all records on disk with AES-256; storing the 256-bit key in FlutterSecureStorage safeguards it inside hardware-backed KeyStore/Keychain.",
-      "It automatically sends transactions to the bank via Bluetooth.",
-      "It reduces app binary size by 15MB."
+      "Because Hive cannot open boxes on Android without an encryption cipher, and FlutterSecureStorage is the only plugin that can supply one at startup, before the first frame of the app is drawn on screen.",
+      "Because it reduces the app's binary size by about 15MB, since the AES code shared by both packages replaces SQLite and the platform's native database libraries entirely.",
+      "Because the combination automatically syncs every cached transaction to the bank's servers over Bluetooth, so the local copy can be deleted as soon as the phone is near a branch.",
+      "Hive provides fast NoSQL read/writes while HiveAesCipher encrypts all records on disk with AES-256; storing the 256-bit key in FlutterSecureStorage safeguards it inside hardware-backed KeyStore/Keychain."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Storing financial histories in plaintext SQLite/Hive files violates security standards. Generating a random 256-bit key, securing that key inside the hardware KeyStore/Keychain via `FlutterSecureStorage`, and using it with `HiveAesCipher` guarantees that local cached records cannot be extracted even if a device is dumped."
   }
 ]

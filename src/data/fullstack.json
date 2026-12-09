@@ -6,11 +6,11 @@
     "question": "Which cookie attribute prevents client-side scripts (like Javascript `document.cookie`) from reading the cookie value, mitigating XSS theft?",
     "options": [
       "Secure",
-      "HttpOnly",
+      "Domain",
       "SameSite",
-      "Domain"
+      "HttpOnly"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The `HttpOnly` flag prevents client-side scripts from reading session cookies. This protects authentication tokens from being stolen if an XSS vulnerability exists."
   },
   {
@@ -19,12 +19,12 @@
     "difficulty": "medium",
     "question": "What is the difference between Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF)?",
     "options": [
-      "XSS forces a logged-in user to perform actions they didn't intend; CSRF injects malicious script code to run in the victim's browser.",
       "XSS injects malicious script code to execute in the victim's browser; CSRF tricks a victim's browser into performing unauthorized actions on a trusted site where the user is authenticated.",
-      "XSS attacks network routers; CSRF attacks local hard drives.",
-      "They are synonyms for database SQL injection."
+      "XSS forces a logged-in user to perform actions they did not intend on a trusted site where they are signed in; CSRF injects malicious script code that runs inside the victim's browser.",
+      "XSS attacks network routers by flooding them with scripts; CSRF attacks the victim's local hard drive by forging file requests.",
+      "They are two names for SQL injection against the database: XSS targets read queries and CSRF targets write queries."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "XSS is a code-injection attack targeting users (executing scripts to steal cookies or manipulate the DOM). CSRF relies on cookie transit: it tricks a browser into sending authenticated requests to a third-party server."
   },
   {
@@ -33,12 +33,12 @@
     "difficulty": "medium",
     "question": "Which Cache-Control header directive forces caches to submit requests to the origin server for validation before using a cached copy?",
     "options": [
-      "no-store",
       "no-cache",
+      "no-store",
       "public",
       "max-age=3600"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "`no-cache` tells the browser/CDNs that they can store the cached response, but they must validate it with the origin server (using ETag or Last-Modified) before using it. `no-store` completely bans caching."
   },
   {
@@ -62,11 +62,11 @@
     "question": "What are the three core sections of a JSON Web Token (JWT)?",
     "options": [
       "Name, Value, Signature",
-      "Header, Payload, Signature",
       "Key, Payload, Certificate",
+      "Header, Payload, Signature",
       "Metadata, Body, EncryptionKey"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "A JWT is a base64url-encoded string composed of: 1. Header (describes algorithm and token type), 2. Payload (contains claims/user info), and 3. Signature (verifies integrity)."
   },
   {
@@ -90,11 +90,11 @@
     "question": "What is the difference between Server-Side Rendering (SSR) and Static Site Generation (SSG)?",
     "options": [
       "SSR generates pages at build time; SSG generates pages dynamically on every client request.",
-      "SSR generates HTML dynamically on every request; SSG pre-renders HTML pages once at build time.",
+      "They are identical rendering models.",
       "SSR only supports PHP; SSG only supports React.",
-      "They are identical rendering models."
+      "SSR generates HTML dynamically on every request; SSG pre-renders HTML pages once at build time."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "SSR builds HTML at request time, which is good for dynamic dashboards. SSG builds pages once at build time, yielding fast load times via CDNs."
   },
   {
@@ -103,10 +103,10 @@
     "difficulty": "medium",
     "question": "What does the `SameSite=Lax` cookie attribute do?",
     "options": [
-      "It blocks cookies from being sent in all cross-origin requests.",
+      "It blocks the cookie from being sent in every cross-origin request, including when the user clicks an ordinary link to your site from another site.",
       "It allows cookies to be sent on safe top-level navigations (e.g. clicking a link), but blocks them on cross-site requests (like images/frames).",
-      "It disables SSL requirements for cookie transmission.",
-      "It permits cookies to be sent across all domains without restrictions."
+      "It disables the HTTPS requirement for the cookie, so it can also be sent over plain HTTP connections on the same site.",
+      "It permits the cookie to be sent to every domain without restriction, as long as the request is made over HTTPS."
     ],
     "correctAnswer": 1,
     "explanation": "`SameSite=Lax` is the modern browser default. It balances security and usability by withholding cookies on sub-resource requests (like cross-origin images or AJAX calls) but allowing them when clicking standard links."
@@ -117,12 +117,12 @@
     "difficulty": "medium",
     "question": "What is the primary role of a bundler like Webpack or Vite in frontend development?",
     "options": [
-      "It compiles SQL database scripts dynamically.",
+      "It compiles SQL database scripts dynamically and runs the pending schema migrations whenever the frontend starts in the browser.",
+      "It handles user authentication and keeps session state in the browser between page loads.",
       "It bundles module files, dependencies, assets, and stylesheets into a few optimized assets (JS, CSS) for browser execution.",
-      "It handles user authentication and session states.",
-      "It acts as a reverse proxy gateway."
+      "It acts as a reverse proxy gateway in production, routing API requests to the right backend."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Frontend bundlers compile modular code structures, run transpilations (Babel/TS), minify assets, optimize images, and output optimized static bundles for browsers."
   },
   {
@@ -131,10 +131,10 @@
     "difficulty": "medium",
     "question": "What is a main mitigation strategy against SQL Injection?",
     "options": [
-      "Using HttpOnly cookies.",
+      "Using HttpOnly cookies for every session.",
       "Using parameterized queries (prepared statements).",
-      "Encrypting local storage values.",
-      "Using HTTPS transport layer."
+      "Encrypting all values kept in local storage.",
+      "Serving the site over HTTPS (TLS) only."
     ],
     "correctAnswer": 1,
     "explanation": "Parameterized queries separate the query structure from the data parameters. This prevents the database from executing user inputs as SQL instructions."

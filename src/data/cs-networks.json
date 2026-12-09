@@ -5,12 +5,12 @@
     "difficulty": "medium",
     "question": "Which property is a key differentiator of UDP compared to TCP?",
     "options": [
-      "UDP guarantees packet delivery order.",
+      "UDP guarantees that packets arrive in order, using sequence numbers on each one.",
+      "UDP establishes a 3-way handshake before streaming starts, which makes it more reliable than TCP.",
       "UDP is connectionless and does not perform handshakes or acknowledge delivery, offering lower latency.",
-      "UDP establishes 3-way handshakes prior to streaming.",
-      "UDP encrypts headers dynamically at the Transport Layer."
+      "UDP encrypts its headers dynamically at the Transport Layer for every datagram."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "UDP (User Datagram Protocol) is connectionless, fast, and does not guarantee packet delivery or order. This makes it ideal for real-time video/gaming streams where speed is preferred over complete reliability."
   },
   {
@@ -47,12 +47,12 @@
     "difficulty": "medium",
     "question": "What is the network IP address classification of the range `192.168.0.0` to `192.168.255.255`?",
     "options": [
-      "Public Class A network",
       "Private Class C IP range",
+      "Public Class A network",
       "Loopback interface range",
       "Multicast broadcast range"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "RFC 1918 defines private IP ranges: `10.0.0.0/8` (Class A), `172.16.0.0/12` (Class B), and `192.168.0.0/16` (Class C). These IPs are not routable on the public internet."
   },
   {
@@ -61,12 +61,12 @@
     "difficulty": "medium",
     "question": "What cryptographic operation occurs during the TLS/SSL handshake in HTTPS?",
     "options": [
-      "Symmetric encryption is used to negotiate asymmetric keys.",
-      "Asymmetric cryptography is used to authenticate the server and securely exchange a symmetric session key for encrypting data transport.",
-      "Data is hashed iteratively using MD5 algorithms without key exchanges.",
-      "The client imports a static password database directly from the server."
+      "Symmetric encryption is used to negotiate the asymmetric keys, which then encrypt every byte of the data transport.",
+      "The client downloads a static password database from the server and uses it to decrypt each response it receives.",
+      "The data is hashed repeatedly with the MD5 algorithm, so no key exchange or certificate is ever needed between the client and the server.",
+      "Asymmetric cryptography is used to authenticate the server and securely exchange a symmetric session key for encrypting data transport."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Asymmetric cryptography (RSA/Elliptic Curve) is slow but secure for key exchange and identity verification. Once verified, client and server agree on a symmetric key (AES), which encrypts the actual communication stream efficiently."
   },
   {
@@ -75,10 +75,10 @@
     "difficulty": "medium",
     "question": "What is the difference between a load balancer's Round Robin and Least Connections routing algorithms?",
     "options": [
-      "Round Robin routes traffic based on server geographic distance; Least Connections uses round-trip latency.",
+      "Round Robin routes traffic by each server's geographic distance from the user; Least Connections picks the server with the lowest round-trip latency.",
       "Round Robin distributes requests sequentially across servers; Least Connections routes traffic to the server with the fewest active sessions.",
-      "Least Connections is only used for static content caching.",
-      "They are identical routing strategies."
+      "Least Connections is only used for caching static content, while Round Robin is used for every dynamic API request behind the balancer.",
+      "They are identical routing strategies under two names; both send each request to the next server in the list regardless of its load."
     ],
     "correctAnswer": 1,
     "explanation": "Round Robin routes requests sequentially. Least Connections evaluates active server sessions and directs traffic to the least loaded server, preventing performance degradation."
@@ -89,10 +89,10 @@
     "difficulty": "medium",
     "question": "What is a key difference between Hashing and Encryption?",
     "options": [
-      "Hashing is two-way (can be decrypted); Encryption is one-way.",
+      "Hashing is two-way and can be decrypted with the right key; Encryption is one-way and can never be reversed by anyone, even the owner.",
       "Hashing is one-way (irreversible mapping to fixed-size string); Encryption is two-way (can be decrypted back to original text using keys).",
-      "Hashing requires network handshakes; Encryption runs offline.",
-      "Hashing is only used for file compression."
+      "Hashing requires a network handshake with a server to work; Encryption runs fully offline on the user's own device.",
+      "Hashing is only used for compressing large files, while Encryption is used for both compression and protecting data."
     ],
     "correctAnswer": 1,
     "explanation": "Hashing is a one-way mathematical function (e.g. SHA-256) designed to produce a fixed-length signature. It cannot be reversed. Encryption is a two-way process designed to keep data confidential, which can be decrypted using the correct key."
@@ -103,12 +103,12 @@
     "difficulty": "medium",
     "question": "What is the difference between Git Merge and Git Rebase?",
     "options": [
-      "Git Merge deletes files; Git Rebase clones repositories.",
-      "Git Merge creates a new commit combining branch histories; Git Rebase reapplies commits on top of another base tip, creating a linear history.",
-      "Merge only works on local branches; Rebase works on remote branches.",
-      "They are exact synonyms."
+      "Git Merge deletes the files that differ between branches; Git Rebase clones the repository into a new folder with a clean history.",
+      "They are exact synonyms; both produce the same commits and history, and Git keeps two names only for backward compatibility.",
+      "Merge only works on local branches, while Rebase only works on remote branches, so they are used at different stages of a push.",
+      "Git Merge creates a new commit combining branch histories; Git Rebase reapplies commits on top of another base tip, creating a linear history."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Merge preserves the branching history by creating a 'merge commit'. Rebase integrates changes by moving the branch's starting point to the target branch tip, rewrite-committing the local commits for a clean, linear git graph."
   },
   {
@@ -118,11 +118,11 @@
     "question": "Which network ports are standard defaults for DNS and SSH protocols respectively?",
     "options": [
       "80 and 443",
-      "53 and 22",
+      "3306 and 1521",
       "25 and 110",
-      "3306 and 1521"
+      "53 and 22"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "DNS queries primarily run over Port 53 (UDP/TCP). SSH (Secure Shell) runs over Port 22."
   },
   {
@@ -131,12 +131,12 @@
     "difficulty": "medium",
     "question": "What is the role of Network Address Translation (NAT)?",
     "options": [
-      "It translates domain names into IP addresses.",
+      "It translates domain names into IP addresses for every device on the local network.",
+      "It converts IPv4 addresses into IPv6 addresses dynamically as packets leave the local network for the internet.",
       "It translates private local IP addresses inside a local network to a single public IP address for internet routing.",
-      "It converts IPv4 formats to IPv6 formats dynamically.",
-      "It encrypts transport packets at the physical layer."
+      "It encrypts the transport packets at the physical layer before they reach the internet."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "NAT enables multiple devices in a local area network to share a single public IP address. The router tracks outbound connections, mapping responses back to the correct local IP."
   }
 ]

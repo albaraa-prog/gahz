@@ -7,10 +7,10 @@
     "options": [
       "38",
       "40",
-      "42",
-      "44"
+      "44",
+      "42"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "The pattern represents additions of consecutive even numbers: \n2 + 4 = 6\n6 + 6 = 12\n12 + 8 = 20\n20 + 10 = 30\n30 + 12 = 42.\nAlternatively, the sequence is n*(n+1) starting at n=1 (1*2=2, 2*3=6, 3*4=12, 4*5=20, 5*6=30, 6*7=42)."
   },
   {
@@ -119,10 +119,10 @@
     "options": [
       "90%",
       "85%",
-      "72%",
-      "50%"
+      "50%",
+      "72%"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "Since the checkers are independent, we multiply their probabilities: 0.90 * 0.80 = 0.72 or 72% probability that both identify it correctly."
   },
   {
@@ -131,12 +131,12 @@
     "difficulty": "medium",
     "question": "Three boxes are labeled: 'Apples', 'Oranges', and 'Apples and Oranges'. Every box is labeled incorrectly. You can draw one fruit from one box. Which box should you draw from to label all boxes correctly?",
     "options": [
-      "The 'Apples' box",
-      "The 'Oranges' box",
       "The 'Apples and Oranges' box",
+      "The 'Oranges' box",
+      "The 'Apples' box",
       "It is mathematically impossible"
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 0,
     "explanation": "Draw from 'Apples and Oranges'. Since it is mislabeled, it must contain either *only* Apples or *only* Oranges. If you draw an apple, it is the 'Apples' box. Since all labels are wrong, the box labeled 'Oranges' cannot be oranges, it must be the mixed box. The box labeled 'Apples' is therefore 'Oranges'."
   },
   {

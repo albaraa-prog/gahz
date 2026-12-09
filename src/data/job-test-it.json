@@ -20,11 +20,11 @@
     "question": "Which of these is an output device?",
     "options": [
       "Barcode reader",
-      "Printer",
+      "Microphone",
       "Scanner",
-      "Microphone"
+      "Printer"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "A printer takes data from the computer and produces something for the user. Scanners, barcode readers and microphones all send data into the computer, so they are input devices."
   },
   {
@@ -48,9 +48,9 @@
     "question": "What is the main job of an operating system?",
     "options": [
       "To manage the hardware and give programs shared services such as memory, files and processes",
-      "To translate source code into machine code",
-      "To protect the computer from viruses only",
-      "To display web pages"
+      "To translate the source code of every program into machine code before the program is allowed to run",
+      "To protect the computer from viruses and malware, which is the only task it performs once the PC has started",
+      "To display web pages and documents to the user, using its built-in browser and file viewer"
     ],
     "correctAnswer": 0,
     "explanation": "An operating system (Windows, Linux, Android) manages the CPU, memory, storage and devices and lets programs use them safely. Compilers translate code, antivirus software detects malware, and browsers display web pages."
@@ -61,12 +61,12 @@
     "difficulty": "medium",
     "question": "A program uses binary search to look for a value in a list that was never sorted. What is the most likely result?",
     "options": [
-      "It always finds the value, only more slowly",
+      "It always finds the value in the end, only more slowly than a linear search would",
+      "It sorts the list automatically first, so the search still returns the right answer",
       "It can report that the value is missing even though it is in the list",
-      "It sorts the list automatically first",
-      "It throws a compile error"
+      "It throws a compile error, because binary search only accepts sorted list types"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "Binary search assumes the list is sorted and discards half of it at each step. On unsorted data it may discard the half that holds the value, so it can return a wrong \"not found\". It does not sort anything and the code still compiles."
   },
   {
@@ -76,9 +76,9 @@
     "question": "What does Big O notation describe?",
     "options": [
       "How an algorithm's running time or memory grows as the input gets larger",
-      "How many lines of code a program has",
-      "The exact running time of a program in seconds",
-      "How fast the computer's processor is"
+      "How many lines of code a program has, and how that number grows over time",
+      "The exact running time of a program in seconds on a standard test computer",
+      "How fast the computer's processor is, measured in operations per second"
     ],
     "correctAnswer": 0,
     "explanation": "Big O describes the growth rate of time or memory with input size n, such as O(n) or O(log n). It ignores constant factors and the hardware, so it is not a time in seconds."
@@ -89,9 +89,9 @@
     "difficulty": "easy",
     "question": "In software, what is an API?",
     "options": [
-      "A tool for drawing user interfaces",
-      "A programming language for web pages",
-      "A type of database",
+      "A visual tool for drawing user interfaces and screens without writing code",
+      "A programming language used to build web pages that run inside the browser",
+      "A type of database that stores data as tables of keys and values for programs",
       "A defined interface that lets one program request data or services from another"
     ],
     "correctAnswer": 3,
@@ -131,10 +131,10 @@
     "difficulty": "easy",
     "question": "What does a network firewall do?",
     "options": [
-      "It stores backups of the company's files",
+      "It stores daily backups of the company's files on a separate server",
       "It allows or blocks network traffic according to security rules",
-      "It speeds up the internet connection",
-      "It assigns IP addresses to devices"
+      "It speeds up the internet connection by compressing all network traffic",
+      "It assigns IP addresses to devices automatically when they join the network"
     ],
     "correctAnswer": 1,
     "explanation": "A firewall sits between networks (for example the office and the internet) and filters traffic by rules such as addresses, ports and connection state. Assigning IP addresses is the job of DHCP."
@@ -187,9 +187,9 @@
     "difficulty": "medium",
     "question": "Why should at least one backup copy be kept offline or in a different location?",
     "options": [
-      "Because offline backups restore faster",
-      "To save storage space",
-      "Because online backups are not allowed by law",
+      "Because offline backups restore much faster than any copy kept on the network",
+      "To save storage space, since offline copies are compressed more than online ones",
+      "Because keeping all backups online is not allowed by data protection law",
       "So that ransomware, fire or theft at the main site cannot destroy every copy"
     ],
     "correctAnswer": 3,
@@ -216,9 +216,9 @@
     "question": "What are the main components of an information system?",
     "options": [
       "People, processes, data, hardware and software",
-      "Only hardware and software",
-      "Only the computer network",
-      "Only the database"
+      "Only hardware and software, working together",
+      "Only the computer network and its servers",
+      "Only the database and the reports it produces"
     ],
     "correctAnswer": 0,
     "explanation": "An information system is not just technology: people use it, follow procedures (processes), and work with data on hardware and software."
@@ -229,10 +229,10 @@
     "difficulty": "easy",
     "question": "When does data become information?",
     "options": [
-      "When it is encrypted",
-      "When it is typed by a person instead of a machine",
+      "When it is encrypted so that only authorised users can read it",
+      "When it is typed by a person instead of being recorded by a machine",
       "When it is processed and organized so it has meaning for a decision",
-      "When it is saved to a hard disk"
+      "When it is saved to a hard disk or a database for later use"
     ],
     "correctAnswer": 2,
     "explanation": "Data is raw facts, for example a list of sales records. Information is data processed into something meaningful, such as \"sales fell 10% this month\"."
@@ -243,12 +243,12 @@
     "difficulty": "easy",
     "question": "What is an ERP system used for in an organization?",
     "options": [
-      "Designing the company's website",
       "Integrating core functions such as finance, HR, procurement and inventory in one system",
-      "Sending marketing emails only",
-      "Monitoring network traffic"
+      "Designing and hosting the company's public website and online store",
+      "Sending marketing emails and newsletters to the company's existing customers only",
+      "Monitoring network traffic and blocking attacks on the company's servers"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 0,
     "explanation": "Enterprise Resource Planning systems (such as SAP or Oracle E-Business Suite) share one database across departments, so finance, HR and supply chain work from the same data."
   },
   {
@@ -257,10 +257,10 @@
     "difficulty": "easy",
     "question": "What does a Management Information System (MIS) mainly help managers do?",
     "options": [
-      "Repair computer hardware",
+      "Repair and upgrade the company's computer hardware",
       "Make decisions using regular reports and summaries",
-      "Design logos and graphics",
-      "Write program code"
+      "Design logos, graphics and marketing material",
+      "Write and test the program code for new systems"
     ],
     "correctAnswer": 1,
     "explanation": "An MIS turns transaction data into reports, dashboards and summaries that managers use to plan, control and decide."
@@ -271,10 +271,10 @@
     "difficulty": "easy",
     "question": "Which of these is a service that a database management system (DBMS) provides?",
     "options": [
-      "Routing packets between networks",
-      "Compressing video files",
+      "Routing packets between networks and choosing the fastest path for each one",
+      "Compressing video files and streaming them to many users at the same time",
       "Storing, retrieving and securing data, and letting many users work on it at once",
-      "Editing images"
+      "Editing images and documents that users upload, and converting their formats"
     ],
     "correctAnswer": 2,
     "explanation": "A DBMS such as Oracle, PostgreSQL or MySQL manages data storage, queries, access control, transactions and concurrent access."
@@ -285,10 +285,10 @@
     "difficulty": "medium",
     "question": "What does a feasibility study decide before a new system is built?",
     "options": [
-      "The colors and fonts of the user interface",
-      "The test cases for each function",
+      "The colours, fonts and layout of the user interface screens",
+      "The test cases that will be written for each function",
       "Whether the project is technically, economically and operationally worth doing",
-      "Which programming language the developers prefer"
+      "Which programming language and framework the developers prefer to use for it"
     ],
     "correctAnswer": 2,
     "explanation": "A feasibility study checks if the system can be built with the available technology, if the benefits justify the cost, and if the organization can actually use it, before money is committed."
@@ -299,10 +299,10 @@
     "difficulty": "easy",
     "question": "What does a UML use case diagram show?",
     "options": [
-      "The tables and columns of the database",
+      "The tables and columns of the database and the keys that link them",
       "The actors (users or other systems) and what they can do with the system",
-      "The order of messages between objects over time",
-      "The network devices and their connections"
+      "The order of messages sent between objects over time during one operation",
+      "The network devices of the system and the physical connections between them"
     ],
     "correctAnswer": 1,
     "explanation": "A use case diagram shows actors and use cases such as \"Apply for leave\" or \"Approve request\". Message order over time is a sequence diagram, and tables belong in an ER diagram."
@@ -313,10 +313,10 @@
     "difficulty": "easy",
     "question": "What does a Software Requirements Specification (SRS) document contain?",
     "options": [
-      "The marketing plan for the product",
+      "The marketing plan for the product and its launch budget",
       "What the system must do and the quality constraints it must meet",
-      "The source code of the system",
-      "The salaries of the project team"
+      "The full source code of the system with its comments",
+      "The salaries and working hours of the project team"
     ],
     "correctAnswer": 1,
     "explanation": "An SRS lists functional requirements (features and behavior) and non-functional requirements (performance, security, availability). Developers and testers build and check the system against it."
@@ -341,9 +341,9 @@
     "difficulty": "easy",
     "question": "Which statement best describes the Waterfall model?",
     "options": [
-      "Users test every feature on the day it is written",
-      "Development and testing happen at the same time with no plan",
-      "Requirements change in every two-week sprint",
+      "Users test every feature on the same day it is written and approve it",
+      "Development and testing happen at the same time, with no fixed plan",
+      "Requirements are changed and re-prioritised in every two-week sprint",
       "Phases run in sequence, and each phase is finished before the next one starts"
     ],
     "correctAnswer": 3,
@@ -355,9 +355,9 @@
     "difficulty": "easy",
     "question": "What is a version control system such as Git mainly used for?",
     "options": [
-      "Hosting the website for visitors",
-      "Running the code faster",
-      "Finding bugs automatically",
+      "Hosting the finished website so that visitors can open it on the internet",
+      "Running the code faster by compiling only the files that have changed since the last build",
+      "Finding bugs automatically by scanning every new line of code before it is saved",
       "Tracking every change to the code, so a team can work together and go back to earlier versions"
     ],
     "correctAnswer": 3,
@@ -370,9 +370,9 @@
     "question": "What is unit testing?",
     "options": [
       "Testing the smallest pieces of code, such as single functions, in isolation",
-      "Testing the whole system with real users",
-      "Checking the spelling in the user interface",
-      "Testing how many users the server can handle"
+      "Testing the whole system end to end with real users before release",
+      "Checking the spelling and labels in every screen of the user interface",
+      "Testing how many users the server can handle at the same time"
     ],
     "correctAnswer": 0,
     "explanation": "Unit tests check one function or class at a time, usually automatically on every change. Testing with real users is acceptance testing, and testing load is performance testing."
@@ -384,11 +384,11 @@
     "question": "What kind of network connects the computers inside one office building?",
     "options": [
       "The internet backbone",
-      "A LAN (Local Area Network)",
       "A WAN (Wide Area Network)",
+      "A LAN (Local Area Network)",
       "A MAN (Metropolitan Area Network)"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "A LAN covers a small area such as an office or a home. A WAN links sites across cities or countries, and a MAN covers a city."
   },
   {

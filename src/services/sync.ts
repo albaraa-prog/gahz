@@ -29,6 +29,7 @@ import {
   replaceHistory,
   setHistoryOwner,
 } from './history';
+import { clearRecentActivity } from './recentActivity';
 import { clearLocalLessonProgress, mergeLessonProgress, parseLessonProgress, saveLessonProgress } from './lessons';
 import { currentPreferences, parseCustomConfig, parseTheme } from './preferences';
 import { computeStats } from './scoring';
@@ -211,6 +212,7 @@ export function handleSignedOut(): void {
   if (getHistoryOwner() !== null) {
     clearLocalHistory();
     clearLocalLessonProgress();
+    clearRecentActivity();
     state.lessonProgress = {};
     setHistoryOwner(null);
   }

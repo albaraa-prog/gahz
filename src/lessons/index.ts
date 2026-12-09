@@ -15,9 +15,16 @@ import { gitContributeToGahz } from './git-contribute-to-gahz';
 import { githubActionsCi } from './github-actions-ci';
 import { jsFunctionsArrays } from './js-functions-arrays';
 import { jsVariables } from './js-variables';
+import { pythonAssetChecker } from './python-asset-checker';
 import { pythonListsDicts } from './python-lists-dicts';
 import { pythonWithAiAssistant } from './python-with-ai-assistant';
+import { shaderMathBasics } from './shader-math-basics';
 import { sqlFirstQueries } from './sql-first-queries';
+import { projectBlenderExportTool } from './project-blender-export-tool';
+import { projectDissolveShader } from './project-dissolve-shader';
+import { projectFireEffect } from './project-fire-effect';
+import { projectProfileUnityScene } from './project-profile-unity-scene';
+import { vectorMathsTechArt } from './vector-maths-tech-art';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -34,4 +41,11 @@ export const LESSONS: readonly Lesson[] = [
   dockerFirstContainer,
   pythonWithAiAssistant,
   vibeCodingSafely,
+  shaderMathBasics,
+  pythonAssetChecker,
+  vectorMathsTechArt,
+  projectDissolveShader,
+  projectFireEffect,
+  projectBlenderExportTool,
+  projectProfileUnityScene,
 ];

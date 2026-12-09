@@ -214,5 +214,358 @@
     ],
     "correctAnswer": 0,
     "explanation": "Loading a scene normally destroys every object of the previous one. `DontDestroyOnLoad` moves the object to a special scene that survives loads. It is usually combined with a singleton check in `Awake()` so that returning to the first scene does not create a second manager."
+  },
+  {
+    "id": 1419,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "A camera follows the player, but it jitters a little each frame. The follow code is in `Update()`. Where should it usually go instead?",
+    "options": [
+      "`Awake()`",
+      "`OnDestroy()`",
+      "`OnGUI()`",
+      "`LateUpdate()`"
+    ],
+    "correctAnswer": 3,
+    "explanation": "`LateUpdate()` runs after every `Update()` in the frame, so the player has already moved when the camera follows it. In `Update()` the camera may run before the player and lag one frame behind. If the player moves with physics, an interpolated Rigidbody or Cinemachine is the cleaner fix."
+  },
+  {
+    "id": 1420,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "What is wrong with calling `GetComponent<Rigidbody>()` inside `Update()` on every frame?",
+    "options": [
+      "Nothing; it is free.",
+      "It only works in `Start()`.",
+      "It looks the component up every frame; cache it once in `Awake()` and reuse the field.",
+      "It creates a new Rigidbody each frame."
+    ],
+    "correctAnswer": 2,
+    "explanation": "`GetComponent` searches the GameObject's components. It is not very slow, but doing it every frame for many objects adds up. Store the result in a field in `Awake()` (or assign it with `[SerializeField]`) and use the field."
+  },
+  {
+    "id": 1421,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "Enemy bullets should hit the player but pass through other enemies. What is the cleanest way to set that up?",
+    "options": [
+      "Put bullets and enemies on their own layers and untick that pair in the Layer Collision Matrix.",
+      "Check the tag in `OnCollisionEnter` and destroy the bullet if it hits an enemy.",
+      "Make every enemy collider a trigger.",
+      "Give bullets a very small mass."
+    ],
+    "correctAnswer": 0,
+    "explanation": "The Layer Collision Matrix (Project Settings > Physics) stops the physics engine from even testing those pairs, which is cleaner and cheaper than detecting the hit and ignoring it in code."
+  },
+  {
+    "id": 1422,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "What does `groundMask` do in this call?",
+    "codeSnippet": "if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 1.1f, groundMask))\n{\n    isGrounded = true;\n}",
+    "options": [
+      "It limits the ray to colliders on the layers in the mask, so it ignores the player's own collider and other layers.",
+      "It sets the colour of the debug ray.",
+      "It makes the ray pass through the ground.",
+      "It sets how many objects the ray can hit."
+    ],
+    "correctAnswer": 0,
+    "explanation": "The last argument is a LayerMask. The ray only reports colliders on those layers, which keeps a ground check from hitting the player's own collider, triggers or pickups. 1.1 is the ray's maximum distance."
+  },
+  {
+    "id": 1423,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "A physics-driven car looks jittery when the camera follows it, even though the physics are correct. Which Rigidbody setting usually fixes the visual jitter?",
+    "options": [
+      "Set Interpolation to Interpolate.",
+      "Set Is Kinematic to true.",
+      "Raise the mass.",
+      "Turn off gravity."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Physics runs on a fixed step that does not match the frame rate, so the body's position jumps between steps. Interpolate smooths the rendered position between the last two physics steps. It only changes what you see, not the simulation."
+  },
+  {
+    "id": 1424,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "A pause menu sets `Time.timeScale = 0`. Which statement is true?",
+    "options": [
+      "Every script stops running.",
+      "Only audio stops.",
+      "`Update()` still runs, `FixedUpdate()` stops, and animations driven by `Time.deltaTime` freeze; use `Time.unscaledDeltaTime` for the menu's own animations.",
+      "The game quits."
+    ],
+    "correctAnswer": 2,
+    "explanation": "`timeScale` scales game time. With 0, `Time.deltaTime` is 0 and no fixed steps happen, but `Update()` is still called so the menu can respond to input. UI tweens and Animators that must keep moving need unscaled time."
+  },
+  {
+    "id": 1425,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "A coroutine that counts down a timer stops for good when its GameObject is disabled. Why?",
+    "options": [
+      "Coroutines have a 10 second limit.",
+      "Coroutines run on another thread that is killed.",
+      "Deactivating a GameObject stops all coroutines started on its MonoBehaviours, and they do not resume when it is enabled again.",
+      "The timer variable is reset by the garbage collector."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Coroutines belong to the MonoBehaviour that started them. Deactivating the GameObject (or destroying it) stops them. Disabling just the component does not. Restart them in `OnEnable()` if they must continue, or run them on an object that stays active."
+  },
+  {
+    "id": 1426,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "Players move faster diagonally than straight. What is the fix?",
+    "codeSnippet": "Vector3 input = new Vector3(Input.GetAxis(\"Horizontal\"), 0, Input.GetAxis(\"Vertical\"));\ntransform.position += input * speed * Time.deltaTime;",
+    "options": [
+      "Multiply the input by 2.",
+      "Remove `Time.deltaTime`.",
+      "Move the code to `FixedUpdate()`.",
+      "Use `Vector3.ClampMagnitude(input, 1f)` (or normalize it) so its length never goes above 1."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Pressing right and forward gives (1, 0, 1), whose length is about 1.41, so the player moves 41% faster. Clamping the length to 1 keeps the speed the same in every direction while still allowing slower analogue-stick movement."
+  },
+  {
+    "id": 1427,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "Why does Unity store rotations as quaternions rather than three Euler angles?",
+    "options": [
+      "Quaternions use less memory than three floats.",
+      "Quaternions avoid gimbal lock and interpolate smoothly between orientations.",
+      "Euler angles are not supported by the GPU.",
+      "Quaternions are easier for people to read."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Euler angles can lose a degree of freedom when two axes line up (gimbal lock) and blend oddly. Quaternions represent any orientation without that problem, and `Quaternion.Slerp` or `RotateTowards` turn smoothly. The Inspector still shows Euler angles because they are easier to read."
+  },
+  {
+    "id": 1428,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "Why do experienced Unity developers write `static readonly int Speed = Animator.StringToHash(\"Speed\");` and call `animator.SetFloat(Speed, v)`?",
+    "options": [
+      "Because `SetFloat` does not accept strings.",
+      "To store the value in PlayerPrefs.",
+      "To make the parameter private.",
+      "To hash the parameter name once instead of on every call, and to avoid typos spread through the code."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The Animator looks parameters up by an integer hash. Passing a string makes Unity hash it every call. Hashing once in a static field is faster in hot code and keeps the name in one place."
+  },
+  {
+    "id": 1429,
+    "category": "Unity & C# Game Development",
+    "difficulty": "hard",
+    "question": "A HUD Canvas holds hundreds of static images plus a timer text that changes every frame. The profiler shows high `Canvas.BuildBatch` cost. What helps most?",
+    "options": [
+      "Move the frequently changing timer into its own nested Canvas so only that small canvas is rebuilt.",
+      "Raise the Canvas Scaler resolution.",
+      "Convert every image to a 3D quad.",
+      "Call `Canvas.ForceUpdateCanvases()` every frame."
+    ],
+    "correctAnswer": 0,
+    "explanation": "When any element on a Canvas changes, Unity rebuilds that Canvas's batches. Splitting static and dynamic elements into separate canvases means the big static part is built once and only the small dynamic one is rebuilt."
+  },
+  {
+    "id": 1430,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "Which call loads the next level in the background so a loading screen can show progress?",
+    "options": [
+      "`SceneManager.LoadSceneAsync(\"Level2\")`",
+      "`SceneManager.LoadScene(\"Level2\")`",
+      "`Resources.Load(\"Level2\")`",
+      "`Instantiate(\"Level2\")`"
+    ],
+    "correctAnswer": 0,
+    "explanation": "`LoadSceneAsync` returns an `AsyncOperation` whose `progress` you can show, and the game keeps rendering while it loads. `LoadScene` blocks until loading finishes, so the screen freezes on big levels."
+  },
+  {
+    "id": 1431,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "Where should a game store a player's save file?",
+    "options": [
+      "In `PlayerPrefs`, because it is encrypted.",
+      "In the `Assets` folder.",
+      "In a file under `Application.persistentDataPath`; keep `PlayerPrefs` for small settings like volume.",
+      "In a static variable."
+    ],
+    "correctAnswer": 2,
+    "explanation": "`persistentDataPath` is a writable folder on every platform that survives updates. `PlayerPrefs` is meant for small preferences, is not encrypted, and on Windows lives in the registry. The `Assets` folder does not exist in a built game."
+  },
+  {
+    "id": 1432,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "What is a main advantage of Unity's Input System package over the old `Input.GetKey` API?",
+    "options": [
+      "It only supports keyboards.",
+      "It removes the need for any code.",
+      "Input actions separate what the player does (Jump) from the bindings (Space, gamepad A), which makes rebinding and multiple devices easy.",
+      "It works only in the editor."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Code listens to actions like Jump or Move, and the bindings live in an asset. The same code works with keyboard, gamepad and touch, and players can rebind keys at runtime."
+  },
+  {
+    "id": 1433,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "An enemy with a `NavMeshAgent` does not move when `SetDestination()` is called, and the console warns it is not on a NavMesh. What is missing?",
+    "options": [
+      "A Rigidbody on the enemy.",
+      "A Camera on the enemy.",
+      "A higher agent speed.",
+      "A baked NavMesh, for example from a NavMeshSurface component, covering the floor the enemy stands on."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The agent can only move on a navigation mesh that has been baked for the walkable surfaces. With the AI Navigation package you add a NavMeshSurface and bake it. Then the agent snaps onto it and pathfinding works."
+  },
+  {
+    "id": 1434,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "You need red, blue and gold versions of an enemy prefab that share everything else. What is the Unity feature for this?",
+    "options": [
+      "Prefab Variants, which inherit from the base prefab and only store their overrides.",
+      "Three unrelated prefabs copied by hand.",
+      "One prefab with three scenes.",
+      "ScriptableObject singletons."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A Prefab Variant points to a base prefab and keeps only what it changes, such as a material or health value. Fixing the base prefab updates every variant, which avoids copy-paste drift."
+  },
+  {
+    "id": 1435,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "This runs in `Update()`. Why does the Profiler show garbage collection spikes?",
+    "codeSnippet": "scoreText.text = \"Score: \" + score;",
+    "options": [
+      "Text components cannot be changed at runtime.",
+      "`score` should be a float.",
+      "It builds a new string every frame even when the score has not changed; update the text only when the score changes.",
+      "The `+` operator is not allowed in Unity."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Concatenation creates a new string object each call, which becomes garbage. At 60 frames per second that is constant allocation and eventually a GC pause. Setting the text only when the value changes (for example from an event) removes almost all of it."
+  },
+  {
+    "id": 1436,
+    "category": "Unity & C# Game Development",
+    "difficulty": "hard",
+    "question": "An area attack checks for enemies with `Physics.OverlapSphere` several times per frame. Which version avoids a new array allocation each call?",
+    "options": [
+      "`Physics.OverlapSphereNonAlloc` with a reused `Collider[]` buffer.",
+      "`FindObjectsOfType<Enemy>()`.",
+      "`GameObject.FindGameObjectsWithTag(\"Enemy\")`.",
+      "Wrapping the call in a coroutine."
+    ],
+    "correctAnswer": 0,
+    "explanation": "`OverlapSphere` returns a new array every call. The NonAlloc version fills a buffer you created once and returns how many results it wrote. The Find methods are even slower because they search the whole scene."
+  },
+  {
+    "id": 1437,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "A large project takes a long time to recompile after every small script change. Which Unity feature helps?",
+    "options": [
+      "Assembly Definition files, which split scripts into separate assemblies so only the changed ones and their dependents recompile.",
+      "Moving scripts into the Resources folder.",
+      "Turning off the Profiler.",
+      "Using fewer namespaces."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Without assembly definitions, all runtime scripts end up in one assembly that recompiles as a whole. Splitting code into assemblies with clear dependencies cuts iteration time and also forces cleaner architecture."
+  },
+  {
+    "id": 1438,
+    "category": "Unity & C# Game Development",
+    "difficulty": "hard",
+    "question": "What do the C# Job System and the Burst compiler give you together?",
+    "options": [
+      "A visual scripting editor.",
+      "GPU shaders written in C#.",
+      "Automatic networking.",
+      "Safe multithreaded code across CPU cores, compiled by Burst into highly optimized native code for data-heavy work."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Jobs run work on worker threads with safety checks that catch race conditions. Burst compiles jobs written in a restricted subset of C# (structs, native containers, no managed objects) to fast, SIMD-friendly native code. Together they suit crowds, procedural meshes and other data-heavy loops."
+  },
+  {
+    "id": 1439,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "A designer wants to choose in the Inspector what happens when a door opens (play a sound, start a cutscene) without new code each time. What fits?",
+    "options": [
+      "A public `UnityEvent onOpened` field that the designer wires up in the Inspector.",
+      "A `static` method on the door.",
+      "A coroutine.",
+      "A Prefab Variant."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A `UnityEvent` shows up in the Inspector as a list of callbacks. Designers drag in objects and pick methods, and the door calls `onOpened.Invoke()`. For code-to-code events, plain C# events are faster."
+  },
+  {
+    "id": 1440,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "What is Cinemachine used for?",
+    "options": [
+      "Recording gameplay videos.",
+      "Building smart cameras (follow, look-at, blends, shake) from components instead of writing camera code by hand.",
+      "Compressing textures.",
+      "Making cinematic audio."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Cinemachine virtual cameras describe what to frame and how to move. The brain on the real camera blends between them. It covers follow cameras, orbit cameras, cutscenes and camera shake with little or no code."
+  },
+  {
+    "id": 1441,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "An object is enabled, disabled and enabled again. How many times do `Start()` and `OnEnable()` run?",
+    "options": [
+      "`Start()` twice, `OnEnable()` once.",
+      "Both twice.",
+      "Both once.",
+      "`Start()` once, `OnEnable()` twice."
+    ],
+    "correctAnswer": 3,
+    "explanation": "`Start()` runs only once in a component's life, before its first `Update()`. `OnEnable()` runs every time the component becomes enabled, which makes it the right place to subscribe to events (with the matching unsubscribe in `OnDisable()`)."
+  },
+  {
+    "id": 1442,
+    "category": "Unity & C# Game Development",
+    "difficulty": "medium",
+    "question": "How should a moving platform with a kinematic Rigidbody be moved so the player standing on it is carried correctly?",
+    "options": [
+      "Call `rb.MovePosition()` in `FixedUpdate()`.",
+      "Set `transform.position` in `Update()`.",
+      "Add force to it.",
+      "Change its scale."
+    ],
+    "correctAnswer": 0,
+    "explanation": "`MovePosition` moves a kinematic body through the physics engine, so it has a velocity that pushes and carries other bodies, and interpolation works. Setting the transform teleports it, which other bodies cannot react to properly."
+  },
+  {
+    "id": 1443,
+    "category": "Unity & C# Game Development",
+    "difficulty": "easy",
+    "question": "A release build feels slower than expected and the log file is huge. What is a common cause?",
+    "options": [
+      "Too many comments in the code.",
+      "Using `[SerializeField]`.",
+      "`Debug.Log` calls left in hot code; they still format strings and write to the log in builds.",
+      "Having more than one scene."
+    ],
+    "correctAnswer": 2,
+    "explanation": "`Debug.Log` is not removed from builds. Inside `Update()` or loops it allocates strings and writes files, which is slow on phones. Remove them, guard them, or route them through a wrapper marked `[Conditional(\"UNITY_EDITOR\")]`."
   }
 ]

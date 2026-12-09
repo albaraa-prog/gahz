@@ -160,6 +160,8 @@ const ARABIC_CATEGORIES: Readonly<Record<string, string>> = {
   'REST & SOAP': 'REST وSOAP',
   'SQL & Databases': 'SQL وقواعد البيانات',
   'Unity & C# Game Development': 'تطوير الألعاب بـUnity و C#',
+  'Technical Art: Shaders & Rendering': 'الفن التقني: الـshaders والتصيير',
+  'Technical Art: VFX, Tools & Optimization': 'الفن التقني: المؤثرات والأدوات والتحسين',
 };
 
 export function categoryLabel(category: string): string {

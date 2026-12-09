@@ -109,6 +109,10 @@ const en = {
   'preset.game_dev.desc':
     'The Unity game loop, physics and collisions, coroutines, prefabs, ScriptableObjects and object pooling, plus the C# behind them.',
   'preset.game_dev.chip': 'Game development',
+  'preset.tech_art.title': 'Unity & Technical Art',
+  'preset.tech_art.desc':
+    'Unity plus the technical artist toolkit: shaders and Shader Graph, URP rendering and lighting, PBR textures and normal maps, VFX Graph and particles, Python and editor tools, rigging and animation, and keeping art inside performance budgets.',
+  'preset.tech_art.chip': 'New track',
   'preset.spring_boot.title': 'Java & Spring Boot',
   'preset.spring_boot.desc':
     'Dependency injection, REST controllers, transactions, Spring Data JPA, validation, profiles and Actuator, with core Java questions.',
@@ -249,8 +253,9 @@ const en = {
   'path.ai_coding.title': 'Coding with AI',
   'path.ai_coding.desc':
     'Learn Python with an AI assistant in your IDE, write better prompts, then build with Claude Code and vibe coding tools while keeping the code reviewed, tested and safe.',
-  'path.game.title': 'Game developer',
-  'path.game.desc': 'Programming basics and C#, then building games with Unity and the algorithms games rely on.',
+  'path.game.title': 'Unity game developer & technical artist',
+  'path.game.desc':
+    'Programming basics and C#, building games with Unity, then the technical artist side: shaders, rendering, VFX, pipeline tools and performance.',
   'path.networks.title': 'Networks',
   'path.networks.desc': 'Addressing and subnetting, the devices that move traffic, then the protocols and APIs that run on top.',
   'path.devops.title': 'Git, DevOps and cloud',
@@ -295,6 +300,10 @@ const en = {
   'step.csharp.desc': 'Structs and classes, LINQ, async code and memory management.',
   'step.unity.title': 'Unity game development',
   'step.unity.desc': 'The game loop, physics, coroutines, prefabs and performance.',
+  'step.tech_art_shaders.title': 'Technical art: shaders and rendering',
+  'step.tech_art_shaders.desc': 'Shader stages, Shader Graph, PBR materials, URP lighting and post-processing, transparency and shader variants.',
+  'step.tech_art_pipeline.title': 'Technical art: VFX, tools and optimization',
+  'step.tech_art_pipeline.desc': 'Particles and VFX Graph, Python and editor tools, rigging and animation, the Blender to Unity pipeline and profiling.',
   'step.backend_frameworks.title': 'A backend framework',
   'step.backend_frameworks.desc': 'Spring Boot, ASP.NET Core and Laravel: dependency injection, data access and request handling.',
   'step.networking_fundamentals.title': 'Networking fundamentals',
@@ -609,6 +618,10 @@ const ar: Record<TranslationKey, string> = {
   'preset.game_dev.desc':
     'حلقة اللعبة في Unity، الفيزياء والتصادمات، الـcoroutines، الـprefabs، ScriptableObject وتجميع الكائنات، مع أساسيات C# التي تقوم عليها.',
   'preset.game_dev.chip': 'تطوير الألعاب',
+  'preset.tech_art.title': 'Unity والفن التقني',
+  'preset.tech_art.desc':
+    'Unity مع أدوات الفنان التقني: الـshaders و Shader Graph، والتصيير والإضاءة في URP، و textures الـPBR والـnormal maps، و VFX Graph والجسيمات، وأدوات Python والمحرّر، والـrigging والحركة، وإبقاء الفن ضمن ميزانيات الأداء.',
+  'preset.tech_art.chip': 'مسار جديد',
   'preset.spring_boot.title': 'Java و Spring Boot',
   'preset.spring_boot.desc':
     'حقن الاعتماديات، الـREST controllers، المعاملات، Spring Data JPA، التحقق من المدخلات، الـprofiles و Actuator، مع أسئلة Java الأساسية.',
@@ -747,8 +760,9 @@ const ar: Record<TranslationKey, string> = {
   'path.ai_coding.title': 'البرمجة مع الذكاء الاصطناعي',
   'path.ai_coding.desc':
     'تعلّم Python مع مساعد ذكاء اصطناعي في بيئة التطوير، واكتب prompts أفضل، ثم ابنِ بـ Claude Code وأدوات الـ vibe coding مع إبقاء الشيفرة مُراجَعة ومُختبَرة وآمنة.',
-  'path.game.title': 'مطوّر ألعاب',
-  'path.game.desc': 'أساسيات البرمجة و C#، ثم بناء الألعاب بـUnity والخوارزميات التي تعتمد عليها الألعاب.',
+  'path.game.title': 'مطوّر ألعاب Unity وفنان تقني',
+  'path.game.desc':
+    'أساسيات البرمجة و C#، وبناء الألعاب بـUnity، ثم جانب الفنان التقني: الـshaders والتصيير والمؤثرات البصرية وأدوات خط الإنتاج والأداء.',
   'path.networks.title': 'الشبكات',
   'path.networks.desc': 'العنونة وتقسيم الشبكات، والأجهزة التي تنقل البيانات، ثم البروتوكولات وواجهات API التي تعمل فوقها.',
   'path.devops.title': 'Git و DevOps والسحابة',
@@ -793,6 +807,10 @@ const ar: Record<TranslationKey, string> = {
   'step.csharp.desc': 'الـstruct والـclass، و LINQ، والكود غير المتزامن وإدارة الذاكرة.',
   'step.unity.title': 'تطوير الألعاب بـUnity',
   'step.unity.desc': 'حلقة اللعبة والفيزياء والـcoroutines والـprefabs والأداء.',
+  'step.tech_art_shaders.title': 'الفن التقني: الـshaders والتصيير',
+  'step.tech_art_shaders.desc': 'مراحل الـshader، و Shader Graph، ومواد PBR، والإضاءة والمعالجة اللاحقة في URP، والشفافية ونسخ الـshader.',
+  'step.tech_art_pipeline.title': 'الفن التقني: المؤثرات والأدوات والتحسين',
+  'step.tech_art_pipeline.desc': 'الجسيمات و VFX Graph، وأدوات Python والمحرّر، والـrigging والحركة، وخط الإنتاج من Blender إلى Unity، وقياس الأداء.',
   'step.backend_frameworks.title': 'إطار عمل للواجهة الخلفية',
   'step.backend_frameworks.desc': 'Spring Boot و ASP.NET Core و Laravel: حقن الاعتماديات والوصول إلى البيانات ومعالجة الطلبات.',
   'step.networking_fundamentals.title': 'أساسيات الشبكات',

@@ -25,6 +25,11 @@ import { projectDissolveShader } from './project-dissolve-shader';
 import { projectFireEffect } from './project-fire-effect';
 import { projectProfileUnityScene } from './project-profile-unity-scene';
 import { vectorMathsTechArt } from './vector-maths-tech-art';
+import { aiFirstModel } from './ai-first-model';
+import { enterpriseTransactions } from './enterprise-transactions';
+import { incidentResponseResilience } from './incident-response-resilience';
+import { llmTokensContext } from './llm-tokens-context';
+import { stakeholderCommunication } from './stakeholder-communication';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -48,4 +53,9 @@ export const LESSONS: readonly Lesson[] = [
   projectFireEffect,
   projectBlenderExportTool,
   projectProfileUnityScene,
+  aiFirstModel,
+  llmTokensContext,
+  enterpriseTransactions,
+  incidentResponseResilience,
+  stakeholderCommunication,
 ];

@@ -49,6 +49,11 @@ import { flutterFirstWidgets } from './flutter-first-widgets';
 import { flutterPerformanceStorage } from './flutter-performance-storage';
 import { netlifyDeploysRedirects } from './netlify-deploys-redirects';
 import { supabaseRls } from './supabase-rls';
+import { aiFirstModel } from './ai-first-model';
+import { enterpriseTransactions } from './enterprise-transactions';
+import { incidentResponseResilience } from './incident-response-resilience';
+import { llmTokensContext } from './llm-tokens-context';
+import { stakeholderCommunication } from './stakeholder-communication';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -96,4 +101,9 @@ export const LESSONS: readonly Lesson[] = [
   firebaseRulesAuth,
   supabaseRls,
   netlifyDeploysRedirects,
+  aiFirstModel,
+  llmTokensContext,
+  enterpriseTransactions,
+  incidentResponseResilience,
+  stakeholderCommunication,
 ];

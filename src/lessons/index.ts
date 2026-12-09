@@ -25,6 +25,15 @@ import { projectDissolveShader } from './project-dissolve-shader';
 import { projectFireEffect } from './project-fire-effect';
 import { projectProfileUnityScene } from './project-profile-unity-scene';
 import { vectorMathsTechArt } from './vector-maths-tech-art';
+import { csharpLinqAsync } from './csharp-linq-async';
+import { dartStreamsPatterns } from './dart-streams-patterns';
+import { fintechPaymentsSecurity } from './fintech-payments-security';
+import { firebaseRulesAuth } from './firebase-rules-auth';
+import { flutterCleanArchitecture } from './flutter-clean-architecture';
+import { flutterFirstWidgets } from './flutter-first-widgets';
+import { flutterPerformanceStorage } from './flutter-performance-storage';
+import { netlifyDeploysRedirects } from './netlify-deploys-redirects';
+import { supabaseRls } from './supabase-rls';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -48,4 +57,13 @@ export const LESSONS: readonly Lesson[] = [
   projectFireEffect,
   projectBlenderExportTool,
   projectProfileUnityScene,
+  flutterFirstWidgets,
+  dartStreamsPatterns,
+  flutterCleanArchitecture,
+  flutterPerformanceStorage,
+  fintechPaymentsSecurity,
+  csharpLinqAsync,
+  firebaseRulesAuth,
+  supabaseRls,
+  netlifyDeploysRedirects,
 ];

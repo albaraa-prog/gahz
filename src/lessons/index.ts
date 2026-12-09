@@ -25,6 +25,13 @@ import { projectDissolveShader } from './project-dissolve-shader';
 import { projectFireEffect } from './project-fire-effect';
 import { projectProfileUnityScene } from './project-profile-unity-scene';
 import { vectorMathsTechArt } from './vector-maths-tech-art';
+import { aptitudeWordProblems } from './aptitude-word-problems';
+import { behavioralStarAnswers } from './behavioral-star-answers';
+import { itFundamentalsJobTest } from './it-fundamentals-job-test';
+import { logicSequencesPuzzles } from './logic-sequences-puzzles';
+import { oopStrategyPattern } from './oop-strategy-pattern';
+import { systemDesignFirstSteps } from './system-design-first-steps';
+import { testingTddReview } from './testing-tdd-review';
 import type { Lesson } from './types';
 import { vibeCodingSafely } from './vibe-coding-safely';
 
@@ -48,4 +55,11 @@ export const LESSONS: readonly Lesson[] = [
   projectFireEffect,
   projectBlenderExportTool,
   projectProfileUnityScene,
+  logicSequencesPuzzles,
+  aptitudeWordProblems,
+  itFundamentalsJobTest,
+  oopStrategyPattern,
+  systemDesignFirstSteps,
+  testingTddReview,
+  behavioralStarAnswers,
 ];

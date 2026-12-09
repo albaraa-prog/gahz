@@ -5,12 +5,12 @@
     "difficulty": "easy",
     "question": "What does a `LEFT JOIN` return that an `INNER JOIN` does not?",
     "options": [
-      "Rows from the right table that have no match in the left table",
-      "Rows from the left table that have no match in the right table, with NULLs in the right table's columns",
-      "Every possible combination of rows from both tables",
-      "Only the rows where the join columns are NULL in both tables"
+      "Rows from the right table that have no match in the left table, with NULLs in the left table's columns",
+      "Only the rows where the join columns are NULL in both tables, which an inner join always skips",
+      "Every possible combination of rows from both tables, whether or not the join condition is true",
+      "Rows from the left table that have no match in the right table, with NULLs in the right table's columns"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "An `INNER JOIN` keeps only the rows that match in both tables. A `LEFT JOIN` keeps every row of the left table as well, filling the right table's columns with NULL where there is no match."
   },
   {
@@ -49,11 +49,11 @@
     "question": "A table has 10 rows and the `phone` column is NULL in 3 of them. What do `COUNT(*)` and `COUNT(phone)` return?",
     "options": [
       "10 and 10",
-      "10 and 7",
+      "10 and 3",
       "7 and 7",
-      "10 and 3"
+      "10 and 7"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`COUNT(*)` counts rows. `COUNT(column)` counts only the rows where that column is not NULL, so the three missing phone numbers are left out."
   },
   {
@@ -63,9 +63,9 @@
     "question": "What is the difference between `UNION` and `UNION ALL`?",
     "options": [
       "`UNION` removes duplicate rows; `UNION ALL` keeps them and is usually faster",
-      "`UNION ALL` removes duplicate rows; `UNION` keeps them",
-      "`UNION` joins tables side by side; `UNION ALL` stacks them",
-      "`UNION ALL` works only when both tables have the same name"
+      "`UNION ALL` removes duplicate rows; `UNION` keeps them and is usually faster",
+      "`UNION` joins the two tables side by side; `UNION ALL` stacks their rows",
+      "`UNION ALL` works only when both tables have the same name and the same owner"
     ],
     "correctAnswer": 0,
     "explanation": "Both stack the results of two queries with the same number of columns. `UNION` then removes duplicates, which needs a sort or hash step; `UNION ALL` skips that step and returns every row."
@@ -106,11 +106,11 @@
     "question": "Which statement removes every row from a table but keeps the table itself, and does not accept a `WHERE` clause?",
     "options": [
       "`DELETE`",
-      "`TRUNCATE`",
+      "`ALTER`",
       "`DROP`",
-      "`ALTER`"
+      "`TRUNCATE`"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "`TRUNCATE` empties the whole table quickly and keeps its structure. `DELETE` removes rows one by one and can be filtered with `WHERE`. `DROP` removes the table itself along with its data."
   },
   {
@@ -135,9 +135,9 @@
     "question": "How does a `PRIMARY KEY` constraint differ from a `UNIQUE` constraint?",
     "options": [
       "A table can have only one primary key and its columns cannot be NULL; it can have several unique constraints",
-      "A unique constraint cannot be used on text columns",
-      "A primary key allows duplicate values but a unique constraint does not",
-      "There is no difference; they are two names for the same thing"
+      "A unique constraint cannot be used on text columns, so a primary key is needed for codes and names",
+      "A primary key allows duplicate values as long as they are not NULL, but a unique constraint does not",
+      "There is no difference; they are two names for the same constraint, kept for compatibility"
     ],
     "correctAnswer": 0,
     "explanation": "Both forbid duplicate values. The primary key is the table's single main identifier and is always NOT NULL. A table can have many `UNIQUE` constraints, and they generally allow NULL."
@@ -149,11 +149,11 @@
     "question": "Which query lists the customers who have never placed an order?",
     "options": [
       "`SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL`",
-      "`SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL`",
+      "`SELECT c.* FROM customers c CROSS JOIN orders o WHERE o.customer_id = c.id`",
       "`SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NOT NULL`",
-      "`SELECT c.* FROM customers c CROSS JOIN orders o WHERE o.customer_id = c.id`"
+      "`SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL`"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "The `LEFT JOIN` keeps every customer and fills the order columns with NULL when there is no matching order. Filtering on `o.id IS NULL` keeps exactly those customers. An `INNER JOIN` would have dropped them already."
   },
   {
@@ -190,10 +190,10 @@
     "difficulty": "medium",
     "question": "A table is already in second normal form. What must be removed to bring it to third normal form (3NF)?",
     "options": [
-      "Repeating groups of columns",
+      "Repeating groups of columns, such as phone1, phone2 and phone3",
       "Transitive dependencies, where a non-key column depends on another non-key column",
-      "All foreign keys",
-      "Every column that allows NULL"
+      "All foreign keys, so that each table can be read on its own",
+      "Every column that allows NULL, since NULLs break the functional dependencies"
     ],
     "correctAnswer": 1,
     "explanation": "In 3NF every non-key column depends on the key and nothing else. If `orders` stores both `customer_id` and `customer_city`, the city depends on the customer rather than on the order, so it belongs in the `customers` table."
@@ -219,9 +219,9 @@
     "question": "An `employees` table has `id`, `name` and `manager_id`, where `manager_id` points to another row of the same table. How do you list each employee next to their manager's name?",
     "options": [
       "With a self join: join `employees` to itself under two aliases",
-      "With `UNION ALL` of the table and itself",
-      "With `GROUP BY manager_id`",
-      "It is not possible without a second table"
+      "With `UNION ALL` of the table and itself, sorted by `manager_id`",
+      "With `GROUP BY manager_id` and `MAX(name)` for the manager",
+      "It is not possible without a second table for managers"
     ],
     "correctAnswer": 0,
     "explanation": "A self join treats one table as two: `FROM employees e LEFT JOIN employees m ON m.id = e.manager_id`. The aliases tell the two roles apart, and the `LEFT JOIN` keeps employees who have no manager."
@@ -232,10 +232,10 @@
     "difficulty": "medium",
     "question": "What makes a subquery a correlated subquery?",
     "options": [
-      "It returns more than one column",
+      "It returns more than one column, so it must be compared with a row constructor",
       "It refers to a column of the outer query, so it is logically evaluated once per outer row",
-      "It is written in the `FROM` clause",
-      "It uses an aggregate function"
+      "It is written in the `FROM` clause and given an alias, like a derived table",
+      "It uses an aggregate function such as `MAX`, so it must run before the outer query"
     ],
     "correctAnswer": 1,
     "explanation": "A correlated subquery depends on the current row of the outer query, for example `WHERE salary > (SELECT AVG(salary) FROM employees e2 WHERE e2.dept_id = e1.dept_id)`. An ordinary subquery can be run once on its own."
@@ -246,12 +246,12 @@
     "difficulty": "easy",
     "question": "What does `COALESCE(nickname, first_name, 'Guest')` return?",
     "options": [
-      "The first argument that is not NULL",
+      "NULL if any argument is NULL",
       "The longest of the three values",
       "All three values joined together",
-      "NULL if any argument is NULL"
+      "The first argument that is not NULL"
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 3,
     "explanation": "`COALESCE` checks its arguments from left to right and returns the first one that is not NULL. Here that is the nickname if there is one, otherwise the first name, otherwise the text 'Guest'."
   },
   {
@@ -261,10 +261,10 @@
     "question": "What does the `running` column contain in this query?",
     "codeSnippet": "SELECT customer_id, order_date, amount,\n       SUM(amount) OVER (\n         PARTITION BY customer_id\n         ORDER BY order_date\n       ) AS running\nFROM orders;",
     "options": [
-      "The total of all orders in the table, repeated on every row",
-      "Each customer's grand total, repeated on every row of that customer",
+      "The total of all orders in the whole table, repeated on every row of the result",
+      "Each customer's grand total of all orders, repeated on every row of that customer",
       "A running total of each customer's orders up to and including the current order date",
-      "The amount of the previous order of the same customer"
+      "The amount of the previous order of the same customer, or NULL for the first one"
     ],
     "correctAnswer": 2,
     "explanation": "`PARTITION BY` restarts the calculation for each customer. Adding `ORDER BY` inside `OVER` changes the default frame to run from the first row of the partition to the current row, which turns `SUM` into a running total."
@@ -275,12 +275,12 @@
     "difficulty": "medium",
     "question": "`created_at` is indexed, yet the filter `WHERE YEAR(created_at) = 2024` is slow on a large table. Why?",
     "options": [
-      "Indexes cannot be used on date columns",
+      "Indexes cannot be used on date columns, only on numeric and text columns",
+      "`YEAR()` locks the whole table while it converts every date in it",
       "Wrapping the column in a function stops the database from seeking in the index, so it checks every row",
-      "`YEAR()` locks the whole table",
-      "The `=` operator never uses an index"
+      "The `=` operator never uses an index on any column type; only `BETWEEN` and `LIKE` can use one"
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 2,
     "explanation": "The index is sorted by `created_at`, not by `YEAR(created_at)`, so the database has to compute the function for every row. Write a range on the bare column instead: `created_at >= '2024-01-01' AND created_at < '2025-01-01'`."
   }
 ]

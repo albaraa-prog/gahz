@@ -5,10 +5,10 @@
     "difficulty": "easy",
     "question": "Which three annotations does `@SpringBootApplication` combine?",
     "options": [
-      "`@Controller`, `@Service` and `@Repository`",
-      "`@Bean`, `@Autowired` and `@Qualifier`",
+      "`@Controller`, `@Service` and `@Repository`, one for each application layer",
+      "`@Bean`, `@Autowired` and `@Qualifier`, to create and wire all beans",
       "`@SpringBootConfiguration`, `@EnableAutoConfiguration` and `@ComponentScan`",
-      "`@Entity`, `@Table` and `@Id`"
+      "`@Entity`, `@Table` and `@Id`, to map the main class to a database table"
     ],
     "correctAnswer": 2,
     "explanation": "`@SpringBootApplication` marks the class as a configuration class, turns on auto-configuration based on the libraries on the classpath, and scans the class's package and its sub-packages for components. That is why the main class normally sits in the root package."
@@ -21,9 +21,9 @@
     "codeSnippet": "@Service\npublic class OrderService {\n    private final PaymentClient payments;\n\n    public OrderService(PaymentClient payments) {\n        this.payments = payments;\n    }\n}",
     "options": [
       "Constructor injection, as shown, because dependencies can be `final` and the class is easy to test.",
-      "Field injection with `@Autowired`, because it needs less code.",
-      "Creating the dependency with `new` inside the class.",
-      "Looking the bean up from a static `ApplicationContext` holder."
+      "Field injection with `@Autowired`, because it needs less code and Spring can set `final` fields.",
+      "Creating the dependency with `new` inside the class, so the service controls its own lifecycle.",
+      "Looking the bean up from a static `ApplicationContext` holder whenever the method needs it."
     ],
     "correctAnswer": 0,
     "explanation": "With constructor injection the object cannot exist without its dependencies, the fields can be `final`, and a test can pass a mock straight to the constructor. A class with a single constructor does not even need `@Autowired`."
@@ -34,9 +34,9 @@
     "difficulty": "easy",
     "question": "What is the difference between `@Controller` and `@RestController` in Spring?",
     "options": [
-      "`@RestController` can only handle GET requests.",
-      "`@Controller` is for Spring Boot and `@RestController` is for Spring MVC.",
-      "`@RestController` creates a new instance for every request.",
+      "`@RestController` can only handle GET requests, so forms that POST data need a plain `@Controller` instead.",
+      "`@Controller` is used in Spring Boot applications, while `@RestController` is the older name that was used in plain Spring MVC projects.",
+      "`@RestController` creates a new controller instance for every incoming request, while `@Controller` is a shared singleton.",
       "`@RestController` adds `@ResponseBody`, so return values are written to the response body (usually as JSON) instead of being treated as view names."
     ],
     "correctAnswer": 3,
@@ -48,10 +48,10 @@
     "difficulty": "medium",
     "question": "What is the default scope of a Spring bean, and what does it imply?",
     "options": [
-      "`prototype`: a new instance is created every time the bean is injected.",
+      "`prototype`: a new instance is created every time the bean is injected, so fields are never shared.",
       "`singleton`: one shared instance per application context, so it should not keep per-request state in fields.",
-      "`request`: one instance per HTTP request.",
-      "`session`: one instance per logged-in user."
+      "`request`: one instance per HTTP request, so fields can safely hold the current user's data.",
+      "`session`: one instance per logged-in user, created at login and destroyed when they log out."
     ],
     "correctAnswer": 1,
     "explanation": "Beans are singletons unless declared otherwise. The same service or controller object handles all requests on many threads at once, so mutable fields holding data of one request are a concurrency bug."
@@ -63,10 +63,10 @@
     "question": "In this Spring service, `importAll()` is called from a controller. Why does `saveOne()` not run in its own new transaction?",
     "codeSnippet": "@Service\npublic class ImportService {\n    public void importAll(List<Row> rows) {\n        for (Row row : rows) saveOne(row);\n    }\n\n    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void saveOne(Row row) { /* ... */ }\n}",
     "options": [
-      "`REQUIRES_NEW` is only allowed on private methods.",
-      "`@Transactional` works only on repository interfaces.",
+      "`REQUIRES_NEW` is only allowed on private methods, so the public `saveOne()` ignores it.",
+      "`@Transactional` works only on repository interfaces, never on methods in a `@Service`.",
       "The call is made on `this`, so it bypasses the Spring proxy that applies `@Transactional`.",
-      "Transactions cannot be started inside a loop."
+      "Transactions cannot be started inside a loop, so Spring merges them into one transaction."
     ],
     "correctAnswer": 2,
     "explanation": "Spring applies `@Transactional` through a proxy that wraps the bean. Only calls that come in through the proxy are intercepted. A call from one method to another in the same object goes straight to `this`, so the annotation on `saveOne()` is ignored. The usual fix is to move `saveOne()` to another bean."
@@ -78,9 +78,9 @@
     "question": "By default, for which exceptions does a Spring `@Transactional` method roll back the transaction?",
     "options": [
       "Unchecked exceptions (`RuntimeException` and `Error`), but not checked exceptions.",
-      "Every exception, checked or unchecked.",
-      "Only `SQLException`.",
-      "None; rollback must always be called manually."
+      "Every exception, checked or unchecked, as soon as it leaves the annotated method.",
+      "Only `SQLException` and its subclasses thrown by the JDBC driver.",
+      "None; rollback must always be called manually with `setRollbackOnly()`."
     ],
     "correctAnswer": 0,
     "explanation": "The default rule rolls back on `RuntimeException` and `Error` and commits when a checked exception is thrown. To roll back on a checked exception as well, declare it: `@Transactional(rollbackFor = Exception.class)`."
@@ -91,9 +91,9 @@
     "difficulty": "medium",
     "question": "A Spring Boot project has `application.properties` and `application-prod.properties`. The app starts with `spring.profiles.active=prod`. Which values are used?",
     "options": [
-      "Only `application-prod.properties`; the base file is ignored.",
-      "Only `application.properties`; profile files are for tests.",
-      "The app fails to start because two files define properties.",
+      "Only `application-prod.properties`; the base file is ignored whenever a profile is active.",
+      "Only `application.properties`; profile-specific files are read only when tests are running.",
+      "The app fails to start, because two files define the same keys and Spring cannot choose between them at startup.",
       "Both are loaded, and values in `application-prod.properties` override the same keys in `application.properties`."
     ],
     "correctAnswer": 3,
@@ -106,10 +106,10 @@
     "question": "What does Spring Data JPA do with this repository method that has no implementation?",
     "codeSnippet": "public interface UserRepository extends JpaRepository<User, Long> {\n    List<User> findByEmailAndActiveTrue(String email);\n}",
     "options": [
-      "It fails to compile because interface methods need a body.",
+      "It fails to compile, because methods in an interface that Spring uses must have a default body.",
       "It derives the query from the method name: users whose `email` matches and whose `active` is true.",
-      "It returns every user and filters the list in memory.",
-      "It calls a stored procedure named `findByEmailAndActiveTrue`."
+      "It loads every user from the table and then filters the list in memory using the method name.",
+      "It calls a stored procedure named `findByEmailAndActiveTrue`, which must exist in the database."
     ],
     "correctAnswer": 1,
     "explanation": "Spring Data parses the method name into a query (`findBy` + property + keyword) and generates the implementation at startup. If a property in the name does not exist on the entity, the application fails to start, which catches typos early. Complex queries use `@Query` instead."
@@ -120,10 +120,10 @@
     "difficulty": "hard",
     "question": "An endpoint loads 100 `Order` entities and then reads `order.getCustomer().getName()` for each one. The log shows 101 SQL queries. What is this problem and a standard fix?",
     "options": [
-      "A deadlock; fix it by adding `synchronized` to the method.",
-      "A connection leak; fix it by increasing the connection pool size.",
+      "A deadlock between the queries; fix it by adding `synchronized` to the controller method.",
+      "A connection leak; fix it by increasing the size of the database connection pool in the config.",
       "The N+1 select problem; load the association in the same query with `JOIN FETCH` or `@EntityGraph`.",
-      "A missing index; fix it by adding `@Index` on the `id` column."
+      "A missing index; fix it by adding `@Index` on the `id` column of both the order and customer tables."
     ],
     "correctAnswer": 2,
     "explanation": "One query loads the orders, then each lazy `customer` triggers its own query: 1 + N. A fetch join (`select o from Order o join fetch o.customer`) or an `@EntityGraph` loads both in one round trip. Switching the mapping to `EAGER` everywhere is not a real fix, because it loads the data even when it is not needed."
@@ -135,12 +135,12 @@
     "question": "For the request `GET /products/42?currency=OMR`, how does this Spring method receive `42` and `OMR`?",
     "codeSnippet": "@GetMapping(\"/products/{id}\")\npublic Product get(@PathVariable Long id, @RequestParam String currency) { /* ... */ }",
     "options": [
-      "`@PathVariable` reads `42` from the URL path and `@RequestParam` reads `OMR` from the query string.",
       "`@PathVariable` reads `OMR` from the query string and `@RequestParam` reads `42` from the path.",
+      "`@PathVariable` reads `42` from the URL path and `@RequestParam` reads `OMR` from the query string.",
       "Both values are read from the request body.",
       "Both values are read from HTTP headers."
     ],
-    "correctAnswer": 0,
+    "correctAnswer": 1,
     "explanation": "`@PathVariable` binds a `{placeholder}` segment of the path, which identifies the resource. `@RequestParam` binds a query string parameter (after the `?`), which is normally used for options such as filters, sorting and paging."
   },
   {
@@ -149,9 +149,9 @@
     "difficulty": "medium",
     "question": "What do you get by adding the single dependency `spring-boot-starter-web` to a project?",
     "options": [
-      "Only the Spring annotations; a web server must be installed separately.",
-      "A React front end generated from your controllers.",
-      "A database and an ORM configured for production.",
+      "Only the Spring annotations for controllers; a web server such as Tomcat must be installed separately.",
+      "A React front end generated from your controllers, with one page for each endpoint you define.",
+      "An embedded database and an ORM, configured with production connection pools and migrations.",
       "Spring MVC, JSON support through Jackson and an embedded Tomcat server, with compatible versions chosen for you."
     ],
     "correctAnswer": 3,
@@ -163,10 +163,10 @@
     "difficulty": "medium",
     "question": "How do you return the same JSON error format from every controller in a Spring Boot API when a `NotFoundException` is thrown?",
     "options": [
-      "Wrap the body of every controller method in `try/catch`.",
+      "Wrap the body of every controller method in `try/catch` and build the error JSON by hand in each `catch` block.",
       "Write one class annotated with `@RestControllerAdvice` that has an `@ExceptionHandler(NotFoundException.class)` method.",
-      "Set `server.error.format=json` in `application.properties`.",
-      "Throw the exception from a `static` block."
+      "Set `server.error.format=json` in `application.properties`, and Spring formats every exception the same way.",
+      "Throw the exception from a `static` block in the main class, so it is handled once when the app starts."
     ],
     "correctAnswer": 1,
     "explanation": "`@RestControllerAdvice` applies to all controllers. Its `@ExceptionHandler` methods turn an exception into a response (status code and body) in one place, so controllers stay free of repeated error handling."
@@ -177,10 +177,10 @@
     "difficulty": "easy",
     "question": "What does Spring Boot Actuator add to an application?",
     "options": [
-      "A visual drag-and-drop editor for controllers.",
-      "Automatic translation of the API into other languages.",
+      "A visual drag-and-drop editor for building controllers and wiring beans without code.",
+      "Automatic translation of the API's error messages and docs into other languages.",
       "Production endpoints such as `/actuator/health` and metrics for monitoring the running application.",
-      "A replacement for the Java garbage collector."
+      "A replacement for the Java garbage collector that is tuned specifically for long-running web servers."
     ],
     "correctAnswer": 2,
     "explanation": "Actuator exposes operational information over HTTP or JMX: health, metrics, environment, loggers and more. Load balancers and Kubernetes probes commonly call `/actuator/health`. Only a few endpoints are exposed over HTTP by default, and sensitive ones should be secured."
@@ -193,9 +193,9 @@
     "codeSnippet": "public record SignupRequest(@NotBlank @Email String email) {}\n\n@PostMapping(\"/signup\")\npublic void signup(@Valid @RequestBody SignupRequest request) { /* ... */ }",
     "options": [
       "Validation fails before the method body runs and the client gets `400 Bad Request`.",
-      "The method runs with `email` set to `null`.",
-      "The application shuts down with a validation error.",
-      "The client gets `200 OK` and the error is only logged."
+      "The method runs with `email` set to `null`, and the error appears only when it is saved.",
+      "The application shuts down with a validation error that is written to the startup log.",
+      "The client gets `200 OK` and the validation error is only written to the server log."
     ],
     "correctAnswer": 0,
     "explanation": "`@Valid` makes Spring run Bean Validation on the deserialized body. A violation throws `MethodArgumentNotValidException`, which Spring maps to a 400 response, so the method never sees invalid input. This needs `spring-boot-starter-validation` on the classpath."
@@ -207,9 +207,9 @@
     "question": "Two classes annotated with `@Component` implement the interface `Notifier`. What happens when Spring builds this service, and how is it fixed?",
     "codeSnippet": "@Service\npublic class AlertService {\n    public AlertService(Notifier notifier) { /* ... */ }\n}",
     "options": [
-      "Spring injects the implementation whose class name comes first alphabetically.",
-      "Spring injects both, one after the other.",
-      "Spring injects `null` and the service fails on first use.",
+      "Spring injects the implementation whose class name comes first alphabetically, and logs a warning about the other one.",
+      "Spring injects both, one after the other, so the constructor is called twice and the second call wins.",
+      "Spring injects `null` for the parameter, and the service fails with a NullPointerException on first use.",
       "Startup fails with `NoUniqueBeanDefinitionException`; mark one bean `@Primary` or choose one with `@Qualifier`."
     ],
     "correctAnswer": 3,

@@ -21,7 +21,7 @@
     "options": [
       "`fetch` downloads one branch; `pull` downloads every branch and every tag.",
       "`fetch` works on public repos only; `pull` is needed for private repos.",
-      "`fetch` updates your files directly; `pull` only updates the remote-tracking refs.",
+      "`fetch` updates your working files directly; `pull` only updates the remote-tracking refs.",
       "`fetch` only downloads new commits; `pull` downloads them and merges them into your branch."
     ],
     "correctAnswer": 3,
@@ -64,7 +64,7 @@
       "Edit the file to keep the right lines, remove the markers, `git add` it, then commit.",
       "Delete the file, run `git merge feature` again and let Git recreate it.",
       "Run `git push --force` so the remote version replaces both sides.",
-      "Run `git fetch` again, because conflicts mean the download was incomplete."
+      "Run `git fetch` again, because conflicts mean the last download was incomplete."
     ],
     "correctAnswer": 0,
     "explanation": "A conflict means both branches changed the same lines and Git cannot choose. It marks the two versions with `<<<<<<<`, `=======` and `>>>>>>>`. You decide the final content, stage the file and commit to finish the merge. `git merge --abort` cancels it."
@@ -76,7 +76,7 @@
     "question": "What does `git rebase main` do when you run it on your feature branch?",
     "options": [
       "It copies the commits of `main` into your branch as one merge commit.",
-      "It deletes your branch commits and resets the branch to match `main`.",
+      "It deletes your branch commits and resets the branch so that it matches `main`.",
       "It uploads your branch to the remote and opens a pull request for it.",
       "It replays your branch commits on top of the latest `main`, giving them new hashes."
     ],
@@ -217,7 +217,7 @@
     "options": [
       "Delete the `origin` remote, then run `git pull` with no arguments.",
       "Add the original as the `upstream` remote, fetch it and merge `upstream/main`.",
-      "Run `git push --force origin main` to refresh the fork from GitHub.",
+      "Run `git push --force origin main` to refresh the fork's copy from GitHub.",
       "Run `git rebase --abort`, which resets a fork to its parent repo."
     ],
     "correctAnswer": 1,
@@ -243,7 +243,7 @@
     "difficulty": "easy",
     "question": "Where must a GitHub Actions workflow file be saved for GitHub to run it?",
     "options": [
-      "In the repository root as `actions.json`.",
+      "In the repository root, in a file named `actions.json`.",
       "In `.git/hooks/` as an executable script.",
       "In `src/ci/` next to the code it tests.",
       "In `.github/workflows/` as a `.yml` or `.yaml` file."
@@ -289,7 +289,7 @@
       "In an encrypted repository secret, read as `${{ secrets.NAME }}`.",
       "In the workflow file itself, encoded in base64.",
       "In a `.env` file committed to a private branch.",
-      "In a repository variable, read as `${{ vars.NAME }}`."
+      "In a repository variable, read in the workflow as `${{ vars.NAME }}`."
     ],
     "correctAnswer": 0,
     "explanation": "Secrets are encrypted, masked in logs and not passed to workflows triggered from forks. Variables (`vars`) are for non-sensitive configuration and are stored and shown in plain text. Base64 is an encoding, not encryption, and anything committed stays in history."
@@ -314,7 +314,7 @@
     "difficulty": "medium",
     "question": "In CI, why is `npm ci` preferred over `npm install`?",
     "options": [
-      "It installs only the packages in `devDependencies` and skips all the others.",
+      "It installs only the packages listed in `devDependencies` and skips all of the other ones.",
       "It installs the newest version of each package, ignoring the lock file.",
       "It installs exactly what `package-lock.json` lists and fails if the lock file is out of sync.",
       "It installs packages globally so that later jobs can reuse them."
@@ -356,7 +356,7 @@
     "difficulty": "hard",
     "question": "Why do security guides tell you to set `permissions:` in a workflow, for example `contents: read`?",
     "options": [
-      "It lets the job read private repositories that belong to other organizations.",
+      "It lets the job read private repositories that belong to other organizations on GitHub.",
       "It makes the workflow run faster, because fewer scopes are loaded.",
       "It hides the workflow logs from people who are not collaborators.",
       "It limits what the job's `GITHUB_TOKEN` can do if a step or dependency is compromised."

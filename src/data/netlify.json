@@ -77,7 +77,7 @@
     "question": "A frontend on Netlify must call a paid API with a secret key. Where should the call be made?",
     "options": [
       "In a Netlify Function, which reads the key from an environment variable on the server.",
-      "In the browser, with the key stored in a `VITE_` environment variable.",
+      "In the browser code, with the key stored in a `VITE_` environment variable at build time.",
       "In the browser, with the key hidden in a minified JavaScript file.",
       "In `netlify.toml`, with the key written under the `[build]` section."
     ],
@@ -134,7 +134,7 @@
     "options": [
       "The publish directory points to the wrong folder, so `index.html` was not deployed.",
       "The repository is private, so visitors are not allowed to see the pages.",
-      "The site has too many pages for the free plan, so all of them are hidden.",
+      "The site has too many pages for the free plan, so all of them are hidden until you upgrade.",
       "The build ran on Linux, while the project was written on Windows."
     ],
     "correctAnswer": 0,

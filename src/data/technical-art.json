@@ -5,10 +5,10 @@
     "difficulty": "easy",
     "question": "What best describes the job of a technical artist on a game team?",
     "options": [
-      "Writing the game's story, dialogue and quests.",
+      "Writing the game's story, dialogue and quest scripts, and keeping the lore consistent across levels.",
       "Bridging art and code: shaders, tools, asset pipelines and keeping art inside performance budgets.",
-      "Managing the server infrastructure that runs online matches.",
-      "Testing builds and filing bug reports for every platform."
+      "Running the servers for online matches: scaling, uptime monitoring and patch rollouts.",
+      "Testing every build on each platform and writing detailed bug reports for the programmers."
     ],
     "correctAnswer": 1,
     "explanation": "A technical artist sits between artists and programmers. They write shaders and visual effects, build tools that automate the art pipeline (often in Python or C#), set import rules and budgets, and find out why a scene is slow."
@@ -33,10 +33,10 @@
     "difficulty": "easy",
     "question": "What is Shader Graph in Unity?",
     "options": [
-      "A profiler that graphs how long each shader takes.",
+      "A profiler that graphs how many milliseconds each shader takes on the GPU.",
       "A node-based editor that generates shader code for URP and HDRP.",
-      "A tool that converts textures into meshes.",
-      "The window that lists every shader variant in a build."
+      "A tool that converts textures into meshes for URP and HDRP terrain.",
+      "The window that lists every shader variant that ends up in a build."
     ],
     "correctAnswer": 1,
     "explanation": "Shader Graph lets you build shaders by connecting nodes (textures, maths, UVs, time) and see the result live. Unity generates the shader code for the render pipeline, so artists can make shaders without writing HLSL by hand."
@@ -61,10 +61,10 @@
     "difficulty": "medium",
     "question": "What does a normal map store?",
     "options": [
-      "The colour of the surface under white light.",
-      "How far each pixel is from the camera.",
+      "The colour of the surface under white light, before any shadows are applied.",
+      "How far each pixel is from the camera, used to fade detail with distance.",
       "A direction per pixel that bends the lighting to fake small surface detail.",
-      "Which bones move each vertex."
+      "Which bones move each vertex, and how strongly each one pulls it."
     ],
     "correctAnswer": 2,
     "explanation": "Each texel's RGB encodes a surface direction (usually in tangent space). The lighting uses it instead of the mesh's smooth normal, so a low-poly model shows bumps, scratches and seams without extra geometry."
@@ -75,10 +75,10 @@
     "difficulty": "medium",
     "question": "In a Unity project that uses linear colour space, which texture should have sRGB (Color Texture) turned off when it is imported?",
     "options": [
-      "The base colour (albedo) texture of a character.",
-      "A colourful UI illustration.",
+      "The base colour (albedo) texture painted for the main character.",
+      "A colourful UI illustration shown on the game's main menu.",
       "A packed mask map that holds metallic, occlusion and smoothness.",
-      "An emissive colour texture for neon signs."
+      "An emissive colour texture that makes neon signs glow at night."
     ],
     "correctAnswer": 2,
     "explanation": "sRGB tells Unity the texture holds colours that need gamma conversion. Data textures such as masks, roughness and normal maps hold numbers, so converting them would change the values and break the shading. Colour textures keep sRGB on."
@@ -89,9 +89,9 @@
     "difficulty": "medium",
     "question": "Why do technical artists pack metallic, ambient occlusion and smoothness into the R, G and A channels of one texture?",
     "options": [
-      "Because shaders can only read one texture at a time.",
-      "To make the texture easier for artists to paint.",
-      "So the image looks correct in a normal image viewer.",
+      "Because shaders can only read one texture at a time, so separate maps would be ignored.",
+      "To make the texture easier for artists to paint, since all three use the same brush.",
+      "So the packed image looks correct in a normal image viewer before it is imported.",
       "One texture sample and one file instead of three: less memory and fewer texture fetches."
     ],
     "correctAnswer": 3,
@@ -146,12 +146,12 @@
     "difficulty": "medium",
     "question": "Why do overlapping transparent objects sometimes draw in the wrong order?",
     "options": [
-      "Transparent shaders cannot read textures.",
-      "Unity draws transparent objects before opaque ones.",
-      "Transparent objects usually do not write depth and are sorted per object by distance, not per pixel.",
-      "The GPU skips transparent objects that are behind the camera."
+      "Transparent shaders cannot read the depth texture, so Unity guesses the order of every pixel.",
+      "Unity draws transparent objects before opaque ones, so the opaque pass paints over them.",
+      "The GPU skips transparent objects whose pivot is behind the camera, even if they are visible.",
+      "Transparent objects usually do not write depth and are sorted per object by distance, not per pixel."
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "Opaque objects use the depth buffer, so order does not matter. Transparent objects are blended back to front, sorted by each object's centre. When two objects intersect or one is very large, a single sort order cannot be right for every pixel."
   },
   {
@@ -174,10 +174,10 @@
     "difficulty": "hard",
     "question": "What is the difference between `#pragma multi_compile` and `#pragma shader_feature` keywords?",
     "options": [
-      "`shader_feature` runs on the CPU; `multi_compile` runs on the GPU.",
-      "There is none; they are two names for the same thing.",
+      "`shader_feature` keywords are evaluated on the CPU, while `multi_compile` keywords run on the GPU.",
+      "There is no difference; they are two names for the same keyword system kept for old projects.",
       "`multi_compile` variants are always built; unused `shader_feature` variants are stripped from the build.",
-      "`multi_compile` only works in Shader Graph."
+      "`multi_compile` only works in Shader Graph, and `shader_feature` only in hand-written shaders."
     ],
     "correctAnswer": 2,
     "explanation": "Every keyword combination is a separate compiled variant. `multi_compile` keeps all of them because code may switch them at runtime. `shader_feature` keeps only the ones materials in the build use, which keeps build size and compile time down. Too many `multi_compile` keywords is a classic cause of huge builds."
@@ -189,9 +189,9 @@
     "question": "Turning on mipmaps for a texture costs roughly how much extra memory, and what does it fix?",
     "options": [
       "About a third more; it reduces shimmering on distant surfaces and helps the GPU cache.",
-      "Twice the memory; it adds normal detail.",
-      "No extra memory; it compresses the texture.",
-      "About a third more; it makes the texture sharper up close."
+      "About twice the memory; it adds fine normal detail to surfaces seen at an angle.",
+      "No extra memory, because mipmaps are generated on the fly; it compresses the texture.",
+      "About a third more; it makes the texture sharper up close and removes blurry filtering."
     ],
     "correctAnswer": 0,
     "explanation": "Mipmaps are pre-shrunk copies of the texture (1/4, 1/16 ... of the size), which adds about 33%. Distant surfaces read a small copy, so they stop sparkling and the GPU reads less memory. Up close the full-size texture is used, so nothing gets sharper."
@@ -202,9 +202,9 @@
     "difficulty": "medium",
     "question": "You want grass to sway in the wind. Where is the cheapest place to move it?",
     "options": [
-      "In the fragment shader, by shifting the UVs of every pixel.",
-      "In a C# script that moves every blade's Transform each frame.",
-      "By baking a separate animation clip for every blade.",
+      "In the fragment shader, by shifting the UVs of every pixel with a sine wave.",
+      "In a C# script that moves every blade's Transform a little in each frame.",
+      "By baking a separate looping animation clip for every single blade of grass.",
       "In the vertex shader, by offsetting vertex positions with a time-based wave."
     ],
     "correctAnswer": 3,
@@ -231,9 +231,9 @@
     "question": "An explosion uses a 4x4 texture sheet of fire frames. What does the Texture Sheet Animation module do with it?",
     "options": [
       "It plays the 16 frames in order over each particle's lifetime, like a flipbook.",
-      "It picks the brightest frame and discards the rest.",
-      "It converts the sheet into 16 separate materials.",
-      "It blurs the frames together into one texture."
+      "It picks the brightest of the 16 frames and discards the rest to save memory.",
+      "It splits the sheet into 16 separate materials, one for each particle.",
+      "It blends all 16 frames together into one soft texture for every particle."
     ],
     "correctAnswer": 0,
     "explanation": "A flipbook stores animation frames in a grid on one texture. The module changes the particle's UVs to show one cell after another, so a single quad shows a full animated explosion with one material."
@@ -244,10 +244,10 @@
     "difficulty": "medium",
     "question": "A smoke effect looks great, but the frame rate drops sharply when the camera moves into it. What is the most likely cause?",
     "options": [
-      "The smoke texture is not compressed.",
-      "The particle script uses `Update()` instead of `FixedUpdate()`.",
+      "The smoke texture is not compressed, so it is reloaded from disk whenever the camera moves.",
+      "The particle script uses `Update()` instead of `FixedUpdate()`, so physics runs twice in every frame.",
       "Overdraw: many large, overlapping transparent particles cover the screen and each pixel is shaded many times.",
-      "The particles cast real-time shadows on the UI."
+      "The particles cast real-time shadows onto the UI canvas, which is re-rendered every frame."
     ],
     "correctAnswer": 2,
     "explanation": "Inside the cloud every particle covers most of the screen, and transparent pixels are blended once per layer. That fill-rate cost (overdraw) is the classic VFX performance problem. Fixes: fewer and smaller particles, fading particles near the camera, cheaper shaders and tighter meshes than full quads."
@@ -273,9 +273,9 @@
     "question": "What does a LOD Group do?",
     "options": [
       "It swaps the model for simpler versions as it gets smaller on screen.",
-      "It loads a level's objects in the background.",
-      "It locks objects so other artists cannot edit them.",
-      "It lowers texture resolution on every object in the scene."
+      "It loads a level's objects in the background while the player is still moving.",
+      "It locks objects in the scene so other artists cannot edit them at the same time.",
+      "It lowers the texture resolution of every object in the scene on weaker devices."
     ],
     "correctAnswer": 0,
     "explanation": "LOD (level of detail) meshes have fewer triangles. The LOD Group switches between them by how much of the screen the object covers, and can cull it entirely when it is tiny, so distant objects cost less without a visible loss."
@@ -316,9 +316,9 @@
     "codeSnippet": "import bpy\n\nfor i, obj in enumerate(bpy.context.selected_objects):\n    obj.name = f\"SM_Rock_{i:02d}\"",
     "options": [
       "It renames every selected object to SM_Rock_00, SM_Rock_01 and so on.",
-      "It deletes every selected object.",
-      "It exports the selected objects as SM_Rock.fbx.",
-      "It renames only the active object to SM_Rock_00."
+      "It deletes every selected object and then purges the unused mesh data.",
+      "It exports all the selected objects together into one file called SM_Rock.fbx.",
+      "It renames only the active object to SM_Rock_00 and leaves the rest alone."
     ],
     "correctAnswer": 0,
     "explanation": "`bpy.context.selected_objects` is the list of selected objects, and `enumerate` gives each one a counter. `{i:02d}` pads the number to two digits. Small scripts like this, which enforce naming conventions, are a typical first technical-art tool."
@@ -329,10 +329,10 @@
     "difficulty": "medium",
     "question": "A technical artist wants every texture whose name ends in `_N` to be imported as a normal map automatically. Which Unity editor API fits?",
     "options": [
-      "`MonoBehaviour.Start()` on a scene object.",
+      "`MonoBehaviour.Start()` on an object in the first scene.",
       "`AssetPostprocessor`, using `OnPreprocessTexture()`.",
-      "`PlayerPrefs`.",
-      "`Resources.Load()` at runtime."
+      "`PlayerPrefs`, using `SetString()` on each texture name.",
+      "`Resources.Load()`, called on each texture at runtime."
     ],
     "correctAnswer": 1,
     "explanation": "An `AssetPostprocessor` runs in the editor whenever assets are imported. In `OnPreprocessTexture()` you can read `assetPath` and set the `TextureImporter` (type, sRGB, compression, max size), so every artist gets the right settings without remembering them."
@@ -343,10 +343,10 @@
     "difficulty": "easy",
     "question": "In a skinned (rigged) character, what do vertex weights control?",
     "options": [
-      "How heavy the character is in the physics simulation.",
-      "The order in which vertices are drawn.",
+      "How heavy each part of the character is in the physics simulation.",
+      "The order in which the vertices are drawn when the mesh is rendered.",
       "How much each bone influences each vertex when the skeleton moves.",
-      "How many polygons each LOD keeps."
+      "How many polygons each LOD level keeps when the character is far away."
     ],
     "correctAnswer": 2,
     "explanation": "Skinning moves every vertex by a weighted blend of the bones it is bound to. Bad weights cause candy-wrapper twists and collapsing elbows. Unity's Quality settings limit how many bones can affect one vertex (1, 2, 4 or unlimited), which trades quality for speed."
@@ -357,9 +357,9 @@
     "difficulty": "medium",
     "question": "Why would you set a character's rig to Humanoid instead of Generic in Unity?",
     "options": [
-      "Humanoid rigs render faster on mobile.",
-      "Humanoid is the only type that supports blend shapes.",
-      "Generic rigs cannot be animated in the Animator.",
+      "Humanoid rigs render faster on mobile, because Unity merges their bones into fewer draw calls per character.",
+      "Humanoid is the only rig type that supports blend shapes, so facial expressions need it.",
+      "Generic rigs cannot be animated in the Animator at all, and only work with the legacy Animation component in Unity.",
       "Humanoid maps the bones to a standard avatar, so animations can be retargeted between different human characters."
     ],
     "correctAnswer": 3,
@@ -372,9 +372,9 @@
     "question": "A model exported from Blender arrives in Unity rotated -90 degrees on the X axis. What is the usual reason?",
     "options": [
       "Blender is Z-up and Unity is Y-up, and the axis conversion was not applied on export.",
-      "Unity always rotates imported FBX files by 90 degrees.",
-      "The model has too many polygons.",
-      "The texture was imported with sRGB turned off."
+      "Unity always rotates imported FBX files by 90 degrees to match its camera.",
+      "The model has too many polygons, so Unity rotates it to fit the import limit.",
+      "The texture was imported with sRGB turned off, which flips the normals on import."
     ],
     "correctAnswer": 0,
     "explanation": "Blender uses Z as up, Unity uses Y. The FBX exporter converts axes, and the leftover rotation appears when transforms were not applied or the export settings do not match. Pipeline tools usually fix this once in an export script so every asset arrives clean (rotation 0, scale 1)."
@@ -385,9 +385,9 @@
     "difficulty": "hard",
     "question": "You mark hundreds of copies of the same rock mesh as Batching Static. What is the main cost?",
     "options": [
-      "The rocks can no longer receive lighting.",
-      "The rocks can no longer use LODs or be culled.",
-      "Each rock becomes a separate draw call.",
+      "The rocks can no longer receive any real-time or baked lighting in the scene.",
+      "The rocks can no longer use LODs, and Unity stops culling them off screen.",
+      "Each rock becomes its own separate draw call instead of sharing one with the others.",
       "More memory, because the combined geometry stores a copy of the mesh for every instance."
     ],
     "correctAnswer": 3,
@@ -400,9 +400,9 @@
     "question": "Which tool should you open first to find out whether a slow scene is limited by the CPU or the GPU?",
     "options": [
       "The Unity Profiler (with a development build on the target device).",
-      "The Animator window.",
-      "The Scene view's wireframe mode.",
-      "The Inspector of the main camera."
+      "The Animator window, with the character's state machine open.",
+      "The Scene view's wireframe mode, zoomed out over the whole level.",
+      "The Inspector of the main camera, with its render settings open."
     ],
     "correctAnswer": 0,
     "explanation": "The Profiler shows the CPU main thread, render thread and GPU timings per frame. Profile on the real device with a development build, because the editor adds its own cost. Only once you know which side is slow do you pick fixes: fewer draw calls for the CPU, cheaper shaders or less overdraw for the GPU."
@@ -413,12 +413,12 @@
     "difficulty": "hard",
     "question": "A character shows visible seams in its normal-map lighting in Unity, but looks fine in the baking tool. What is the most likely cause?",
     "options": [
-      "The texture is too large.",
-      "Unity and the baker use different tangent spaces; baking in MikkTSpace and importing with matching tangents fixes it.",
-      "Normal maps cannot be used on characters.",
-      "The character has more than four bones per vertex."
+      "The normal map is too large; downscaling it to 1024 and re-importing it removes the seams.",
+      "The character has more than four bones per vertex, so Unity drops the extra weights and the mesh tears open at the UV seams.",
+      "Normal maps cannot be used on skinned characters in Unity, so the lighting detail must be baked into the albedo instead.",
+      "Unity and the baker use different tangent spaces; baking in MikkTSpace and importing with matching tangents fixes it."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "A tangent-space normal map is only correct with the same tangents it was baked with. Unity uses MikkTSpace, so bake in MikkTSpace (Blender, Substance and Marmoset support it) and let Unity calculate tangents with the same method, or import the baker's tangents. Mismatched tangents show up as seams along UV splits."
   },
   {
@@ -428,9 +428,9 @@
     "question": "In a metallic/roughness PBR material, what does a metallic value of 1 mean?",
     "options": [
       "The surface reflects like a metal: no diffuse colour, and the base colour tints the reflections.",
-      "The surface glows on its own.",
-      "The surface becomes fully transparent.",
-      "The surface ignores all lights in the scene."
+      "The surface glows on its own and lights up nearby objects like an emissive lamp, even in a dark scene.",
+      "The surface becomes fully transparent, and only its reflections stay visible.",
+      "The surface ignores every light in the scene and shows its base colour unlit, like a UI sprite."
     ],
     "correctAnswer": 0,
     "explanation": "Metals have no diffuse light. With metallic at 1, the base colour becomes the colour of the reflections (gold, copper). Non-metals keep their base colour as diffuse and reflect only a few percent of light. Real materials are almost always 0 or 1; values in between are for transitions such as dust on metal."
@@ -441,10 +441,10 @@
     "difficulty": "medium",
     "question": "Substance Painter exports a roughness map, but Unity's Lit shader expects smoothness. What do you do?",
     "options": [
-      "Nothing, they are the same value.",
-      "Use it as the metallic map instead.",
+      "Nothing; Unity reads roughness and smoothness as the same value, so the map works exactly as it is exported.",
+      "Use the roughness map as the metallic map instead, and leave the smoothness slot empty.",
       "Invert it (smoothness = 1 - roughness), usually in the export preset, and pack it into the alpha channel.",
-      "Multiply it by 2."
+      "Multiply it by 2 in the export preset so it matches Unity's 0 to 2 smoothness range, then plug it into the base map."
     ],
     "correctAnswer": 2,
     "explanation": "Smoothness is the opposite of roughness. Unity's URP Lit shader reads smoothness from the alpha of the metallic map (or of the base map). Setting up the export preset once means every artist's textures arrive in the right format."
@@ -469,10 +469,10 @@
     "difficulty": "medium",
     "question": "Why do models that receive baked lightmaps need a second UV set?",
     "options": [
-      "Because the first UV set is only for normal maps.",
+      "Because the first UV set is reserved for normal maps, so lightmaps cannot share it with the other textures.",
       "Because lightmaps need UVs where no faces overlap, while the texture UVs often reuse space (mirrored or stacked islands).",
-      "Because Unity cannot read the first UV set.",
-      "Because the second set makes the mesh render faster."
+      "Because Unity cannot read the first UV set of an imported FBX, so every model needs a copy of it in the second set.",
+      "Because the second UV set lets the GPU skip texture filtering, which makes the baked mesh render faster."
     ],
     "correctAnswer": 1,
     "explanation": "Texture UVs often overlap to save texture space, for example a mirrored half of a face. Lighting differs on each face, so the lightmap needs a unique spot for every face. Unity can generate these (Generate Lightmap UVs) or the artist can unwrap UV1 by hand."
@@ -497,9 +497,9 @@
     "difficulty": "easy",
     "question": "What does a Reflection Probe do?",
     "options": [
-      "It measures the frame rate around an object.",
-      "It records which objects the player looked at.",
-      "It checks that every material has a normal map.",
+      "It measures the frame rate around an object and warns you when that area gets too slow.",
+      "It records which objects the player looked at, so designers can review play sessions.",
+      "It checks that every material nearby has a normal map and logs the ones that do not.",
       "It captures the surroundings into a cubemap that shiny materials nearby use for reflections."
     ],
     "correctAnswer": 3,
@@ -511,12 +511,12 @@
     "difficulty": "medium",
     "question": "In URP, a neon sign's emissive material does not glow with Bloom. What is the usual fix?",
     "options": [
-      "Make the sign's texture larger.",
-      "Turn on HDR on the URP asset and raise the emission intensity above 1 so it passes the bloom threshold.",
-      "Switch the material to Unlit.",
-      "Add a point light inside the sign."
+      "Make the sign's emission texture larger, so that more of its pixels are bright enough to pass the bloom filter.",
+      "Add a point light inside the sign, because Bloom only reacts to real light sources.",
+      "Switch the material to Unlit, because URP excludes all Lit materials from post-processing effects like Bloom.",
+      "Turn on HDR on the URP asset and raise the emission intensity above 1 so it passes the bloom threshold."
     ],
-    "correctAnswer": 1,
+    "correctAnswer": 3,
     "explanation": "Bloom only spreads light from pixels brighter than its threshold. Without HDR, colours are clamped at 1 and rarely pass it. With HDR on and an emission intensity above 1, only the bright parts glow, which keeps the effect controlled."
   },
   {
@@ -526,9 +526,9 @@
     "question": "What does tonemapping do in post-processing?",
     "options": [
       "It maps the wide HDR range of the rendered image down to what the screen can show, without harsh clipping.",
-      "It converts the image to black and white.",
-      "It sharpens textures in the distance.",
-      "It removes the need for lighting."
+      "It converts the final image to black and white so the colour grading pass can tint it afterwards.",
+      "It sharpens textures in the distance by boosting their contrast before the image is shown on screen.",
+      "It removes the need for real-time lighting by baking the scene's brightness into a lookup table."
     ],
     "correctAnswer": 0,
     "explanation": "Rendering in HDR produces values far above 1. Tonemapping operators such as ACES or Neutral compress them into the 0 to 1 display range with a pleasing curve, so bright skies and lights keep detail instead of turning flat white."
@@ -540,12 +540,12 @@
     "question": "What does this shader line do to a lava texture?",
     "codeSnippet": "float2 uv = IN.uv + float2(0, _Time.y * 0.2);\nfloat4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);",
     "options": [
-      "It makes the texture twice as large.",
-      "It rotates the texture by 20 degrees.",
-      "It scrolls the texture along V over time, so the lava appears to flow.",
-      "It fades the texture out after 0.2 seconds."
+      "It doubles the texture's tiling over time, so the lava pattern looks twice as large.",
+      "It rotates the texture by 20 degrees around its centre, so the lava appears to swirl.",
+      "It fades the texture out after 0.2 seconds, so the lava appears to cool and go dark.",
+      "It scrolls the texture along V over time, so the lava appears to flow."
     ],
-    "correctAnswer": 2,
+    "correctAnswer": 3,
     "explanation": "`_Time.y` is the time in seconds. Adding it to the UVs moves the texture a little every frame, and a wrapping texture makes the movement endless. UV scrolling is one of the cheapest ways to animate water, lava, conveyor belts and energy beams."
   },
   {
@@ -555,9 +555,9 @@
     "question": "Triplanar mapping is often used on terrain cliffs and rocks. What is its trade-off?",
     "options": [
       "It needs no UVs and avoids stretching, but samples the texture three times.",
-      "It halves memory use, but only works on flat ground.",
+      "It halves memory use by sharing one texture, but only works on flat, horizontal ground.",
       "It removes the need for normals, but cannot use colour textures.",
-      "It works only in HDRP, but is free."
+      "It works only in HDRP, but it is free because the GPU projects the UVs for you."
     ],
     "correctAnswer": 0,
     "explanation": "Triplanar projects the texture from the X, Y and Z axes in world space and blends them by the surface normal. Steep cliffs no longer stretch and objects need no unwrap, but each texture is sampled three times, which costs more on the GPU."
@@ -568,9 +568,9 @@
     "difficulty": "hard",
     "question": "Smoke particles show hard lines where they cut through the ground. Soft particles fix this. What do they need in URP?",
     "options": [
-      "A higher particle count.",
-      "Shadows enabled on the particles.",
-      "Static batching on the ground.",
+      "A higher particle count, so the edges are covered by more overlapping particles.",
+      "Shadows enabled on the particles, so they darken the ground where they touch it.",
+      "Static batching on the ground, so the particles and the floor share one depth pass.",
       "The camera depth texture, so the shader can fade particles near the scene depth."
     ],
     "correctAnswer": 3,
@@ -582,10 +582,10 @@
     "difficulty": "hard",
     "question": "A night city scene has hundreds of small real-time lights. Why might the Deferred rendering path suit it better than Forward?",
     "options": [
-      "Deferred supports MSAA and transparency better.",
+      "Deferred supports MSAA and transparent materials better, so the many lights reflect correctly off glass, water and wet streets.",
       "Deferred writes surface data to a G-buffer once, then lights each pixel, so many lights cost less than shading every object once per light.",
-      "Deferred does not need any shaders.",
-      "Deferred is the only path that runs on mobile."
+      "Deferred does not need any shaders for its lights, because the GPU computes all lighting in fixed-function hardware.",
+      "Deferred is the only rendering path that runs on mobile and console, so a lit city scene has to use it anyway."
     ],
     "correctAnswer": 1,
     "explanation": "Classic Forward shades each object with a limited number of lights per object. Deferred stores normals, albedo and other data in a G-buffer, then applies each light only to the pixels it touches. The trade-offs: more memory bandwidth, no MSAA, and transparent objects still use Forward. URP's Forward+ is another option for many lights."
@@ -596,10 +596,10 @@
     "difficulty": "medium",
     "question": "Why should a modern Unity project use linear colour space instead of gamma?",
     "options": [
-      "Linear makes textures smaller on disk.",
-      "Gamma space is not supported on PC.",
+      "Linear colour space stores textures with fewer bits, so the build is smaller on disk.",
+      "Gamma space is no longer supported on PC and consoles, so new projects fail to build.",
       "Lighting maths (adding lights, blending, falloff) is only physically correct on linear values.",
-      "Linear space removes the need for tonemapping."
+      "Linear space removes the need for tonemapping, so HDR images reach the screen unchanged."
     ],
     "correctAnswer": 2,
     "explanation": "Images are stored with a gamma curve, which is not proportional to light. In linear mode Unity converts sRGB textures to linear before shading and back for the screen, so two lights add up correctly and gradients and blending look natural. Gamma mode is kept for old or very limited devices."
@@ -610,10 +610,10 @@
     "difficulty": "medium",
     "question": "Objects visibly 'pop' when a LOD Group switches meshes. Which option hides the switch?",
     "options": [
-      "Turning off the LOD Group.",
+      "Turning off the LOD Group so the highest-detail mesh is always drawn.",
       "LOD Cross Fade, which dithers between the two LOD meshes for a short time.",
-      "Raising the texture resolution of every LOD.",
-      "Marking the object as Batching Static."
+      "Raising the texture resolution of every LOD so they look the same.",
+      "Marking the object as Batching Static so the meshes merge at build time."
     ],
     "correctAnswer": 1,
     "explanation": "Cross-fade draws both LODs for a short transition and uses a dither pattern to fade one out and the other in. It avoids the pop but costs a little extra, because both meshes are drawn during the fade. In URP the shader must support LOD cross-fade, which the built-in Lit shader does."
@@ -624,9 +624,9 @@
     "difficulty": "hard",
     "question": "In the Statistics or Frame Debugger, why are SetPass calls usually more expensive than plain draw calls?",
     "options": [
-      "Because SetPass calls draw more triangles.",
-      "Because SetPass calls run on the GPU only.",
-      "Because a SetPass call happens once per frame no matter what.",
+      "Because SetPass calls draw more triangles than draw calls, since each one renders the whole mesh again for every light.",
+      "Because SetPass calls run on the GPU only, and the GPU must wait for the CPU to finish the frame before it can start them.",
+      "Because a SetPass call happens once per frame no matter what, and it has to clear and rebuild the whole frame buffer each time it runs.",
       "Because a SetPass call changes the shader pass and render state, which costs much more CPU and driver work than drawing with the same state."
     ],
     "correctAnswer": 3,
@@ -639,9 +639,9 @@
     "question": "Why combine the textures of many small props into one texture atlas?",
     "options": [
       "So the props can share one material, which allows batching and cuts state changes.",
-      "So the textures can be painted by several artists at once.",
-      "Because Unity cannot import more than one texture per model.",
-      "So the props can use higher resolution than any single texture."
+      "So the textures can be painted by several artists at once inside one shared file.",
+      "Because Unity cannot import more than one texture per model, so props must share an atlas.",
+      "So the props can use a higher resolution than any single texture is allowed to have."
     ],
     "correctAnswer": 0,
     "explanation": "Objects with different materials cannot be batched together. When props share one atlas and one material, the engine can draw them in fewer calls. The cost is UV planning and some wasted space, and mipmaps can bleed between neighbouring regions without padding."
@@ -652,10 +652,10 @@
     "difficulty": "medium",
     "question": "A character must keep its hand on a door handle while its body animates. Which Unity feature is made for this?",
     "options": [
-      "A Reflection Probe.",
+      "A Reflection Probe placed on the door handle, so the hand snaps to the captured surface.",
       "A Two Bone IK constraint from the Animation Rigging package (or Animator IK for Humanoids).",
-      "Root motion.",
-      "A LOD Group on the hand."
+      "Root motion from the walk clip, which moves the hand to the nearest collider on the door.",
+      "A LOD Group on the hand that swaps to a posed hand mesh when it gets close to the door."
     ],
     "correctAnswer": 1,
     "explanation": "Inverse kinematics solves the arm's joint rotations so the hand reaches a target, here the handle. The Animation Rigging package adds runtime constraints like Two Bone IK, Multi-Aim and Damped Transform on top of the animation, which is a common technical-artist setup task."
@@ -666,10 +666,10 @@
     "difficulty": "medium",
     "question": "What does root motion mean for a walk animation?",
     "options": [
-      "The animation only moves the root bone and nothing else.",
-      "The character moves by code only, and the animation stays in place.",
+      "The animation only moves the root bone, so the arms and legs stay frozen in their bind pose the whole time.",
+      "The character moves by code only, and the walk animation plays in place without moving it.",
       "The movement of the root in the animation drives the character's actual position, so the feet do not slide.",
-      "The animation is loaded from the root folder of the project."
+      "The animation clip is loaded from the root folder of the project instead of from Resources."
     ],
     "correctAnswer": 2,
     "explanation": "With root motion, the distance the animator authored in the clip moves the GameObject. Feet stay planted because speed comes from the animation itself. With in-place animations, code moves the character and the animation speed must be matched to it to avoid foot sliding."
@@ -680,10 +680,10 @@
     "difficulty": "easy",
     "question": "In the Animator, a 1D Blend Tree with a Speed parameter holds idle, walk and run clips. What does it do?",
     "options": [
-      "It plays all three clips at full weight at once.",
+      "It plays all three clips at full weight at once, so their motions simply add up into one fast sprint.",
       "It blends between the clips based on Speed, so the character moves smoothly from idle to walk to run.",
-      "It picks a random clip each time.",
-      "It plays the clips in order, one after another."
+      "It picks a random clip each time Speed changes, so the character never looks repetitive.",
+      "It plays the clips in order, idle then walk then run, each time the Speed value is set."
     ],
     "correctAnswer": 1,
     "explanation": "Each clip sits at a threshold of the parameter. Between thresholds the blend tree mixes the two nearest clips by weight, so a speed of 3 might be part walk and part run. One state replaces many hard transitions."
@@ -695,9 +695,9 @@
     "question": "Facial expressions such as a smile are often made with blend shapes. What is a blend shape?",
     "options": [
       "A stored set of vertex offsets that can be mixed in by a weight from 0 to 100.",
-      "A bone added to the face.",
-      "A second material layered on the face.",
-      "A shader that blurs the face."
+      "An extra bone added to the face rig that is rotated by a weight from 0 to 100.",
+      "A second material layered on top of the face and faded in with its alpha value.",
+      "A shader that blurs and warps the face texture to fake a change of expression."
     ],
     "correctAnswer": 0,
     "explanation": "A blend shape (morph target) stores how each vertex moves to form a new shape. Animating its weight mixes it in, and several can be combined. They give detailed deformation without bones, but every active blend shape adds per-vertex work on the CPU or GPU."
@@ -709,10 +709,10 @@
     "question": "What does this C# code add to the Unity editor?",
     "codeSnippet": "using UnityEditor;\nusing UnityEngine;\n\npublic static class SceneTools\n{\n    [MenuItem(\"Tools/Select Missing Materials\")]\n    static void SelectMissingMaterials()\n    {\n        // find renderers with empty material slots and select them\n    }\n}",
     "options": [
-      "A component you can add to GameObjects.",
+      "A component you can add to GameObjects to find their missing materials.",
       "A new menu command, Tools > Select Missing Materials, that runs the method.",
-      "A shader called Select Missing Materials.",
-      "A runtime button in the game's UI."
+      "A shader called Select Missing Materials that highlights broken objects.",
+      "A runtime button in the game's UI that players can click in a build."
     ],
     "correctAnswer": 1,
     "explanation": "The `[MenuItem]` attribute turns a static method into an editor menu command. Scripts like this live in an `Editor` folder (or an editor-only assembly), so they are never part of the player build. It is the simplest way to give artists one-click tools."
@@ -723,10 +723,10 @@
     "difficulty": "medium",
     "question": "An editor tool changes the scale of every selected object, but Ctrl+Z does not undo it. What is missing?",
     "options": [
-      "A call to `Debug.Log()`.",
+      "A call to `Debug.Log()` after the change, so the editor writes it to the undo history.",
       "A call to `Undo.RecordObject()` (or `Undo.RecordObjects()`) before changing the objects.",
-      "Saving the scene first.",
-      "Running the tool in Play mode."
+      "Saving the scene first with `EditorSceneManager.SaveOpenScenes()` before scaling.",
+      "Running the tool in Play mode, because edit-mode changes are never added to Undo."
     ],
     "correctAnswer": 1,
     "explanation": "The editor only knows how to undo changes it was told about. Recording the objects before you modify them adds an undo step. Tools that skip this feel dangerous, so artists stop trusting them. `EditorUtility.SetDirty` or the scene's dirty flag is also needed so changes are saved."
@@ -737,10 +737,10 @@
     "difficulty": "medium",
     "question": "A model has 5,000 vertices in Blender, but Unity reports about 8,000. Why?",
     "options": [
-      "Unity always doubles the vertex count.",
-      "Unity adds hidden LODs to every model.",
+      "Unity always doubles the vertex count of imported meshes so it can draw both sides of every face.",
+      "Unity adds hidden LOD meshes to every imported model and counts their vertices in the total.",
       "The GPU needs one vertex per unique combination of position, normal and UV, so UV seams and hard edges split vertices.",
-      "The FBX exporter adds a copy of the mesh for shadows."
+      "The FBX exporter adds a second copy of the mesh for shadows, which Unity then counts together with the original."
     ],
     "correctAnswer": 2,
     "explanation": "Blender counts positions. The GPU needs every vertex to carry one normal and one UV, so a vertex on a UV seam or a hard edge becomes two or more. Fewer seams and smoothing splits, placed where they are needed, keep the real vertex count down."
@@ -751,9 +751,9 @@
     "difficulty": "medium",
     "question": "An indoor level has many rooms separated by walls. Which feature stops Unity from rendering objects hidden behind walls?",
     "options": [
-      "Frustum culling, which is on by default.",
-      "Mipmaps.",
-      "Static batching.",
+      "Frustum culling, which is on by default for every camera.",
+      "Mipmaps, which drop the hidden objects' textures to the lowest level.",
+      "Static batching, which merges each room into one hidden mesh.",
       "Occlusion culling, with occlusion data baked for the level."
     ],
     "correctAnswer": 3,
@@ -808,10 +808,10 @@
     "difficulty": "medium",
     "question": "Why are full-screen post-processing effects relatively expensive on mobile GPUs?",
     "options": [
-      "Mobile GPUs cannot run pixel shaders.",
+      "Mobile GPUs cannot run pixel shaders, so each effect falls back to a slow software path on the CPU.",
       "Each effect reads and writes the whole screen, and that memory bandwidth is what tile-based mobile GPUs are short on.",
-      "Post-processing always runs on the CPU on phones.",
-      "Mobile screens are larger than PC screens."
+      "Post-processing always runs on the CPU on phones, because mobile drivers do not expose render textures.",
+      "Mobile screens are larger than PC screens in pixels per inch, so every effect has far more pixels to shade."
     ],
     "correctAnswer": 1,
     "explanation": "Mobile GPUs keep the frame in small on-chip tiles to save bandwidth. A full-screen effect forces the frame out to main memory and back, once per pass. Combining effects into fewer passes, lowering their resolution and dropping costly ones like depth of field keep phones cool and fast."
@@ -822,10 +822,10 @@
     "difficulty": "medium",
     "question": "What does the Addressables system help a technical artist control?",
     "options": [
-      "The colour grading of the game.",
-      "Which bones affect each vertex.",
+      "The colour grading of the game, by storing one lookup table per level and scene.",
+      "Which bones affect each vertex, so characters can be re-skinned without a 3D tool.",
       "When assets are loaded and released, so memory holds only what the current level needs.",
-      "The order of transparent objects."
+      "The draw order of transparent objects, so particles always sort in front of glass."
     ],
     "correctAnswer": 2,
     "explanation": "Addressables load assets by address on demand, from the build or a remote server, and count references so they can be released. Unlike a scene that references everything, this keeps memory in budget and lets content be updated without a full app update."
@@ -836,10 +836,10 @@
     "difficulty": "hard",
     "question": "A team agrees on a budget of 100,000 triangles and 150 draw calls per frame on their target phone. Who usually turns that into rules for artists and checks it?",
     "options": [
-      "The sound designer.",
+      "The sound designer, because audio and graphics share the same per-frame memory budget on phones.",
       "The technical artist, with per-asset budgets, import settings, validation tools and regular profiling on the device.",
-      "The marketing team.",
-      "Nobody: the engine enforces budgets automatically."
+      "The marketing team, who decide which devices the game must support and publish the budget limits for artists.",
+      "Nobody: the engine enforces these budgets automatically and refuses to import assets that break them."
     ],
     "correctAnswer": 1,
     "explanation": "Budgets only work when someone splits them per asset type (characters, props, VFX), bakes them into import presets and checks, and profiles builds on real devices. That ownership is a core part of the technical artist role and a common interview topic."
@@ -850,9 +850,9 @@
     "difficulty": "medium",
     "question": "Interview: \"Our game runs at 20 FPS on a mid-range phone. Walk me through what you would do.\" What is the best first step?",
     "options": [
-      "Lower every texture to 256x256 straight away.",
-      "Tell the team to buy faster phones for testing.",
-      "Remove all post-processing and lights.",
+      "Lower every texture in the project to 256x256 straight away, because textures are almost always the cause of a low frame rate.",
+      "Tell the team to test on faster phones instead, since mid-range devices are only a small share of the players who will actually buy the game.",
+      "Remove all post-processing and real-time lights in one go, then add them back one by one until the frame rate drops again.",
       "Profile a development build on the actual phone to find whether it is CPU- or GPU-bound, and which system costs the most, before changing anything."
     ],
     "correctAnswer": 3,
@@ -864,10 +864,10 @@
     "difficulty": "medium",
     "question": "Interview: \"An art director wants real-time reflections on every window in a mobile city level. What do you say?\" Which answer shows the right mindset?",
     "options": [
-      "\"Yes\", and implement it, whatever it costs.",
-      "\"No, it is impossible on mobile.\"",
+      "Say yes and implement real-time reflections on every window right away, because the art director's vision comes first, whatever it costs in frame time.",
+      "Say no, because real-time reflections are impossible on mobile hardware, and ask the art director to drop reflective windows completely.",
       "Explain the cost, offer cheaper ways to get the look (baked reflection probes, cubemaps, a fake interior shader), prototype the best one and show the numbers.",
-      "Ask a programmer to decide."
+      "Ask a graphics programmer to make the decision, since rendering cost is not part of a technical artist's job in most game studios."
     ],
     "correctAnswer": 2,
     "explanation": "A technical artist protects both the art vision and the budget. Good answers translate a visual goal into options with known costs, then let measurements decide. Saying yes to everything or no to everything both fail."
@@ -878,10 +878,10 @@
     "difficulty": "easy",
     "question": "What do recruiters usually want to see in a junior technical artist portfolio?",
     "options": [
-      "As many unfinished experiments as possible.",
-      "Only final renders, with no explanation.",
+      "As many unfinished experiments as possible, so they can see the full range of tools and techniques you have tried.",
+      "Only final renders at the highest quality, with no breakdowns, so the work speaks for itself.",
       "A few polished pieces, each with a breakdown: the problem, the node graph or code, iterations, and performance numbers.",
-      "A list of every software you have opened once."
+      "A long list of every software package you have opened, with a star rating for each one."
     ],
     "correctAnswer": 2,
     "explanation": "Technical artists are hired for how they solve problems. Four or five finished pieces with short breakdowns (video, graph screenshots, a GitHub link for tools, frame-time cost) say more than twenty pretty images. Show at least one tool and one optimization, not only shaders."
@@ -892,10 +892,10 @@
     "difficulty": "medium",
     "question": "In a practical test you are asked to \"make a shader that shows damage on a car\". What is the strongest approach?",
     "options": [
-      "Confirm the target platform and render pipeline, build a simple working version first (a damage mask blending in scratches and dents through a parameter), then improve it and write down your choices and cost.",
-      "Spend the whole time on the most complex effect you can imagine.",
-      "Download a shader from the internet.",
-      "Only write a document describing the shader."
+      "Confirm the target platform and pipeline, build a simple working version first (a damage mask blending in scratches and dents), then improve it and note the cost.",
+      "Spend the whole test on the most complex effect you can imagine, with real-time mesh deformation, so the result stands out from the other candidates.",
+      "Download a finished damage shader from an asset store, change its colours and parameters, and present it as your own work to save time.",
+      "Only write a document describing how the shader would work, because a written plan matters more than a working result in a practical test."
     ],
     "correctAnswer": 0,
     "explanation": "Practical tests check that you can deliver within limits. A working, parameter-driven first version, then polish, plus short notes on trade-offs (texture count, keywords, mobile cost), beats an ambitious effect that is not finished."
@@ -906,10 +906,10 @@
     "difficulty": "easy",
     "question": "An artist asks why their 8K textures were downsized by your import rules. What is the best way to explain it?",
     "options": [
-      "Tell them the rules are the rules.",
-      "Quietly raise the limit for them only.",
+      "Tell them the import rules were set by the lead and are not open for discussion, and that every artist on the team has to follow them without exception.",
+      "Quietly raise the texture limit for their assets only, so they stay happy and the rest of the team does not notice the exception.",
       "Show them, with numbers and a side-by-side at the real camera distance, how much memory 8K costs on the target device and that 2K looks the same in game.",
-      "Send them a link to the GPU's technical documentation."
+      "Send them a link to the GPU vendor's technical documentation on texture compression and ask them to read it before raising the topic."
     ],
     "correctAnswer": 2,
     "explanation": "Much of a technical artist's job is communication. Showing the visual difference at gameplay distance and the memory cost (an 8K RGBA texture is 16 times a 2K one) turns a rule into a shared decision, and artists keep following it."

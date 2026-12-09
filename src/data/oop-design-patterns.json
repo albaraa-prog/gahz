@@ -91,7 +91,7 @@
     "question": "`OrderService` creates its own `new MySqlOrderRepository()` inside the constructor. What is the main benefit of receiving the repository as a constructor parameter instead?",
     "options": [
       "Tests can pass a fake repository, and the storage can change without editing the service",
-      "The service runs faster because the repository object is created only one time",
+      "The service runs faster because the repository object is created only one time at startup",
       "The repository becomes private, so no other class in the project can use it",
       "The compiler can inline the repository calls and remove the interface entirely"
     ],

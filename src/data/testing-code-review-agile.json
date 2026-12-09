@@ -160,7 +160,7 @@
     "question": "A test passes on your machine but fails about one run in ten on the CI server, with no code change. What is the right way to deal with it?",
     "options": [
       "Raise every timeout in the test suite until the failure stops appearing",
-      "Add an automatic retry so the pipeline goes green and move on to other work",
+      "Add an automatic retry so the pipeline goes green again, then move on to other work",
       "Mark the test as skipped until someone on the team has time to look at it",
       "Look for hidden dependencies such as timing, test order or shared state, and remove them"
     ],

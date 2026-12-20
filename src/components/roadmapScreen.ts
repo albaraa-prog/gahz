@@ -184,7 +184,7 @@ function renderRoadmap(): void {
       const label = step.done ? t('roadmap.again') : step.mastered > 0 ? t('roadmap.continue') : t('roadmap.start');
       const badge = step.done ? t('roadmap.done') : isNext ? t('roadmap.next') : '';
       return `
-        <li class="roadmap-step roadmap-step--${status}">
+        <li class="roadmap-step roadmap-step--${status}" data-step-id="${step.id}">
           <div class="roadmap-node" aria-hidden="true">${step.done ? '✓' : index + 1}</div>
           <div class="roadmap-step-body">
             <p class="roadmap-step-label">

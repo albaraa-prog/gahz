@@ -25,8 +25,8 @@ export interface Video {
   title: string;
   channel: string;
   lang: VideoLanguage;
-  /** Length as YouTube shows it, for example "1:02:06". */
-  length: string;
+  /** Length as YouTube shows it, for example "1:02:06". Left out when it could not be checked. */
+  length?: string;
 }
 
 export interface StepGuide {
@@ -47,8 +47,8 @@ const guide = (learn: readonly Pair[], practice: Pair, videos: readonly Video[])
   videos,
 });
 
-const en = (id: string, title: string, channel: string, length: string): Video => ({ id, title, channel, lang: 'en', length });
-const ar = (id: string, title: string, channel: string, length: string): Video => ({ id, title, channel, lang: 'ar', length });
+const en = (id: string, title: string, channel: string, length?: string): Video => ({ id, title, channel, lang: 'en', ...(length ? { length } : {}) });
+const ar = (id: string, title: string, channel: string, length?: string): Video => ({ id, title, channel, lang: 'ar', ...(length ? { length } : {}) });
 
 export function videoUrl(video: Video): string {
   return `https://www.youtube.com/watch?v=${video.id}`;
@@ -575,6 +575,26 @@ export const STEP_GUIDES: Record<StepId, StepGuide> = {
     [
       en('TJGYXUoTmSU', 'The Complete Beginner’s Guide to VFX Graph in Unity 6', 'Cam Ayres', '13:19'),
       ar('IJl-5Db90cA', '😁 تعلم بلندر بأسهل طريقة ممكنة | 1 Blender Tutorial in Arabic 😁', 'GEME', '22:26'),
+    ],
+  ),
+  game_interview: guide(
+    [
+      ['Game maths out loud: deltaTime, the 16.7 ms frame, dot and cross products, lerp and quaternions.', 'رياضيات الألعاب بصوت عالٍ: deltaTime وإطار الـ16.7 ملّي ثانية والضرب النقطي والاتجاهي و lerp والـquaternions.'],
+      ['Classic systems: state machines, A* pathfinding, collisions with a broad phase, object pooling and events.', 'الأنظمة الكلاسيكية: آلات الحالات، و A* لإيجاد المسارات، والتصادم بمرحلة عامة، وتجميع الكائنات، والأحداث.'],
+      ['Performance: find whether you are CPU- or GPU-bound, then talk about draw calls, overdraw, LODs and garbage.', 'الأداء: اعرف هل أنت مقيّد بالمعالج المركزي أم الرسومي، ثم تحدّث عن استدعاءات الرسم والرسم الزائد و LOD والمهملات.'],
+      ['Technical artists: be ready to walk through one shader and one tool from your portfolio, with its cost.', 'للفنانين التقنيين: كن مستعداً لشرح shader واحد وأداة واحدة من معرض أعمالك، مع تكلفتهما.'],
+      ['Portfolio and take-home tests: small finished projects, short videos, clean code and a readme of your choices.', 'معرض الأعمال والاختبارات المنزلية: مشاريع صغيرة مكتملة، وفيديوهات قصيرة، وشيفرة نظيفة، وملف readme يشرح اختياراتك.'],
+    ],
+    [
+      'Do a mock interview: pick one project from your portfolio and explain it in two minutes (goal, your role, one hard problem, what you would improve). Then answer three questions from this step aloud without notes, and record yourself.',
+      'أجرِ مقابلة تجريبية: اختر مشروعاً واحداً من معرض أعمالك واشرحه في دقيقتين (الهدف ودورك ومشكلة صعبة واحدة وما كنت ستحسّنه). ثم أجب عن ثلاثة أسئلة من هذه الخطوة بصوت عالٍ دون ملاحظات، وسجّل نفسك.',
+    ],
+    [
+      en('610hPduMLtE', 'Unity Interview Preparation Tips', 'Terresquall'),
+      en('Shqvcva7VGs', 'Game Developer Interview Tips - How To Become A Game Dev', 'The Game Dev Channel'),
+      en('646ehnNKlMs', 'How a recruiter judges technical artist portfolio', 'Lighting Bot'),
+      en('hdSJ61XmU2w', 'A Games Recruiter Reveals How to Actually Get Hired', 'Freaking Cool Indies with Mike Arnone'),
+      ar('e-06oa4BMPs', 'Game Developer || كيف تصبح مطور ألعاب 2021', 'طوّرني Twrni'),
     ],
   ),
   job_aptitude: guide(

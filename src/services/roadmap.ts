@@ -49,6 +49,7 @@ export const ROADMAP_STEPS = {
   unity: ['Unity & C# Game Development'],
   tech_art_shaders: ['Technical Art: Shaders & Rendering'],
   tech_art_pipeline: ['Technical Art: VFX, Tools & Optimization'],
+  game_interview: ['Game Dev Interview Prep'],
   backend_frameworks: ['Spring Boot', '.NET & ASP.NET Core', 'Laravel & Modern PHP'],
   networking_fundamentals: ['Networking Fundamentals'],
   job_aptitude: ['Job Test: Aptitude & Reasoning'],
@@ -86,7 +87,7 @@ export const ROADMAP_PATHS = [
   { id: 'ai_coding', steps: ['basics', 'ai_python', 'prompt_engineering', 'claude_code', 'vibe_coding', 'git_github'] },
   {
     id: 'game',
-    steps: ['basics', 'csharp', 'unity', 'tech_art_shaders', 'tech_art_pipeline', 'dsa', 'logic'],
+    steps: ['basics', 'csharp', 'unity', 'tech_art_shaders', 'tech_art_pipeline', 'dsa', 'logic', 'game_interview'],
   },
   { id: 'devops', steps: ['git_github', 'cicd', 'docker', 'firebase', 'supabase', 'netlify'] },
   { id: 'networks', steps: ['networking_fundamentals', 'networking', 'rest', 'apis'] },

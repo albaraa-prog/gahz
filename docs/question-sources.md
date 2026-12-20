@@ -49,3 +49,13 @@ static objects, lightmapping, shadows, the Light Explorer), post-processing (vol
 overrides), VFX (Particle System modules, VFX Graph contexts), animation (keyframes, curves, Animator, Timeline)
 and cameras (field of view, Cinemachine, clip planes, camera stacking). The questions and explanations were
 written for Gahz; no text from Unity Learn was copied.
+
+## Game dev and tech art interview bank (December 2026)
+
+Questions 1489-1519 in `game-dev-interview.json` cover topics that come up in game programmer and technical
+artist interviews: frame timing and `deltaTime`, `FixedUpdate`, vector maths and quaternions, A* and state
+machines, collisions, object pooling and garbage, design patterns, multiplayer prediction and server authority,
+profiling, LODs, mipmaps, overdraw, normal maps, batching, data-oriented design, portfolios and take-home tests.
+Topics were chosen from the free resources listed for the `game_interview` roadmap step (Unity Learn's UCA Game
+Developer prep course and Junior Programmer job preparation, CS50 2D, Game Programming Patterns, 3D Math Primer,
+Red Blob Games). The questions and explanations were written for Gahz; no text was copied.

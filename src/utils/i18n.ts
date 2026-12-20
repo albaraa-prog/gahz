@@ -113,6 +113,10 @@ const en = {
   'preset.tech_art.desc':
     'Unity plus the technical artist toolkit: shaders and Shader Graph, URP rendering and lighting, PBR textures and normal maps, VFX Graph and particles, Python and editor tools, rigging and animation, and keeping art inside performance budgets.',
   'preset.tech_art.chip': 'New track',
+  'preset.game_interview.title': 'Game Dev & Tech Art Interview',
+  'preset.game_interview.desc':
+    'Real interview questions for Unity programmers and technical artists: deltaTime and FixedUpdate, vectors and quaternions, A* and state machines, pooling and garbage, multiplayer, profiling, portfolios and take-home tests.',
+  'preset.game_interview.chip': 'Interview prep',
   'preset.spring_boot.title': 'Java & Spring Boot',
   'preset.spring_boot.desc':
     'Dependency injection, REST controllers, transactions, Spring Data JPA, validation, profiles and Actuator, with core Java questions.',
@@ -278,7 +282,7 @@ const en = {
     'Learn Python with an AI assistant in your IDE, write better prompts, then build with Claude Code and vibe coding tools while keeping the code reviewed, tested and safe.',
   'path.game.title': 'Unity game developer & technical artist',
   'path.game.desc':
-    'Programming basics and C#, building games with Unity, then the technical artist side: shaders, rendering, VFX, pipeline tools and performance.',
+    'Programming basics and C#, building games with Unity, then the technical artist side: shaders, rendering, VFX, pipeline tools and performance, and finally interview prep for game studios.',
   'path.networks.title': 'Networks',
   'path.networks.desc': 'Addressing and subnetting, the devices that move traffic, then the protocols and APIs that run on top.',
   'path.devops.title': 'Git, DevOps and cloud',
@@ -327,6 +331,8 @@ const en = {
   'step.tech_art_shaders.desc': 'Shader stages, Shader Graph, PBR materials, URP lighting and post-processing, transparency and shader variants.',
   'step.tech_art_pipeline.title': 'Technical art: VFX, tools and optimization',
   'step.tech_art_pipeline.desc': 'Particles and VFX Graph, Python and editor tools, rigging and animation, the Blender to Unity pipeline and profiling.',
+  'step.game_interview.title': 'Game dev and tech art interview prep',
+  'step.game_interview.desc': 'Game maths, the game loop, AI and pathfinding, patterns, multiplayer, performance questions, portfolios and take-home tests.',
   'step.backend_frameworks.title': 'A backend framework',
   'step.backend_frameworks.desc': 'Spring Boot, ASP.NET Core and Laravel: dependency injection, data access and request handling.',
   'step.networking_fundamentals.title': 'Networking fundamentals',
@@ -645,6 +651,10 @@ const ar: Record<TranslationKey, string> = {
   'preset.tech_art.desc':
     'Unity مع أدوات الفنان التقني: الـshaders و Shader Graph، والتصيير والإضاءة في URP، و textures الـPBR والـnormal maps، و VFX Graph والجسيمات، وأدوات Python والمحرّر، والـrigging والحركة، وإبقاء الفن ضمن ميزانيات الأداء.',
   'preset.tech_art.chip': 'مسار جديد',
+  'preset.game_interview.title': 'مقابلات تطوير الألعاب والفن التقني',
+  'preset.game_interview.desc':
+    'أسئلة مقابلات حقيقية لمبرمجي Unity والفنانين التقنيين: deltaTime و FixedUpdate، والمتّجهات والـquaternions، و A* وآلات الحالات، وتجميع الكائنات والمهملات، واللعب الجماعي، وتحليل الأداء، ومعرض الأعمال والاختبارات المنزلية.',
+  'preset.game_interview.chip': 'تحضير للمقابلة',
   'preset.spring_boot.title': 'Java و Spring Boot',
   'preset.spring_boot.desc':
     'حقن الاعتماديات، الـREST controllers، المعاملات، Spring Data JPA، التحقق من المدخلات، الـprofiles و Actuator، مع أسئلة Java الأساسية.',
@@ -808,7 +818,7 @@ const ar: Record<TranslationKey, string> = {
     'تعلّم Python مع مساعد ذكاء اصطناعي في بيئة التطوير، واكتب prompts أفضل، ثم ابنِ بـ Claude Code وأدوات الـ vibe coding مع إبقاء الشيفرة مُراجَعة ومُختبَرة وآمنة.',
   'path.game.title': 'مطوّر ألعاب Unity وفنان تقني',
   'path.game.desc':
-    'أساسيات البرمجة و C#، وبناء الألعاب بـUnity، ثم جانب الفنان التقني: الـshaders والتصيير والمؤثرات البصرية وأدوات خط الإنتاج والأداء.',
+    'أساسيات البرمجة و C#، وبناء الألعاب بـUnity، ثم جانب الفنان التقني: الـshaders والتصيير والمؤثرات البصرية وأدوات خط الإنتاج والأداء، وأخيراً التحضير لمقابلات استوديوهات الألعاب.',
   'path.networks.title': 'الشبكات',
   'path.networks.desc': 'العنونة وتقسيم الشبكات، والأجهزة التي تنقل البيانات، ثم البروتوكولات وواجهات API التي تعمل فوقها.',
   'path.devops.title': 'Git و DevOps والسحابة',
@@ -857,6 +867,8 @@ const ar: Record<TranslationKey, string> = {
   'step.tech_art_shaders.desc': 'مراحل الـshader، و Shader Graph، ومواد PBR، والإضاءة والمعالجة اللاحقة في URP، والشفافية ونسخ الـshader.',
   'step.tech_art_pipeline.title': 'الفن التقني: المؤثرات والأدوات والتحسين',
   'step.tech_art_pipeline.desc': 'الجسيمات و VFX Graph، وأدوات Python والمحرّر، والـrigging والحركة، وخط الإنتاج من Blender إلى Unity، وقياس الأداء.',
+  'step.game_interview.title': 'التحضير لمقابلات تطوير الألعاب والفن التقني',
+  'step.game_interview.desc': 'رياضيات الألعاب، وحلقة اللعبة، والذكاء الاصطناعي وإيجاد المسارات، والأنماط، واللعب الجماعي، وأسئلة الأداء، ومعرض الأعمال والاختبارات المنزلية.',
   'step.backend_frameworks.title': 'إطار عمل للواجهة الخلفية',
   'step.backend_frameworks.desc': 'Spring Boot و ASP.NET Core و Laravel: حقن الاعتماديات والوصول إلى البيانات ومعالجة الطلبات.',
   'step.networking_fundamentals.title': 'أساسيات الشبكات',

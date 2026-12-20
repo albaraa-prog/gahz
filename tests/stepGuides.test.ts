@@ -30,7 +30,7 @@ describe('roadmap step guides', () => {
         seen.set(video.id, stepId);
         expect(video.title.trim().length, video.id).toBeGreaterThan(2);
         expect(video.channel.trim().length, video.id).toBeGreaterThan(1);
-        expect(video.length, video.id).toMatch(/^(\d+:)?\d{1,2}:\d{2}$/);
+        if (video.length !== undefined) expect(video.length, video.id).toMatch(/^(\d+:)?\d{1,2}:\d{2}$/);
         expect(new URL(videoUrl(video)).hostname).toBe('www.youtube.com');
       }
     }

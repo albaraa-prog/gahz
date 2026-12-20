@@ -572,6 +572,20 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       'The official pathway for scripting games in C#, from input to object pooling.',
       'المسار الرسمي لبرمجة الألعاب بـ C#، من الإدخال إلى تجميع الكائنات.',
     ),
+    course(
+      'Create with Code',
+      'Unity Learn',
+      'https://learn.unity.com/course/create-with-code',
+      'The official beginner course that teaches C# by building five small prototypes, with a challenge at the end of each unit.',
+      'الدورة الرسمية للمبتدئين التي تعلّم C# ببناء خمسة نماذج ألعاب صغيرة، مع تحدٍّ في نهاية كل وحدة.',
+    ),
+    course(
+      'Level up your code with design patterns and SOLID',
+      'Unity',
+      'https://unity.com/resources/design-patterns-solid-ebook',
+      "Unity's free e-book on SOLID and 11 game programming patterns, such as object pooling, state, observer and command, with a sample project.",
+      'كتاب Unity المجاني عن مبادئ SOLID و11 نمطاً لبرمجة الألعاب، مثل تجميع الكائنات و state و observer و command، مع مشروع تطبيقي.',
+    ),
   ],
   tech_art_shaders: [
     certificate(
@@ -602,6 +616,13 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       "Unity's free e-book on URP for technical artists: lighting and probe volumes, custom shaders and HLSL, post-processing and renderer features.",
       'كتاب Unity المجاني عن URP للفنانين التقنيين: الإضاءة و probe volumes، والـshaders المخصّصة و HLSL، والمعالجة اللاحقة و renderer features.',
     ),
+    course(
+      'Rendering tutorials',
+      'Catlike Coding',
+      'https://catlikecoding.com/unity/tutorials/rendering/',
+      'A free written series that builds shaders by hand in Unity: matrices, lighting, normal maps, shadows, reflections and transparency. Written for the Built-in pipeline, but the maths carries over to URP.',
+      'سلسلة مكتوبة مجانية تبني الـshaders يدوياً في Unity: المصفوفات والإضاءة وخرائط النورمال والظلال والانعكاسات والشفافية. كُتبت لخط الرسم المدمج (Built-in)، لكن رياضياتها تنطبق على URP أيضاً.',
+    ),
   ],
   tech_art_pipeline: [
     course(
@@ -624,6 +645,57 @@ export const STEP_RESOURCES: Record<StepId, readonly Resource[]> = {
       'https://unity.com/resources/creating-advanced-vfx-unity6',
       "Unity's free e-book on the VFX Graph for artists: the learning samples, URP and HDRP, profiling effects and custom HLSL.",
       'كتاب Unity المجاني عن VFX Graph للفنانين: أمثلة التعلّم، و URP و HDRP، وقياس أداء المؤثرات، و HLSL المخصّص.',
+    ),
+    course(
+      'Optimize your game performance for mobile, XR, and the web in Unity (Unity 6 edition)',
+      'Unity',
+      'https://unity.com/resources/mobile-xr-web-game-performance-optimization-unity-6',
+      "Unity's free e-book of optimization tips for weaker devices: profiling, assets, graphics and GPU, UI, audio, physics and memory.",
+      'كتاب Unity المجاني لنصائح التحسين على الأجهزة الأضعف: تحليل الأداء والأصول والرسوميات والمعالج الرسومي والواجهة والصوت والفيزياء والذاكرة.',
+    ),
+  ],
+  game_interview: [
+    course(
+      'UCA: Game Developer - Certification Prep Course',
+      'Unity Learn',
+      'https://learn.unity.com/course/uca-game-developer-certification-prep-course',
+      'The official prep course for the Unity Certified Associate: Game Developer exam: C#, audio, VFX, UI, animation, materials and lighting, ending with a review.',
+      'دورة التحضير الرسمية لاختبار Unity Certified Associate: Game Developer: C# والصوت والمؤثرات والواجهة والحركة والمواد والإضاءة، وتنتهي بمراجعة شاملة.',
+    ),
+    course(
+      'Job preparation: Junior Programmer',
+      'Unity Learn',
+      'https://learn.unity.com/tutorial/job-preparation-junior-programmer-2',
+      'A short official tutorial on Unity certification, updating your portfolio and CV, applying for roles and preparing for interviews and programming tests.',
+      'درس رسمي قصير عن شهادات Unity، وتحديث معرض الأعمال والسيرة الذاتية، والتقديم على الوظائف، والتحضير للمقابلات واختبارات البرمجة.',
+    ),
+    course(
+      "CS50's Introduction to 2D Game Development",
+      'Harvard University',
+      'https://cs50.harvard.edu/games/',
+      "Harvard's free course that rebuilds classic games such as Pong, Flappy Bird, Breakout, Mario and Zelda to teach game loops, collisions, animation and state machines.",
+      'دورة هارفارد المجانية التي تعيد بناء ألعاب كلاسيكية مثل Pong و Flappy Bird و Breakout و Mario و Zelda لتعليم حلقة اللعبة والتصادم والحركة وآلات الحالات.',
+    ),
+    course(
+      'Game Programming Patterns',
+      'Robert Nystrom',
+      'https://gameprogrammingpatterns.com/',
+      'A free online book on the patterns game programmers are asked about: command, observer, state, game loop, update method, object pool and more.',
+      'كتاب مجاني على الإنترنت عن الأنماط التي يُسأل عنها مبرمجو الألعاب: command و observer و state وحلقة اللعبة و update method وتجميع الكائنات وغيرها.',
+    ),
+    course(
+      '3D Math Primer for Graphics and Game Development',
+      'Fletcher Dunn & Ian Parberry',
+      'https://gamemath.com/',
+      'The full book, free online: vectors, matrices, rotations and quaternions, geometric tests and the maths behind lighting.',
+      'الكتاب كاملاً مجاناً على الإنترنت: المتّجهات والمصفوفات والدورانات والـquaternions والاختبارات الهندسية والرياضيات التي تقوم عليها الإضاءة.',
+    ),
+    course(
+      'Introduction to the A* Algorithm',
+      'Red Blob Games',
+      'https://www.redblobgames.com/pathfinding/a-star/introduction.html',
+      'An interactive guide to breadth-first search, Dijkstra and A*, with diagrams you can drag. A favourite for pathfinding interview questions.',
+      'دليل تفاعلي لخوارزميات البحث بالعرض و Dijkstra و A*، مع رسومات يمكنك تحريكها. من أفضل المصادر لأسئلة إيجاد المسارات في المقابلات.',
     ),
   ],
   backend_frameworks: [

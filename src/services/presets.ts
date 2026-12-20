@@ -159,6 +159,14 @@ export const PRESETS: readonly Preset[] = [
     card: {},
   },
   {
+    id: 'game_interview',
+    modeLabel: 'Game Dev & Tech Art Interview',
+    count: 20,
+    minutes: 25,
+    pick: inCategories(['Game Dev Interview Prep', 'Unity & C# Game Development', 'Technical Art: Shaders & Rendering']),
+    card: {},
+  },
+  {
     id: 'spring_boot',
     modeLabel: 'Java & Spring Boot',
     count: 20,

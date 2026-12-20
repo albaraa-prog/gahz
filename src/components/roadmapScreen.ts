@@ -104,7 +104,7 @@ function videoList(stepId: StepId): string {
             <span class="video-meta">
               <span class="video-lang">${escapeHtml(t(`plan.videoLang.${video.lang}`))}</span>
               <span>${escapeHtml(video.channel)}</span>
-              <span dir="ltr">${escapeHtml(video.length)}</span>
+              ${video.length ? `<span dir="ltr">${escapeHtml(video.length)}</span>` : ''}
             </span>
           </span>
         </a>

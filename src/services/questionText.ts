@@ -162,6 +162,7 @@ const ARABIC_CATEGORIES: Readonly<Record<string, string>> = {
   'Unity & C# Game Development': 'تطوير الألعاب بـUnity و C#',
   'Technical Art: Shaders & Rendering': 'الفن التقني: الـshaders والتصيير',
   'Technical Art: VFX, Tools & Optimization': 'الفن التقني: المؤثرات والأدوات والتحسين',
+  'Game Dev Interview Prep': 'التحضير لمقابلات تطوير الألعاب',
 };
 
 export function categoryLabel(category: string): string {

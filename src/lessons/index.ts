@@ -11,6 +11,7 @@ import { aiSkillsTools } from './ai-skills-tools';
 import { bigOBinarySearch } from './big-o-binary-search';
 import { conditionsLoops } from './conditions-loops';
 import { dockerFirstContainer } from './docker-first-container';
+import { gameInterviewWarmup } from './game-interview-warmup';
 import { gitContributeToGahz } from './git-contribute-to-gahz';
 import { githubActionsCi } from './github-actions-ci';
 import { jsFunctionsArrays } from './js-functions-arrays';
@@ -77,6 +78,7 @@ export const LESSONS: readonly Lesson[] = [
   projectFireEffect,
   projectBlenderExportTool,
   projectProfileUnityScene,
+  gameInterviewWarmup,
   logicSequencesPuzzles,
   aptitudeWordProblems,
   itFundamentalsJobTest,

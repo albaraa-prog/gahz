@@ -1,0 +1,436 @@
+[
+  {
+    "id": 1489,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "An interviewer asks why movement code in Update multiplies speed by Time.deltaTime. What is the best answer?",
+    "options": [
+      "It makes movement depend on real time, so the object moves at the same speed at 30 or 144 FPS.",
+      "It makes the physics engine run the movement on a separate thread, so the main thread stays free.",
+      "It stops the object from moving while the game is paused, because deltaTime is then exactly one.",
+      "It rounds the position to whole pixels each frame, which avoids blurry sprites on high-DPI screens."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Update runs once per rendered frame, and frame times vary. Multiplying by deltaTime (seconds since the last frame) turns 'units per frame' into 'units per second', so speed no longer depends on frame rate. When the game is paused with timeScale = 0, deltaTime is 0, not 1."
+  },
+  {
+    "id": 1490,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "Where should you apply continuous forces to a Rigidbody in Unity, and why?",
+    "options": [
+      "In LateUpdate, because it runs after rendering, so forces cannot cause any visible jitter.",
+      "In FixedUpdate, because it runs in step with the physics simulation at a fixed time interval.",
+      "In Awake, because forces added there are kept and reapplied automatically on every frame.",
+      "In OnGUI, because it runs several times per frame and so gives the smoothest acceleration."
+    ],
+    "correctAnswer": 1,
+    "explanation": "FixedUpdate runs on the physics clock (0.02 s by default), so forces added there are applied consistently whatever the frame rate. Read input in Update and use it in FixedUpdate. LateUpdate runs after all Update calls, not after rendering."
+  },
+  {
+    "id": 1491,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "A game targets 60 FPS. What is the time budget for one frame?",
+    "options": [
+      "About 60 milliseconds, one millisecond for each frame that is shown during the second.",
+      "About 33.3 milliseconds, because the CPU and the GPU each take one half of the frame.",
+      "About 6 milliseconds, since modern screens refresh several times inside every frame.",
+      "About 16.7 milliseconds for everything: game logic, physics, rendering and the rest."
+    ],
+    "correctAnswer": 3,
+    "explanation": "1000 ms / 60 = 16.67 ms. Everything the frame does must fit in that budget, or the frame is late and the player sees a hitch. At 30 FPS the budget is 33.3 ms; VR at 90 FPS leaves about 11 ms."
+  },
+  {
+    "id": 1492,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "How can you check whether an enemy is in front of the player using a single vector operation?",
+    "options": [
+      "Take the cross product of the two positions; if its length is above one, the enemy is in front of the player.",
+      "Compare the y values of the two positions; the one with the larger y value is always in front of the other.",
+      "Take the dot product of the player's forward vector and the direction to the enemy; positive means in front.",
+      "Add the two position vectors together and normalize; a result pointing up means the enemy is in front."
+    ],
+    "correctAnswer": 2,
+    "explanation": "dot(forward, normalize(enemy - player)) is the cosine of the angle between where the player looks and where the enemy is. Above 0 means less than 90 degrees, so in front. Compare it to cos(half the view angle) to build a vision cone."
+  },
+  {
+    "id": 1493,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "Why do many engines store rotations as quaternions instead of three Euler angles?",
+    "options": [
+      "Quaternions use less memory than Euler angles, which matters a lot on mobile GPUs.",
+      "Quaternions avoid gimbal lock and interpolate smoothly between two orientations.",
+      "Quaternions let designers type exact angles in degrees directly in the Inspector.",
+      "Quaternions are the only format that the physics engine can apply forces to."
+    ],
+    "correctAnswer": 1,
+    "explanation": "With Euler angles two axes can line up (gimbal lock) and you lose one degree of freedom; interpolating each angle separately also gives odd paths. Quaternions avoid both, and Slerp gives a smooth shortest rotation. A quaternion is four floats, more than three, and the Inspector shows Euler angles for people."
+  },
+  {
+    "id": 1494,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "A player moving diagonally goes faster than when moving straight. What is the usual fix?",
+    "options": [
+      "Multiply the speed by two whenever exactly one movement key is held down by the player.",
+      "Normalize the input vector (or clamp its length to 1) before multiplying it by speed.",
+      "Read horizontal and vertical input in different frames, so they never add up together.",
+      "Move the player with the physics engine instead of the transform, which fixes it on its own."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Pressing right and up gives (1, 1), whose length is about 1.41, so the player moves 41% faster. Normalizing (or Vector2.ClampMagnitude for analogue sticks) keeps the length at 1 in every direction."
+  },
+  {
+    "id": 1495,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "In A* pathfinding, what property must the heuristic have to guarantee the shortest path?",
+    "options": [
+      "It must always overestimate the remaining cost, so the search reaches the goal sooner.",
+      "It must be exactly zero for every node, otherwise the search can loop forever on a grid.",
+      "It must be the straight-line distance, because any other heuristic gives wrong paths.",
+      "It must never overestimate the real remaining cost to the goal (it must be admissible)."
+    ],
+    "correctAnswer": 3,
+    "explanation": "A* orders nodes by f = g + h. If h never overestimates, the first time the goal is taken off the open list its path is optimal. h = 0 is admissible but turns A* into Dijkstra, which is slower. On a 4-way grid, Manhattan distance is a good admissible choice."
+  },
+  {
+    "id": 1496,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "An enemy AI has states such as Patrol, Chase and Attack. Which structure is the simplest good fit?",
+    "options": [
+      "A single Update method full of nested if statements that checks every possible condition.",
+      "A neural network trained on recorded player matches, which then picks the enemy's actions.",
+      "A finite state machine, with one state active at a time and clear rules for each transition.",
+      "A global list of coroutines, one per behaviour, all running at the same time on the enemy."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A finite state machine (FSM) keeps each behaviour in its own state with Enter, Update and Exit, and makes transitions explicit, so it is easy to debug. When the AI grows large, behaviour trees or utility AI scale better. Interviewers often ask you to compare FSMs and behaviour trees."
+  },
+  {
+    "id": 1497,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "A shooter spawns and destroys hundreds of bullets per second and stutters. What is the usual fix?",
+    "options": [
+      "Use an object pool: create bullets once, then disable and reuse them instead of destroying them.",
+      "Call the garbage collector by hand after every shot, so that memory is always cleaned up at once.",
+      "Make every bullet a static class, because static objects are never tracked by the memory system.",
+      "Raise the physics time step, so bullets are only created on frames when the physics engine runs."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Instantiate and Destroy allocate memory and cause garbage collection spikes. A pool (Unity has UnityEngine.Pool.ObjectPool<T>) pre-creates objects and recycles them, so gameplay creates almost no garbage. Forcing GC on every shot makes the stutter worse."
+  },
+  {
+    "id": 1498,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "Which of these in an Update method allocates garbage every frame in Unity?",
+    "options": [
+      "Reading transform.position into a local Vector3 variable and adding a small offset to it.",
+      "Comparing two int values and returning early when the player has no health points left.",
+      "Building a string with + for a score label, such as \"Score: \" + score, on every frame.",
+      "Multiplying a cached float speed by Time.deltaTime and storing it in a local float field."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Strings are immutable, so each concatenation creates a new string on the heap, which the garbage collector must later clean up. Vector3, int and float are value types and live on the stack. Update the text only when the score changes, or use a StringBuilder or TextMeshPro's SetText."
+  },
+  {
+    "id": 1499,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "An interviewer asks what is wrong with making every manager a Singleton. What is the strongest answer?",
+    "options": [
+      "It hides dependencies and adds global state, which makes code hard to test and to change.",
+      "It is slower, because every access to a Singleton has to search the whole scene first.",
+      "It is not allowed by C#, so Unity has to patch the compiled code at build time for it.",
+      "It breaks serialization, so Singletons can never be saved in a scene or as a prefab."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A Singleton is easy to reach from anywhere, which is exactly the problem: any class can depend on it without saying so, tests cannot swap it, and load order bugs appear. Good answers mention alternatives such as passing references, ScriptableObject events or a service locator, and say when a Singleton is still fine."
+  },
+  {
+    "id": 1500,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "You need undo and redo in a level editor. Which design pattern fits best?",
+    "options": [
+      "Singleton: keep a single editor object that remembers only the very last value that was changed.",
+      "Flyweight: share one copy of the level data between all editor windows to keep the memory low.",
+      "Prototype: clone the entire scene before every click and throw away the newest copy on undo.",
+      "Command: wrap each action in an object with Execute and Undo, and keep them in a history stack."
+    ],
+    "correctAnswer": 3,
+    "explanation": "The Command pattern turns actions into objects. Pushing each executed command onto a stack lets you pop and call Undo, and a second stack supports redo. It also helps with replays and input remapping. Cloning the whole scene works only for tiny levels."
+  },
+  {
+    "id": 1501,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "hard",
+    "question": "In an online action game, what is client-side prediction?",
+    "options": [
+      "The server guesses what each player will press next and sends those inputs ahead to every client.",
+      "The client stops rendering until the server confirms every input, so the game never shows errors.",
+      "The game predicts lag spikes and lowers the graphics quality automatically before they happen.",
+      "The client applies the player's input at once, then corrects itself when the server's state arrives."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Waiting a full round trip before moving feels sluggish. With prediction the client simulates its own input immediately, keeps a list of unconfirmed inputs, and when the authoritative server state arrives it rewinds and replays them (reconciliation). Other players are usually shown slightly in the past with interpolation."
+  },
+  {
+    "id": 1502,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "hard",
+    "question": "Why is a server-authoritative model used in competitive multiplayer games?",
+    "options": [
+      "The server decides the real game state, so a modified client cannot simply claim a win or teleport.",
+      "The server renders every frame and streams video to players, which removes all network latency.",
+      "Each client trusts only its own state, so there is no need to send any data over the network.",
+      "The server lets the fastest client decide the result of each fight, which keeps matches fair."
+    ],
+    "correctAnswer": 0,
+    "explanation": "If clients decide outcomes, cheaters can send fake positions or hits. With an authoritative server, clients send inputs, the server validates and simulates them, and it sends the true state back. Prediction and lag compensation hide the extra delay."
+  },
+  {
+    "id": 1503,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "The Profiler shows the CPU is mostly waiting on the GPU. What does that tell you?",
+    "options": [
+      "The game is CPU-bound, so the first thing to do is rewrite the slowest C# scripts.",
+      "The game is GPU-bound, so optimizing C# scripts will barely change the frame rate.",
+      "The game is memory-bound, so the only fix is to add more RAM to the target device.",
+      "The Profiler is broken, because the CPU and GPU always finish each frame together."
+    ],
+    "correctAnswer": 1,
+    "explanation": "If the CPU sits in a wait marker (such as Gfx.WaitForPresent) the GPU is the bottleneck. Look at resolution, overdraw, shader cost, post-processing and shadows instead. Always find the bound first; optimizing the wrong side does nothing."
+  },
+  {
+    "id": 1504,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What does a Level of Detail (LOD) group do?",
+    "options": [
+      "It raises texture resolution for objects close to the camera by loading files from disk.",
+      "It swaps a mesh for simpler versions as it gets smaller on screen, which saves GPU work.",
+      "It merges every object in the level into one mesh at build time to cut all draw calls.",
+      "It lowers the physics update rate for distant objects so that the CPU has less to do."
+    ],
+    "correctAnswer": 1,
+    "explanation": "LOD Groups switch between LOD0, LOD1, LOD2... by screen-relative size, so far objects draw fewer triangles, and the last level can be culled. Artists make the lower LODs or generate them; tech artists set the transition sizes and watch for popping."
+  },
+  {
+    "id": 1505,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "Why are mipmaps used on textures in 3D scenes?",
+    "options": [
+      "They store the normal map and the colour map in the same file, which halves the texture count.",
+      "Smaller pre-filtered copies are sampled at a distance, which cuts shimmering and saves bandwidth.",
+      "They let the CPU edit textures while the game runs without uploading them again to the GPU.",
+      "They make the texture sharper up close by adding extra detail that the artist did not paint."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A mip chain holds the texture at 1/2, 1/4, 1/8... size. Far surfaces sample a small mip, so fewer texels fight for one pixel (less aliasing) and less memory is read. The cost is about one third more memory. UI and pixel-art textures often turn mipmaps off."
+  },
+  {
+    "id": 1506,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "A smoke effect drops the frame rate when the camera moves inside it. What is the most likely cause?",
+    "options": [
+      "Too many vertices: each particle uses a high-poly mesh that the CPU must skin every frame.",
+      "Shadow casting: the smoke particles are casting real-time shadows onto every nearby wall.",
+      "Audio: every particle plays its own sound source, and those are mixed on the main thread.",
+      "Overdraw: many large transparent particles are drawn over the same pixels again and again."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Transparent particles cannot use the depth buffer to skip hidden pixels, so each layer is shaded. Close to the camera a few particles cover the whole screen many times. Fixes: fewer, smaller particles, cheaper shaders, fading out near the camera, and checking the Overdraw view."
+  },
+  {
+    "id": 1507,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What is the main purpose of a tangent-space normal map?",
+    "options": [
+      "It moves the vertices of the mesh outwards on the GPU, so the silhouette gains real 3D detail.",
+      "It stores the colours of the surface, and the engine tints them with the light colour each frame.",
+      "It fakes small surface detail in lighting by changing the normal per pixel, without extra geometry.",
+      "It tells the engine which parts of the mesh can be seen, so hidden triangles are skipped early."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A normal map stores a direction per texel. The shader uses it instead of the mesh normal, so lighting reacts to bumps that are not in the geometry. Tangent space makes it work on deforming and reused meshes. It does not change the silhouette; displacement or tessellation does."
+  },
+  {
+    "id": 1508,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "In a technical artist interview you are asked to walk through a shader in your portfolio. What makes the strongest answer?",
+    "options": [
+      "Explain the problem, the main nodes or maths, the performance cost and what you would improve.",
+      "Show only the final video and say the shader is complex, so that the details stay a secret.",
+      "List every node in the graph from left to right, without saying why any of them is there.",
+      "Say it was copied from a tutorial and that you would rather talk about a different topic."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Interviewers want to see how you think: the goal or art request, how you built it (for example a noise texture driving a dissolve with a step and an edge glow), what it costs (instructions, texture samples, overdraw) and what you would change. Being honest about tutorials you followed is fine if you explain what you added."
+  },
+  {
+    "id": 1509,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "A studio gives you a take-home test: build a small mechanic in Unity in 48 hours. What matters most?",
+    "options": [
+      "Adding as many extra features as possible, even if some of them are unfinished or buggy.",
+      "Using the newest experimental packages, even when the brief asked for a stable version.",
+      "A working, clean, small result that meets the brief, plus a short readme of your choices.",
+      "Sending it early without testing, so that the reviewer can see how quickly you worked."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Reviewers check that it runs, that the brief was followed, and that the code is readable. A readme that explains decisions, trade-offs and what you would do with more time shows judgement. Unfinished extras and crashes hurt more than a smaller scope."
+  },
+  {
+    "id": 1510,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "Why do games often use a broad phase before exact collision checks?",
+    "options": [
+      "It sorts all objects alphabetically by name, so that each collision is always reported in the same order.",
+      "It runs the exact checks twice for every pair and averages them, which makes the results more accurate.",
+      "Cheap tests such as bounding boxes or a spatial grid remove pairs that cannot touch, before costly checks.",
+      "It tells the renderer which objects are on screen, so that only visible objects can collide with others."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Checking every pair is O(n²). A broad phase (sweep and prune, grids, bounding volume hierarchies) quickly finds candidate pairs with overlapping simple bounds; only those go to the narrow phase with exact shapes. Physics engines like PhysX do this for you, but interviewers ask how it works."
+  },
+  {
+    "id": 1511,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What does Mathf.Lerp(a, b, t) return when t is 0.25?",
+    "options": [
+      "A value three quarters of the way from a to b, that is a + (b - a) * 0.75.",
+      "The value a multiplied by b and then multiplied by 0.25, that is a * b * 0.25.",
+      "Always b, because Lerp jumps to the target as soon as t is above zero at all.",
+      "A value one quarter of the way from a to b, that is a + (b - a) * 0.25."
+    ],
+    "correctAnswer": 3,
+    "explanation": "Linear interpolation is a + (b - a) * t: t = 0 gives a, t = 1 gives b. Mathf.Lerp clamps t to 0..1. A common interview follow-up: lerp(current, target, speed * deltaTime) every frame gives easing that is not truly frame-rate independent."
+  },
+  {
+    "id": 1512,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "hard",
+    "question": "What is the main idea behind data-oriented design, such as Unity's ECS (Entities)?",
+    "options": [
+      "Give every object its own MonoBehaviour with virtual methods, so the code is easy to extend.",
+      "Save all game data in a database on disk, and query it each frame instead of using memory.",
+      "Put all game logic inside shaders, so the GPU runs gameplay and the CPU only handles input.",
+      "Store component data in tight arrays and process it in bulk, so the CPU cache is used well."
+    ],
+    "correctAnswer": 3,
+    "explanation": "ECS separates entities (ids), components (plain data) and systems (logic). Components of the same type sit next to each other in memory, so systems stream through them with few cache misses and can use the Burst compiler and jobs. It shines with thousands of similar objects."
+  },
+  {
+    "id": 1513,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What does Unity's SRP Batcher or GPU instancing mainly reduce?",
+    "options": [
+      "The number of triangles in each mesh, by removing small details automatically at runtime.",
+      "The CPU cost of draw calls, by sending many similar objects with less per-object setup.",
+      "The size of the build on disk, by compressing every texture into a single shared atlas.",
+      "The memory used by audio clips, by streaming them from disk only while they are playing."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Each draw call has CPU overhead to set up state. GPU instancing draws many copies of the same mesh and material in one call; the SRP Batcher keeps material data on the GPU so switching between objects that share a shader is cheap. Neither reduces triangle count."
+  },
+  {
+    "id": 1514,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "What should a junior game programmer's portfolio usually show first?",
+    "options": [
+      "A long list of every tutorial they have started, including the ones they did not finish.",
+      "One huge unfinished open-world game that they have been planning for several years.",
+      "Two or three small, finished, playable projects, with short videos and links to the code.",
+      "Only certificates and grades, because studios rarely look at games made by applicants."
+    ],
+    "correctAnswer": 2,
+    "explanation": "Recruiters spend minutes per applicant. Small finished games (on itch.io or as WebGL builds), a 30-60 second video of each, your role, and clean code on GitHub show you can ship. Put the best piece first and match it to the job."
+  },
+  {
+    "id": 1515,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What is a ScriptableObject in Unity typically used for?",
+    "options": [
+      "Scripts that run only on the server in multiplayer games and never on the players' devices.",
+      "Shared data assets, such as weapon stats or settings, that live in the project and not in a scene.",
+      "Objects that the physics engine can move with forces but that are never drawn by the renderer.",
+      "Temporary objects that Unity destroys automatically at the end of every single frame of play."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A ScriptableObject is a data container saved as an asset. Many prefabs can reference one asset instead of each holding a copy, designers can edit values without touching code, and they also work as event channels to decouple systems. Changes made in play mode in the editor persist, which surprises people."
+  },
+  {
+    "id": 1516,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "easy",
+    "question": "At the end of an interview at a game studio you are asked, \"Do you have any questions for us?\" What is the best approach?",
+    "options": [
+      "Ask about the team, the current project, how work is reviewed and what success looks like.",
+      "Say you have no questions, because asking anything could make you look unprepared to them.",
+      "Ask only about salary and holidays, since the game itself is not something you care about.",
+      "Ask them to tell you which answers you got wrong, and to change your score on the spot."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thoughtful questions show interest and help you judge the studio: the engine and tools, the team's size, how feedback and code review work, crunch and release plans, and what a great first six months looks like. Salary is fine to discuss, but not as your only question."
+  },
+  {
+    "id": 1517,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "hard",
+    "question": "Why can sampling the same texture many times inside a loop in a fragment shader hurt performance?",
+    "options": [
+      "Each sample costs memory bandwidth and latency, and it runs for every pixel the shader covers.",
+      "Texture samples only work once per shader, so the extra samples return black and waste time.",
+      "The loop makes the shader run on the CPU instead of the GPU, which is many times slower.",
+      "Each sample creates a new copy of the texture in video memory until the frame is finished."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Fragment shaders run per pixel, so a full-screen effect with 16 samples per pixel does tens of millions of fetches per frame. Fetches are among the most expensive operations, especially on mobile. Reduce samples, use lower mips or a smaller render target, and check the cost in the Frame Debugger or a GPU profiler."
+  },
+  {
+    "id": 1518,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "An interviewer asks how you would find why a Unity scene runs at 20 FPS on a phone. What is the best first step?",
+    "options": [
+      "Profile a development build on the real phone to see whether the CPU or the GPU is the bottleneck.",
+      "Lower every texture to 64 pixels at once, then check whether the frame rate has improved at all.",
+      "Profile only in the editor on your PC, because phone results are not useful for optimization.",
+      "Rewrite all scripts in a faster language before measuring, since scripts are always the cause."
+    ],
+    "correctAnswer": 0,
+    "explanation": "Measure first, on the target device: the editor adds overhead and a PC has a very different GPU. Connect the Profiler to a development build, find whether the frame is CPU- or GPU-bound, then dig in with the Frame Debugger, Memory Profiler or a platform GPU tool. Change one thing at a time and measure again."
+  },
+  {
+    "id": 1519,
+    "category": "Game Dev Interview Prep",
+    "difficulty": "medium",
+    "question": "What is a common use of the Observer pattern (C# events or UnityEvents) in games?",
+    "options": [
+      "Making sure only one instance of the audio manager can ever exist in the whole running game.",
+      "Copying a prefab many times quickly by cloning one prototype object instead of loading it.",
+      "Letting the UI and audio react when the player's health changes, without the player knowing them.",
+      "Choosing an AI attack at runtime by swapping between interchangeable strategy classes."
+    ],
+    "correctAnswer": 2,
+    "explanation": "With events the Health component just raises OnHealthChanged; the health bar, sound and achievements subscribe to it. The sender does not reference the listeners, so systems stay decoupled. Remember to unsubscribe (for example in OnDisable) to avoid leaks and calls to destroyed objects. The other options describe Singleton, Prototype and Strategy."
+  }
+]

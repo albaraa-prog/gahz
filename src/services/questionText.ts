@@ -12,7 +12,7 @@
  * different order from the bank.
  */
 
-import type { Question } from '../types';
+import type { Locale, Question } from '../types';
 import { containsArabic, isRecord } from '../utils/helpers';
 import { state } from '../utils/state';
 
@@ -166,5 +166,10 @@ const ARABIC_CATEGORIES: Readonly<Record<string, string>> = {
 };
 
 export function categoryLabel(category: string): string {
-  return state.locale === 'ar' ? (ARABIC_CATEGORIES[category] ?? category) : category;
+  return categoryLabelIn(category, state.locale);
+}
+
+/** A category's name in a given language. Categories without an Arabic name keep their English one. */
+export function categoryLabelIn(category: string, locale: Locale): string {
+  return locale === 'ar' ? (ARABIC_CATEGORIES[category] ?? category) : category;
 }

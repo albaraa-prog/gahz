@@ -35,6 +35,23 @@
         <section id="homeScreen" class="screen active">
             <div id="homeNotices"></div>
 
+            <!-- Search: lessons, roadmap paths and steps, topics and practice. See components/searchBar.ts. -->
+            <div class="site-search" id="siteSearch" role="search">
+                <label class="sr-only" id="siteSearchLabel" for="siteSearchInput" data-i18n="search.label">Search Gahz</label>
+                <div class="site-search-field">
+                    <svg class="site-search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 20l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="search" id="siteSearchInput" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                           aria-controls="siteSearchResults" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                           placeholder="Search lessons, paths, topics…">
+                    <kbd class="site-search-key" id="siteSearchKey" aria-hidden="true">/</kbd>
+                </div>
+                <ul class="site-search-results" id="siteSearchResults" role="listbox" aria-labelledby="siteSearchLabel" hidden></ul>
+                <p class="sr-only" id="siteSearchStatus" role="status" aria-live="polite"></p>
+            </div>
+
             <!-- Continue learning: where the learner left off. Hidden until there is something to resume. See components/continueCard.ts. -->
             <section class="continue-card" id="continueCard" aria-labelledby="continueCardTitle" hidden></section>
 

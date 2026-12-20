@@ -60,6 +60,18 @@ const en = {
   'home.start': 'Start mixed exam · 25 min',
   'home.custom': 'Build a custom quiz',
   'home.focused': 'Focused practice',
+  'search.label': 'Search Gahz',
+  'search.placeholder': 'Search lessons, paths, topics…',
+  'search.shortcut': 'Press / to search',
+  'search.empty': 'Nothing matches “{query}”. Try a technology, such as SQL, Python or Flutter.',
+  'search.results': '{n:result}',
+  'search.clear': 'Clear search',
+  'search.kind.lesson': 'Lesson',
+  'search.kind.path': 'Path',
+  'search.kind.step': 'Roadmap step',
+  'search.kind.topic': 'Topic quiz',
+  'search.kind.practice': 'Practice',
+  'search.topicMeta': '{n:question} · 10-question quiz',
   'chip.questions': '{n:question}',
   'chip.minutes': '{n} min',
   'bank.error': 'The question bank could not be loaded. Check your connection and try again.',
@@ -599,6 +611,18 @@ const ar: Record<TranslationKey, string> = {
   'home.start': 'ابدأ اختباراً منوّعاً · 25 دقيقة',
   'home.custom': 'أنشئ اختباراً مخصصاً',
   'home.focused': 'تدريب مركّز',
+  'search.label': 'ابحث في جاهز',
+  'search.placeholder': 'ابحث عن درس أو مسار أو موضوع…',
+  'search.shortcut': 'اضغط / للبحث',
+  'search.empty': 'لا نتائج لـ «{query}». جرّب اسم تقنية مثل SQL أو Python أو Flutter.',
+  'search.results': '{n:result}',
+  'search.clear': 'مسح البحث',
+  'search.kind.lesson': 'درس',
+  'search.kind.path': 'مسار',
+  'search.kind.step': 'خطوة في الخارطة',
+  'search.kind.topic': 'اختبار موضوع',
+  'search.kind.practice': 'تدريب',
+  'search.topicMeta': '{n:question} · اختبار من 10 أسئلة',
   'chip.questions': '{n:question}',
   'chip.minutes': '{n:minute}',
   'bank.error': 'تعذّر تحميل بنك الأسئلة. تحقّق من اتصالك ثم أعد المحاولة.',
@@ -1122,7 +1146,7 @@ export function hasKey(key: string): key is TranslationKey {
 }
 
 /** Nouns that can follow a number. A template counts one with `{name:noun}`, e.g. `{n:question}`. */
-export type CountNoun = 'question' | 'topic' | 'category' | 'minute' | 'day';
+export type CountNoun = 'question' | 'topic' | 'category' | 'minute' | 'day' | 'result';
 
 /**
  * The forms a counted noun takes, keyed by the CLDR plural category of the
@@ -1137,6 +1161,7 @@ const COUNT_FORMS: Record<Locale, Record<CountNoun, Partial<Record<Intl.LDMLPlur
     category: { one: '{n} category', other: '{n} categories' },
     minute: { one: '{n} minute', other: '{n} minutes' },
     day: { one: '{n} day', other: '{n} days' },
+    result: { one: '{n} result', other: '{n} results' },
   },
   ar: {
     question: { one: 'سؤال واحد', two: 'سؤالان', few: '{n} أسئلة', many: '{n} سؤالاً', other: '{n} سؤال' },
@@ -1144,6 +1169,7 @@ const COUNT_FORMS: Record<Locale, Record<CountNoun, Partial<Record<Intl.LDMLPlur
     category: { one: 'فئة واحدة', two: 'فئتان', few: '{n} فئات', many: '{n} فئة', other: '{n} فئة' },
     minute: { one: 'دقيقة واحدة', two: 'دقيقتان', few: '{n} دقائق', many: '{n} دقيقة', other: '{n} دقيقة' },
     day: { one: 'يوم واحد', two: 'يومان', few: '{n} أيام', many: '{n} يوماً', other: '{n} يوم' },
+    result: { one: 'نتيجة واحدة', two: 'نتيجتان', few: '{n} نتائج', many: '{n} نتيجة', other: '{n} نتيجة' },
   },
 };
 
@@ -1169,12 +1195,17 @@ function isCountNoun(value: string): value is CountNoun {
  * `{name:noun}` inserts the value as a counted noun (see `countNoun`).
  */
 export function t(key: TranslationKey, params?: Record<string, string | number>): string {
-  const template = DICTIONARIES[active][key] ?? en[key];
+  return translateIn(active, key, params);
+}
+
+/** Like `t`, in a given language instead of the active one. Search uses it to match words in both languages. */
+export function translateIn(locale: Locale, key: TranslationKey, params?: Record<string, string | number>): string {
+  const template = DICTIONARIES[locale][key] ?? en[key];
   if (!params) return template;
   return template.replace(/\{(\w+)(?::(\w+))?\}/g, (match, name: string, noun?: string) => {
     if (!(name in params)) return match;
     const value = params[name];
-    if (noun && isCountNoun(noun) && typeof value === 'number') return countNoun(noun, value);
+    if (noun && isCountNoun(noun) && typeof value === 'number') return countNoun(noun, value, locale);
     return String(value);
   });
 }

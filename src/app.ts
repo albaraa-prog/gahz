@@ -17,6 +17,7 @@ import { initQuestionCard } from './components/questionCard';
 import { initQuestionMap } from './components/questionMap';
 import { initResultsScreen } from './components/resultsScreen';
 import { initRoadmapScreen } from './components/roadmapScreen';
+import { initSearchBar } from './components/searchBar';
 import { initTimer } from './components/timer';
 import { initToasts, toast } from './components/toast';
 import { initAuth } from './services/auth';
@@ -110,6 +111,7 @@ function main(): void {
   initNavbar();
   initAuthModal();
   initHomeScreen(guarded(loadBank));
+  initSearchBar();
   initContinueCard();
   initCustomConfig();
   initHistoryTable();
